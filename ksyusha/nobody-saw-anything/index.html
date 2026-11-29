@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nobody Saw Anything Homework</title>
+<meta property="og:title" content="Nobody Saw Anything: Homework">
+<meta property="og:description" content="Some, any, no, every: a short case file.">
+<meta property="og:image" content="https://tanyapzk.github.io/vocabulary-app/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<style>
+/* Same case-file look as the lesson. Short homework: instant checks, rules one tap away, copy answers at the end. */
+:root{
+  --kraft:#EFE6D2;--sheet:#FFFDF7;--ink:#1B2433;--mut:#5E6472;--line:#D9CDB3;
+  --red:#C2362F;--redsoft:#F6DCD9;--tape:#F2C230;--tapesoft:#FBEFC4;--blue:#2E5A9A;--bluesoft:#DCE4F0;--ok:#2D7D4F;--oksoft:#DAF0E2;
+  --display:"Archivo Black",Impact,sans-serif;--body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kraft);color:var(--ink);font:400 clamp(17px,1.4vw,24px)/1.45 var(--body)}
+main{max-width:1300px;margin:auto;padding:0 clamp(16px,3.5vw,56px) 14vh}
+p{margin:0}
+button{font:inherit;color:inherit}
+
+.hero{padding-block:7vh 2vh;display:flex;flex-direction:column;gap:.6em}
+.tape{height:2em;background:repeating-linear-gradient(-45deg,var(--tape) 0 34px,var(--ink) 34px 44px);border:3px solid var(--ink)}
+.hero h1{font:400 clamp(2.8rem,8vw,6.5rem)/.92 var(--display);margin:.15em 0 0;text-transform:uppercase}
+.hero h1 span{color:var(--red)}
+.hero .sub{color:var(--mut);max-width:40em}
+.rulesbtn{align-self:flex-start;background:var(--ink);color:var(--sheet);border:0;border-radius:999px;padding:.45em 1.1em;font-weight:700;cursor:pointer}
+.rulesimg{max-width:min(100%,560px);border:3px solid var(--ink);border-radius:12px;display:block}
+.rulesimg[hidden]{display:none}
+
+.sec{padding-top:7vh}
+.tab{display:inline-flex;gap:.6em;background:var(--sheet);border:2px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;padding:.25em 1em;font:700 .75em var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tab b{color:var(--red)}
+.folder{background:var(--sheet);border:2px solid var(--ink);border-radius:0 14px 14px 14px;padding:1em clamp(14px,2vw,26px) 1.2em;box-shadow:6px 6px 0 var(--ink)}
+h2{font:400 clamp(1.8rem,3.8vw,3rem)/1 var(--display);margin:0 0 .35em;text-transform:uppercase}
+h2 span{color:var(--red)}
+.task{display:flex;gap:.7em;align-items:flex-start;margin-bottom:.9em;max-width:60em}
+.task .t{font:700 .7em var(--mono);letter-spacing:.1em;background:var(--ink);color:var(--sheet);border-radius:4px;padding:.25em .55em;flex:none;margin-top:.25em}
+.score{display:inline-block;font:700 .8em var(--mono);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.1em .8em;margin-bottom:.8em}
+
+.bank{position:sticky;top:0;z-index:2;background:var(--sheet);padding:.5em 0;margin-bottom:.6em;border-bottom:2px dashed var(--line);overflow-x:auto}
+.mini{border-collapse:separate;border-spacing:4px;font-size:.8em;white-space:nowrap}
+.mini th{font:700 .8em var(--mono);color:var(--mut);text-align:left;padding:0 .3em;text-transform:uppercase}
+.mini td{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:.05em .5em;font-weight:600}
+@media (max-width:640px){.bank{position:static}.mini{width:100%;white-space:normal;font-size:.68em;border-spacing:3px}.mini td{padding:.1em .3em;line-height:1.2}.mini th{padding:0 .1em}}
+
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,280px)),1fr))}
+.card{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:.6em .9em;display:flex;flex-direction:column;gap:.45em}
+.n{font:700 .78em var(--mono);color:var(--red);margin-right:.4em}
+.gap{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--tape);text-align:center;font-weight:700;color:var(--blue);padding:0 .2em}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{background:var(--kraft);border:2px solid var(--line);border-radius:8px;padding:.15em .7em;cursor:pointer;font-size:.9em;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--redsoft);border-color:var(--red);color:var(--red);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{font-size:.82em;font-weight:600;min-height:1.1em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+
+.types{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:.9em}
+@media (max-width:700px){.types{grid-template-columns:1fr}}
+.type{border:2px solid var(--ink);border-radius:12px;padding:.5em .8em;font-size:.9em}
+.type b{display:block;font:400 1.2em var(--display)}
+.type.any{background:#fff}.type.some{background:var(--bluesoft)}
+
+input[type=text]{font:inherit;font-size:.95em;width:100%;border:2px solid var(--line);border-radius:8px;padding:.35em .65em;background:var(--kraft);color:var(--ink)}
+input[type=text]:focus{border-color:var(--ink);outline:none}
+textarea{font:inherit;font-size:.95em;width:100%;min-height:3.4em;border:2px solid var(--line);border-radius:8px;padding:.4em .65em;background:var(--kraft);color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--ink);outline:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.small{background:transparent;border:2px solid var(--ink);border-radius:999px;padding:.1em .85em;cursor:pointer;font-weight:700;font-size:.82em}
+.small:hover{background:var(--tapesoft)}
+.badge{display:inline-flex;align-items:center;gap:.35em;font-size:.84em;font-weight:700}
+.badge.ok{color:var(--ok)}.badge.no{color:var(--red)}
+.badge svg{flex:none}
+.model{border-left:4px solid var(--ok);padding:.1em .7em;color:var(--ok);font-weight:600;font-size:.92em}
+.bad{display:flex;gap:.45em;align-items:flex-start}
+.bad svg{flex:none;margin-top:.25em;color:var(--red)}
+.start{font:700 .78em var(--mono);color:var(--blue)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+
+.btn{font-weight:700;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:.5em 1.4em;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+#copied{color:var(--ok);font-weight:700}
+#copyBox{min-height:11em;font-size:.8em}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="tape" aria-hidden="true"></div>
+  <h1>Case file:<br><span>homework</span></h1>
+  <p class="sub">Five short tasks on somebody, anything, nowhere and everything. About 20 minutes. Your writing is saved on this device, so you can stop and come back.</p>
+  <button class="rulesbtn" type="button" id="rulesBtn">Show the rules</button>
+  <img class="rulesimg" id="rulesImg" src="some-any-no-every-rule.png" alt="Rules: some, any, no, every" hidden>
+</header>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+  <span class="tab"><b>01</b> People · things · places</span>
+  <div class="folder">
+    <h2>Pick <span>the word</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Choose the word that fits each sentence.</p></div>
+    <div class="bank"><table class="mini">
+      <tr><th></th><th>people</th><th>things</th><th>places</th></tr>
+      <tr><th>some</th><td>somebody / someone</td><td>something</td><td>somewhere</td></tr>
+      <tr><th>any</th><td>anybody / anyone</td><td>anything</td><td>anywhere</td></tr>
+      <tr><th>no</th><td>nobody / no one</td><td>nothing</td><td>nowhere</td></tr>
+      <tr><th>every</th><td>everybody / everyone</td><td>everything</td><td>everywhere</td></tr>
+    </table></div>
+    <span class="score" id="sc1"></span>
+    <div class="grid" id="q1"></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+  <span class="tab"><b>02</b> Questions</span>
+  <div class="folder">
+    <h2>Some or any <span>in questions?</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Why does each question use <b>some-</b> or <b>any-</b>? Choose the reason.</p></div>
+    <div class="types">
+      <div class="type any"><b>Real question → any-</b>I really don't know the answer: Did anyone call?</div>
+      <div class="type some"><b>Offer or request → some-</b>I offer something or ask for it, and I expect “yes”: Would you like something to drink?</div>
+    </div>
+    <span class="score" id="sc2"></span>
+    <div class="grid" id="q2"></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+  <span class="tab"><b>03</b> One negative</span>
+  <div class="folder">
+    <h2>Say it with <span>no-</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Write each sentence again with <b>nobody / no one / nothing / nowhere</b>. Remember: only ONE negative. Press <i>Check</i>.</p></div>
+    <div class="grid" style="--min:340px" id="q3"></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+  <span class="tab"><b>04</b> Fix it</span>
+  <div class="folder">
+    <h2>Find <span>the mistake</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Each sentence has one mistake. Write the correct sentence and press <i>Check</i>.</p></div>
+    <div class="grid" style="--min:340px" id="q4"></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+  <span class="tab"><b>05</b> About you</span>
+  <div class="folder">
+    <h2>Your <span>answers</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Answer each question in 1–2 sentences. Use the word in the question in your answer.</p></div>
+    <div class="grid" style="--min:340px">
+      <div class="card"><p><span class="n">1</span>Is there anything you can't live without?</p><textarea id="w0" placeholder="Yes, there's something I…"></textarea></div>
+      <div class="card"><p><span class="n">2</span>Is there anywhere you'd love to visit next year?</p><textarea id="w1"></textarea></div>
+      <div class="card"><p><span class="n">3</span>Is there anyone you talk to every day?</p><textarea id="w2"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<!-- END -->
+<section class="sec" id="end">
+  <span class="tab"><b>END</b> Case closed</span>
+  <div class="folder">
+    <h2>Send it <span>to me</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Press the button to copy all your answers, then paste them into a message to me.</p></div>
+    <div class="row"><button class="btn" id="copy" type="button">Copy my answers</button><span id="copied" hidden>Copied! Now paste it into a message.</span></div>
+    <textarea id="copyBox" hidden readonly aria-label="Your answers"></textarea>
+  </div>
+</section>
+
+</main>
+<script>
+var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+var OK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var NO='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 7.5v5.5M12 16.5v.1" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
+var XS='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function norm(s){
+  s=s.toLowerCase().replace(/[’‘`]/g,"'");
+  var C={"there's":"there is","don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","isn't":"is not","aren't":"are not","i'm":"i am","it's":"it is","no-one":"no one"};
+  s=s.replace(/[a-z]+(?:'[a-z]+|-one)?/g,function(w){return C[w]||w;});
+  return s.replace(/can not/g,'cannot').replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim();
+}
+document.getElementById('rulesBtn').addEventListener('click',function(){var i=document.getElementById('rulesImg');i.hidden=!i.hidden;this.textContent=i.hidden?'Show the rules':'Hide the rules';});
+
+var results={};
+function quiz(id,scoreId,items,opts){
+  var box=document.getElementById(id),first={};
+  function upd(){var n=Object.keys(first).length,ok=0;for(var k in first)if(first[k])ok++;
+    document.getElementById(scoreId).textContent=ok+' / '+items.length+' right first time'+(n<items.length?' · '+(items.length-n)+' left':'');results[id]=ok+'/'+items.length;}
+  items.forEach(function(it,i){
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML='<p><span class="n">'+(i+1)+'</span>'+esc(it.q).replace('___','<span class="gap">?</span>')+'</p><div class="opts"></div><p class="fb"></p>';
+    var o=c.querySelector('.opts'),g=c.querySelector('.gap'),fb=c.querySelector('.fb');
+    (opts&&opts.keep?it.o:shuffle(it.o)).forEach(function(t){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+      b.addEventListener('click',function(){
+        var right=t===it.a;
+        if(!(i in first))first[i]=right;
+        if(right){b.classList.add('right');o.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});if(g)g.textContent=t;fb.className='fb ok';fb.textContent=it.why||'Yes!';}
+        else{b.classList.add('wrong');b.disabled=true;fb.className='fb no';fb.textContent='Not quite. Try again.';}
+        upd();
+      });
+      o.append(b);
+    });
+    box.append(c);
+  });
+  upd();
+}
+function Q(q,o,why){return {q:q,o:o,a:o[0],why:why};}
+
+quiz('q1','sc1',[
+  Q("___ is at the door. Can you see who it is?",["Somebody","Anybody","Nobody"]),
+  Q("I called three times, but ___ answered.",["nobody","anybody","somebody"]),
+  Q("I didn't meet ___ new at the conference.",["anybody","nobody","somebody"],"Yes! didn't + any-: one negative."),
+  Q("___ in my class passed the test. We were all so happy!",["Everybody","Anybody","Nobody"]),
+  Q("I'm hungry, but there's ___ in the fridge.",["nothing","anything","something"]),
+  Q("Don't worry, ___ is going to be OK.",["everything","anything","nothing"]),
+  Q("I didn't understand ___. He spoke so fast!",["anything","nothing","something"]),
+  Q("I bought ___ for you. Close your eyes!",["something","anything","nothing"]),
+  Q("I lost my glasses. I looked ___!",["everywhere","anywhere","nowhere"]),
+  Q("We didn't go ___ for the holidays. We stayed home.",["anywhere","nowhere","somewhere"]),
+  Q("You can sit ___. All the seats are free.",["anywhere","nowhere","somewhere"],"Yes! any- = it doesn't matter where."),
+  Q("I want to go ___ quiet this weekend.",["somewhere","anywhere","nowhere"])
+]);
+
+var R='Real question',O='Offer or request';
+quiz('q2','sc2',[
+  {q:"Would you like something to drink?",o:[R,O],a:O,why:"An offer: I expect “yes”, so some-."},
+  {q:"Did anyone call while I was out?",o:[R,O],a:R,why:"I really don't know, so any-."},
+  {q:"Can someone open the window, please?",o:[R,O],a:O,why:"A request, so some-."},
+  {q:"Is there anywhere to park near your house?",o:[R,O],a:R,why:"I really don't know, so any-."},
+  {q:"Could I have something sweet with my coffee?",o:[R,O],a:O,why:"A request, so some-."},
+  {q:"Do you need anything else for the trip?",o:[R,O],a:R,why:"An open question: maybe yes, maybe no, so any-."}
+],{keep:true});
+
+/* typed tasks */
+function typed(id,items,prefix,isFix){
+  var box=document.getElementById(id);
+  items.forEach(function(it,i){
+    var fid=prefix+i;
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML=(isFix?'<p class="bad">'+XS+'<span><span class="n">'+(i+1)+'</span>'+esc(it.s)+'</span></p>':'<p><span class="n">'+(i+1)+'</span>'+esc(it.s)+'</p><p class="start">'+esc(it.st)+'</p>')+
+      '<input type="text" id="'+fid+'" autocomplete="off" aria-label="Your sentence '+(i+1)+'"><div class="row"><button class="small" type="button">Check</button><span class="badge" hidden></span></div><p class="model" hidden>'+esc(it.a[0])+'</p>';
+    box.append(c);
+    var inp=c.querySelector('input'),bd=c.querySelector('.badge'),md=c.querySelector('.model');
+    function check(){
+      var v=norm(inp.value);bd.hidden=false;
+      if(!v){bd.className='badge no';bd.innerHTML=NO+'Write your sentence first.';md.hidden=true;return;}
+      var ok=it.a.some(function(x){return norm(x)===v;});
+      bd.className='badge '+(ok?'ok':'no');bd.innerHTML=ok?OK+'Correct!':NO+'Not quite. Compare with the model:';
+      md.hidden=ok;
+    }
+    c.querySelector('button').addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+  });
+}
+var T3=[
+  {s:"I didn't see anybody at the gym.",st:"I saw…",a:["I saw nobody at the gym.","I saw no one at the gym."]},
+  {s:"There isn't anything in my bag.",st:"There's…",a:["There's nothing in my bag.","There is nothing in my bag."]},
+  {s:"We didn't go anywhere on Sunday.",st:"We went…",a:["We went nowhere on Sunday."]},
+  {s:"There isn't anyone at home.",st:"There's…",a:["There's no one at home.","There's nobody at home.","There is no one at home.","There is nobody at home."]},
+  {s:"She didn't say anything.",st:"She said…",a:["She said nothing."]}
+];
+var T4=[
+  {s:"Nobody know my secret.",a:["Nobody knows my secret.","No one knows my secret."]},
+  {s:"I don't have nothing to do today.",a:["I don't have anything to do today.","I have nothing to do today."]},
+  {s:"Anybody didn't call me.",a:["Nobody called me.","No one called me."]},
+  {s:"Everyone are waiting for you.",a:["Everyone is waiting for you.","Everybody is waiting for you."]},
+  {s:"I can't find my keys nowhere.",a:["I can't find my keys anywhere."]},
+  {s:"Did you go nowhere last weekend?",a:["Did you go anywhere last weekend?","Did you go somewhere last weekend?"]}
+];
+typed('q3',T3,'t',false);
+typed('q4',T4,'f',true);
+
+/* save */
+var F=[];T3.forEach(function(_,i){F.push('t'+i);});T4.forEach(function(_,i){F.push('f'+i);});F.push('w0','w1','w2');
+F.forEach(function(id){var el=document.getElementById(id),v=store.get('nsa-'+id);if(v)el.value=v;el.addEventListener('input',function(){store.set('nsa-'+id,el.value);});});
+
+/* copy */
+document.getElementById('copy').addEventListener('click',function(){
+  function val(id){return document.getElementById(id).value.trim()||'(no answer)';}
+  var out=['Nobody Saw Anything homework',''];
+  out.push('Task 1: '+(results.q1||'-')+' · Task 2: '+(results.q2||'-')+' (right first time)','');
+  out.push('TASK 3. Say it with no-');T3.forEach(function(_,i){out.push((i+1)+'. '+val('t'+i));});
+  out.push('','TASK 4. Fix it');T4.forEach(function(_,i){out.push((i+1)+'. '+val('f'+i));});
+  out.push('','TASK 5. About me');
+  ["Anything I can't live without","Anywhere I'd love to visit","Anyone I talk to every day"].forEach(function(l,i){out.push((i+1)+'. '+val('w'+i));});
+  var text=out.join('\n'),box=document.getElementById('copyBox'),msg=document.getElementById('copied');
+  function fallback(){box.hidden=false;box.value=text;box.focus();box.select();msg.hidden=false;msg.textContent='Select all the text below and copy it.';}
+  try{navigator.clipboard.writeText(text).then(function(){msg.hidden=false;msg.textContent='Copied! Now paste it into a message.';},fallback);}catch(e){fallback();}
+});
+</script>
+</body>
+</html>
