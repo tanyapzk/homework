@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap">
 <style>
-/* Same case-file look as the lesson. Short homework: instant checks, rules one tap away, copy answers at the end. */
+/* Same case-file look as the lesson. Short homework: instant checks, rules one tap away, Send my homework at the end (copy answers kept as a backup). */
 :root{
   --kraft:#EFE6D2;--sheet:#FFFDF7;--ink:#1B2433;--mut:#5E6472;--line:#D9CDB3;
   --red:#C2362F;--redsoft:#F6DCD9;--tape:#F2C230;--tapesoft:#FBEFC4;--blue:#2E5A9A;--bluesoft:#DCE4F0;--ok:#2D7D4F;--oksoft:#DAF0E2;
@@ -89,6 +89,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .btn{font-weight:700;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:.5em 1.4em;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 #copied{color:var(--ok);font-weight:700}
+.hw-alt{margin-top:.6em}
 #copyBox{min-height:11em;font-size:.8em}
 </style>
 </head>
@@ -175,13 +176,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <span class="tab"><b>END</b> Case closed</span>
   <div class="folder">
     <h2>Send it <span>to me</span></h2>
-    <div class="task"><span class="t">TASK</span><p>Press the button to copy all your answers, then paste them into a message to me.</p></div>
-    <div class="row"><button class="btn" id="copy" type="button">Copy my answers</button><span id="copied" hidden>Copied! Now paste it into a message.</span></div>
+    <div class="task"><span class="t">TASK</span><p>Press the button to send your answers to me. I'll check them and send you my comments.</p></div>
+    <div id="hw-send"></div>
+    <p class="hw-alt">Doesn't work? <button type="button" id="copy">Copy my answers</button> and paste them into our chat. <span id="copied" hidden>Copied! Now paste it into a message.</span></p>
     <textarea id="copyBox" hidden readonly aria-label="Your answers"></textarea>
   </div>
 </section>
 
 </main>
+<script src="../../assets/hw-submit.js"></script>
 <script>
 var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
 var OK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -197,7 +200,7 @@ function norm(s){
 }
 document.getElementById('rulesBtn').addEventListener('click',function(){var i=document.getElementById('rulesImg');i.hidden=!i.hidden;this.textContent=i.hidden?'Show the rules':'Hide the rules';});
 
-var results={};
+var results={},details={};
 function quiz(id,scoreId,items,opts){
   var box=document.getElementById(id),first={};
   function upd(){var n=Object.keys(first).length,ok=0;for(var k in first)if(first[k])ok++;
@@ -210,7 +213,7 @@ function quiz(id,scoreId,items,opts){
       var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
       b.addEventListener('click',function(){
         var right=t===it.a;
-        if(!(i in first))first[i]=right;
+        if(!(i in first)){first[i]=right;(details[id]=details[id]||[])[i]={q:it.q,a:t,correct:it.a,ok:right};}
         if(right){b.classList.add('right');o.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});if(g)g.textContent=t;fb.className='fb ok';fb.textContent=it.why||'Yes!';}
         else{b.classList.add('wrong');b.disabled=true;fb.className='fb no';fb.textContent='Not quite. Try again.';}
         upd();
@@ -249,6 +252,7 @@ quiz('q2','sc2',[
 ],{keep:true});
 
 /* typed tasks */
+function isRight(it,val){var v=norm(val||'');if(!v)return null;return it.a.some(function(x){return norm(x)===v;});}
 function typed(id,items,prefix,isFix){
   var box=document.getElementById(id);
   items.forEach(function(it,i){
@@ -292,18 +296,40 @@ var F=[];T3.forEach(function(_,i){F.push('t'+i);});T4.forEach(function(_,i){F.pu
 F.forEach(function(id){var el=document.getElementById(id),v=store.get('nsa-'+id);if(v)el.value=v;el.addEventListener('input',function(){store.set('nsa-'+id,el.value);});});
 
 /* copy */
-document.getElementById('copy').addEventListener('click',function(){
-  function val(id){return document.getElementById(id).value.trim()||'(no answer)';}
+function _v(id){return document.getElementById(id).value.trim();}
+function answersText(){
+  function val(id){return _v(id)||'(no answer)';}
   var out=['Nobody Saw Anything homework',''];
   out.push('Task 1: '+(results.q1||'-')+' · Task 2: '+(results.q2||'-')+' (right first time)','');
   out.push('TASK 3. Say it with no-');T3.forEach(function(_,i){out.push((i+1)+'. '+val('t'+i));});
   out.push('','TASK 4. Fix it');T4.forEach(function(_,i){out.push((i+1)+'. '+val('f'+i));});
   out.push('','TASK 5. About me');
   ["Anything I can't live without","Anywhere I'd love to visit","Anyone I talk to every day"].forEach(function(l,i){out.push((i+1)+'. '+val('w'+i));});
-  var text=out.join('\n'),box=document.getElementById('copyBox'),msg=document.getElementById('copied');
+  return out.join('\n');
+}
+document.getElementById('copy').addEventListener('click',function(){
+  var text=answersText(),box=document.getElementById('copyBox'),msg=document.getElementById('copied');
   function fallback(){box.hidden=false;box.value=text;box.focus();box.select();msg.hidden=false;msg.textContent='Select all the text below and copy it.';}
   try{navigator.clipboard.writeText(text).then(function(){msg.hidden=false;msg.textContent='Copied! Now paste it into a message.';},fallback);}catch(e){fallback();}
 });
+
+/* send */
+function _sc(id){return (details[id]||[]).filter(Boolean).length?results[id]:'not done';}
+function _quiz(id,title,topic){return {title:title,topic:topic,kind:'quiz',items:(details[id]||[]).filter(Boolean)};}
+if(window.HWSubmit){
+HWSubmit.init({student:'ksyusha',homework:'ksyusha/nobody-saw-anything',title:'Nobody Saw Anything'});
+HWSubmit.mount('hw-send',function(){
+  var Q5=["Is there anything you can't live without?","Is there anywhere you'd love to visit next year?","Is there anyone you talk to every day?"];
+  var sections=[
+    _quiz('q1','1. Pick the word','Grammar: some / any / no / every (people, things, places)'),
+    _quiz('q2','2. Some or any in questions?','Grammar: some vs any in questions (offers, requests, real questions)'),
+    {title:'3. Say it with no-',topic:'Grammar: no- words, one negative',kind:'write',items:T3.map(function(it,i){var a=_v('t'+i);return {q:it.s+' → '+it.st,a:a,correct:it.a[0],ok:isRight(it,a)};})},
+    {title:'4. Find the mistake',topic:'Grammar: some / any / no / every (error correction)',kind:'write',items:T4.map(function(it,i){var a=_v('f'+i);return {q:it.s,a:a,correct:it.a[0],ok:isRight(it,a)};})},
+    {title:'5. About you',topic:'Writing: anything / anywhere / anyone',kind:'write',items:Q5.map(function(q,i){return {q:q,a:_v('w'+i)};})}
+  ];
+  return {scores:{'Task 1':_sc('q1'),'Task 2':_sc('q2')},sections:sections,text:answersText(),empty:F.filter(function(id){return !_v(id);}).length};
+});
+}
 </script>
 </body>
 </html>
