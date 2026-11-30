@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk · Homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F1EA; --card:#FFFFFF; --ink:#16202A; --slate:#4B5664; --mute:#8A939E;
+  --line:#E2DDD2; --amber:#F2A31B; --amber-soft:#FCEBC8; --coral:#DC4B33; --coral-soft:#F9DCD5;
+  --teal:#17876B; --teal-soft:#D3EEE5; --ice:#DCE8EE; --ice-deep:#2F5D73; --sky:#7FB6D3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 400px at 85% 0%,#EAF2F6 0%,transparent 60%),linear-gradient(180deg,#E3EDF2 0%,var(--paper) 100%)}
+.hero .ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;display:block;pointer-events:none}
+.hero-in{position:relative;padding:56px 0 150px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice-deep)}
+.kicker i{width:34px;height:10px;background:repeating-linear-gradient(-45deg,var(--amber) 0 6px,var(--ink) 6px 12px);border-radius:2px}
+.hero h1{font-size:clamp(64px,11vw,128px);font-weight:900;font-stretch:125%;line-height:.88;margin:16px 0 14px;letter-spacing:-.03em}
+.hero h1 span{color:var(--amber)}
+.hero p{font-size:22px;max-width:640px;color:var(--slate);margin:0}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tag{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.75);border:1px solid var(--line);font-weight:600;font-size:15px}
+
+/* sections */
+section.task{padding:56px 0;border-top:1px solid var(--line)}
+.label{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.num{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:15px;background:var(--amber);border-radius:6px;padding:3px 9px}
+.label .what{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h2{font-size:clamp(32px,4vw,46px);font-weight:850;line-height:1.05;margin-bottom:10px}
+.lead{font-size:20px;color:var(--slate);margin:0 0 24px;max-width:960px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;font-weight:700;font-size:15px}
+.btn.solid{background:var(--ink);color:#fff}
+.btn:hover{background:var(--ink);color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+.chip{display:inline-flex;align-items:center;padding:7px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:16px;line-height:1.25;transition:all .15s;text-align:left}
+button.chip:hover{border-color:var(--ink)}
+.chip.ok{background:var(--teal-soft);border-color:var(--teal);color:#0C5A46}
+.chip.bad{background:var(--coral-soft);border-color:var(--coral);color:#8E2A1A}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* scale */
+.scale .bar{height:16px;border-radius:99px;background:linear-gradient(90deg,var(--sky) 0%,var(--teal) 32%,var(--teal) 52%,var(--amber) 72%,var(--coral) 100%)}
+.scale .ends{display:flex;justify-content:space-between;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-top:8px}
+.stops{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:20px}
+.stop{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--c)}
+.wd .w{font-family:Archivo;font-weight:800;font-size:22px;line-height:1.15}
+.wd .ru{font-size:16px;color:var(--ice-deep);font-weight:600;margin-top:2px}
+.wd .ex{font-size:16px;color:var(--slate);margin-top:6px;line-height:1.4}
+.wd .ex b{color:var(--ink);font-weight:600}
+.wd + .wd{border-top:1px dashed var(--line);padding-top:12px}
+.stop .say{margin-top:auto;background:var(--paper);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--slate)}
+.stop .say b{display:block;color:var(--ink);font-size:15px}
+.tip{margin-top:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tip div{background:var(--amber-soft);border-radius:14px;padding:14px 16px;font-size:16px}
+.tip b{font-family:Archivo}
+
+/* which word */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:12px;align-content:start}
+.q p{margin:0;font-size:17px;font-weight:500;line-height:1.45}
+.q p b{font-family:Archivo;color:var(--amber);margin-right:6px}
+.q .why{font-size:15px;color:#0C5A46;background:var(--teal-soft);border-radius:10px;padding:8px 12px}
+.q .why[hidden]{display:none}
+
+/* matching */
+.match{position:relative;display:grid;grid-template-columns:1fr 1.4fr;gap:0 160px}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mcol{display:grid;gap:10px}
+.mi{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:600;font-size:17px;text-align:left;transition:all .15s;line-height:1.3}
+.mi.l{font-family:Archivo;font-stretch:110%;font-weight:700;font-size:18px}
+.mi:hover{border-color:var(--ink)}
+.mi.sel{box-shadow:0 0 0 3px var(--amber);border-color:var(--ink)}
+.mi.done{border-color:var(--teal);background:var(--teal-soft)}
+.mi.wrong{border-color:var(--coral);background:var(--coral-soft)}
+.hint{font-size:15px;color:var(--mute);margin:-12px 0 18px}
+
+/* reactions */
+.rlay{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start}
+.rbank{background:var(--ink);color:#E8ECF0;border-radius:18px;padding:16px 18px;display:grid;gap:12px;position:sticky;top:16px}
+.rbank h4{margin:0 0 2px;font-family:Archivo;font-size:13px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px;color:#fff}
+.rbank h4 i{width:10px;height:10px;border-radius:50%}
+.rbank p{margin:0;font-size:15px;font-weight:600;line-height:1.45}
+.rq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rq .q p{font-size:17px}
+.who{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+
+/* describe */
+.dlay{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+.card ul b{font-weight:700}
+textarea{width:100%;min-height:200px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;line-height:1.5;resize:vertical;background:#fff}
+textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--amber-soft)}
+.ex-box{background:var(--paper);border-radius:12px;padding:12px 14px;font-size:16px;margin-top:12px}
+.ex-box[hidden]{display:none}
+.copied{font-size:15px;color:var(--teal);font-weight:700;align-self:center}
+
+.end{padding:56px 0 70px;text-align:center;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--paper),#E3EDF2)}
+.end h2{font-size:48px}
+.end p{font-size:19px;color:var(--slate);margin:6px 0 0}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--amber) 0 14px,var(--ink) 14px 28px)}
+
+@media (max-width:1100px){.qs{grid-template-columns:1fr 1fr}.rq{grid-template-columns:1fr}}
+@media (max-width:980px){
+  .stops{grid-template-columns:1fr 1fr}
+  .rlay{grid-template-columns:1fr}.rbank{position:static;grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  body{font-size:17px}.wrap{padding:0 16px}
+  .stops,.qs,.tip,.dlay{grid-template-columns:1fr}
+  .match{grid-template-columns:1fr 1fr;gap:0 34px}.mi{font-size:15px;padding:10px 12px}.mi.l{font-size:16px}
+  .rbank{grid-template-columns:1fr}
+  .hero p{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="ridge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 110 L160 60 L250 85 L390 20 L520 75 L640 45 L760 95 L900 15 L1030 70 L1150 40 L1290 85 L1440 55 L1440 150 L0 150Z" fill="#C9DCE6"/>
+    <path d="M0 125 L120 100 L260 118 L420 80 L560 112 L700 92 L860 124 L1000 88 L1140 116 L1300 98 L1440 112 L1440 150 L0 150Z" fill="#AFC9D7"/>
+    <path d="M0 150 L0 138 Q 360 124 720 136 T 1440 132 L1440 150Z" fill="#F4F1EA"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div class="kicker"><i></i>Homework · Unit 4</div>
+    <h1>Risk<span>.</span></h1>
+    <p>A short review of the words, idioms and reactions from our lesson. About 20 minutes.</p>
+    <div class="tags"><span class="tag">The risk scale</span><span class="tag">Which word?</span><span class="tag">Idioms</span><span class="tag">Reactions</span><span class="tag">Your turn</span></div>
+  </div>
+</header>
+
+<!-- 1 SCALE -->
+<section class="task" id="scale">
+<div class="wrap">
+  <div class="label"><span class="num"></span><span class="what">Read</span></div>
+  <h2>From "too careful" to "too risky"</h2>
+  <p class="lead">These words are close in meaning, so read the Russian and the example carefully. The grey box shows how people say it in everyday conversation.</p>
+  <div class="scale">
+    <div class="bar"></div>
+    <div class="ends"><span>too careful</span><span>just right</span><span>too risky</span></div>
+  </div>
+  <div class="stops">
+    <div class="stop" style="--c:var(--sky)">
+      <div class="wd"><div class="w">over-cautious</div><div class="ru">перестраховщик, слишком осторожный</div><div class="ex">Our new auditor is <b>over-cautious</b> — he wants a full risk assessment just to move a printer.</div></div>
+      <div class="wd"><div class="w">risk-averse</div><div class="ru">не любит рисковать, избегает риска</div><div class="ex">Finance is very <b>risk-averse</b>: no new vendor without three quotes.</div></div>
+      <div class="say"><b>"She plays it safe."</b><b>"He overthinks everything."</b></div>
+    </div>
+    <div class="stop" style="--c:#4FA08C">
+      <div class="wd"><div class="w">cautious</div><div class="ru">осторожный</div><div class="ex">She's <b>cautious</b> with new chemicals — she always reads the safety data sheet first.</div></div>
+      <div class="say"><b>"She's careful."</b><b>"He double-checks everything."</b></div>
+    </div>
+    <div class="stop" style="--c:var(--teal)">
+      <div class="wd"><div class="w">sensible</div><div class="ru">разумный, здравый</div><div class="ex">Stopping the line until the guard was fixed was a <b>sensible</b> decision.</div></div>
+      <div class="wd"><div class="w">prudent</div><div class="ru">благоразумный, предусмотрительный (formal)</div><div class="ex">It would be <b>prudent</b> to order extra masks before flu season.</div></div>
+      <div class="say"><b>"Smart call."</b><b>"That makes sense."</b></div>
+    </div>
+    <div class="stop" style="--c:var(--amber)">
+      <div class="wd"><div class="w">bold</div><div class="ru">смелый, решительный (часто +)</div><div class="ex">Closing the plant for a full day of safety training was a <b>bold</b> move — and it paid off.</div></div>
+      <div class="say"><b>"That took guts."</b><b>"A gutsy move."</b></div>
+    </div>
+    <div class="stop" style="--c:var(--coral)">
+      <div class="wd"><div class="w">rash</div><div class="ru">опрометчивый, сгоряча</div><div class="ex">Firing the whole night shift after one incident was a <b>rash</b> decision.</div></div>
+      <div class="wd"><div class="w">imprudent</div><div class="ru">неблагоразумный (formal)</div><div class="ex">It was <b>imprudent</b> to sign before Legal saw the contract.</div></div>
+      <div class="wd"><div class="w">reckless</div><div class="ru">безрассудный, наплевательский к опасности</div><div class="ex">Driving a forklift with the forks up is <b>reckless</b>.</div></div>
+      <div class="wd"><div class="w">foolhardy</div><div class="ru">безрассудно-храбрый, глупый риск</div><div class="ex">Climbing the racking without a harness to save five minutes? <b>Foolhardy.</b></div></div>
+      <div class="say"><b>"He's playing with fire."</b><b>"That's asking for trouble."</b></div>
+    </div>
+  </div>
+  <div class="tip">
+    <div><b>rash</b> vs <b>reckless</b> — <b>rash</b> = too fast, without thinking (поспешно). <b>reckless</b> = you know it's dangerous and do it anyway (наплевать на опасность).</div>
+    <div><b>cautious</b> vs <b>over-cautious</b> — <b>cautious</b> is usually good. <b>over-cautious</b> is a criticism: so careful that it slows everyone down.</div>
+  </div>
+</div>
+</section>
+
+<!-- 2 WHICH WORD -->
+<section class="task" id="which">
+<div class="wrap">
+  <div class="label"><span class="num"></span><span class="what">Choose</span></div>
+  <h2>Which word fits best?</h2>
+  <p class="lead">Read each situation and tap the best word.</p>
+  <div class="qs" id="whichBox">
+    <div class="q" data-ok="over-cautious"><p><b>1</b>The new ladder arrived certified yesterday, but Mark won't let anyone use it until it has been inspected twice more.</p>
+      <div class="chips"><button class="chip">sensible</button><button class="chip">over-cautious</button><button class="chip">reckless</button></div>
+      <div class="why" hidden>Too careful — it's slowing everyone down. (перестраховка)</div></div>
+    <div class="q" data-ok="risk-averse"><p><b>2</b>Our CFO never puts money into anything new unless it's 100% proven. "Let's wait and see" is her favorite phrase.</p>
+      <div class="chips"><button class="chip">bold</button><button class="chip">rash</button><button class="chip">risk-averse</button></div>
+      <div class="why" hidden>She avoids risk in general — that's her style.</div></div>
+    <div class="q" data-ok="sensible"><p><b>3</b>After a near miss, Sam stopped the line, checked the sensor and only then restarted it.</p>
+      <div class="chips"><button class="chip">sensible</button><button class="chip">foolhardy</button><button class="chip">over-cautious</button></div>
+      <div class="why" hidden>Just right — careful, but not too careful.</div></div>
+    <div class="q" data-ok="bold"><p><b>4</b>Jen suggested switching suppliers in the middle of the year to cut costs by 20%. Risky — but she had the numbers to back it up.</p>
+      <div class="chips"><button class="chip">reckless</button><button class="chip">bold</button><button class="chip">cautious</button></div>
+      <div class="why" hidden>A risk, but a thought-through one. (смело, но обдуманно)</div></div>
+    <div class="q" data-ok="rash"><p><b>5</b>Tom replied "Approved!" to a 40-page change request two minutes after it landed in his inbox.</p>
+      <div class="chips"><button class="chip">prudent</button><button class="chip">rash</button><button class="chip">risk-averse</button></div>
+      <div class="why" hidden>Too fast, without thinking. (сгоряча, не вчитываясь)</div></div>
+    <div class="q" data-ok="reckless"><p><b>6</b>A contractor turned off the smoke detector so it wouldn't "beep all day" while he was welding.</p>
+      <div class="chips"><button class="chip">bold</button><button class="chip">sensible</button><button class="chip">reckless</button></div>
+      <div class="why" hidden>He knows it's dangerous and does it anyway.</div></div>
+  </div>
+  <div class="btns"><button class="btn" id="whichReset">Start again</button></div>
+</div>
+</section>
+
+<!-- 3 IDIOMS MATCH -->
+<section class="task" id="idioms">
+<div class="wrap">
+  <div class="label"><span class="num"></span><span class="what">Match</span></div>
+  <h2>Idioms: what do they mean?</h2>
+  <p class="lead">Match each idiom to its meaning.</p>
+  <p class="hint">Tap an idiom on the left, then its meaning on the right.</p>
+  <div class="match" id="matchBox">
+    <svg class="lines" id="matchLines"></svg>
+    <div class="mcol" id="mL"></div>
+    <div class="mcol" id="mR"></div>
+  </div>
+  <div class="btns"><button class="btn" id="mReset">Start again</button><button class="btn" id="mShow">Show answers</button></div>
+</div>
+</section>
+
+<!-- 4 REACTIONS -->
+<section class="task" id="react">
+<div class="wrap">
+  <div class="label"><span class="num"></span><span class="what">React</span></div>
+  <h2>How would you react?</h2>
+  <p class="lead">A colleague tells you something. Tap the most natural reaction.</p>
+  <div class="rlay">
+    <div class="rq" id="reactBox">
+      <div class="q" data-ok="He got lucky."><div class="who">Colleague</div><p>"The new guy skipped lockout to clear a jam. Nothing happened, thank God."</p>
+        <div class="chips"><button class="chip">Good call.</button><button class="chip">He got lucky.</button><button class="chip">Good for him!</button></div></div>
+      <div class="q" data-ok="Good call."><div class="who">Colleague</div><p>"Lisa ran a test batch before changing the whole line — and found a big problem."</p>
+        <div class="chips"><button class="chip">Yikes.</button><button class="chip">I'm not sold.</button><button class="chip">Good call.</button></div></div>
+      <div class="q" data-ok="Yikes."><div class="who">Colleague</div><p>"A forklift hit the rack in Aisle 4. Nobody was hurt, but about 200 boxes came down."</p>
+        <div class="chips"><button class="chip">Yikes.</button><button class="chip">Smart move.</button><button class="chip">That's a big "if".</button></div></div>
+      <div class="q" data-ok="No way!"><div class="who">Colleague</div><p>"Guess what — our injury rate dropped by 60% this year."</p>
+        <div class="chips"><button class="chip">Oof, that's rough.</button><button class="chip">No way!</button><button class="chip">I wouldn't go that far.</button></div></div>
+      <div class="q" data-ok='That&#39;s a big "if".'><div class="who">Colleague</div><p>"We'll make the deadline — if the supplier delivers on time and nobody gets sick."</p>
+        <div class="chips"><button class="chip">Get out of here!</button><button class="chip">That's a big "if".</button><button class="chip">Good for her!</button></div></div>
+      <div class="q" data-ok="I wouldn't go that far."><div class="who">Colleague</div><p>"Dan forgot his gloves once. Honestly, he's totally reckless."</p>
+        <div class="chips"><button class="chip">I wouldn't go that far.</button><button class="chip">Smart move.</button><button class="chip">Wait, what?</button></div></div>
+    </div>
+    <aside class="rbank">
+      <div><h4><i style="background:var(--amber)"></i>Surprise</h4><p>No way! · Wait, what? · Get out of here!</p></div>
+      <div><h4><i style="background:var(--teal)"></i>Approval</h4><p>Good call. · Smart move. · Good for her!</p></div>
+      <div><h4><i style="background:var(--coral)"></i>Worry</h4><p>Yikes. · Oof, that's rough. · He got lucky.</p></div>
+      <div><h4><i style="background:var(--sky)"></i>Doubt</h4><p>I'm not sold. · That's a big "if". · I wouldn't go that far. · I see the logic, but…</p></div>
+    </aside>
+  </div>
+  <div class="btns"><button class="btn" id="reactReset">Start again</button></div>
+</div>
+</section>
+
+<!-- 5 DESCRIBE -->
+<section class="task" id="describe">
+<div class="wrap">
+  <div class="label"><span class="num"></span><span class="what">Write</span></div>
+  <h2>Your turn: describe someone</h2>
+  <p class="lead">Think of a colleague, a manager or a friend. Where are they on the risk scale? Write 3–4 sentences, then press <b>Send my homework</b> — I'll see all your answers.</p>
+  <div class="dlay">
+    <div class="card">
+      <h3>Try to use</h3>
+      <ul>
+        <li><b>one adjective</b> from the scale (risk-averse, sensible, bold, rash…)</li>
+        <li><b>one idiom</b> (play it safe, stick your neck out, push your luck, it paid off…)</li>
+        <li><b>one phrase:</b> She's the type who… · We're total opposites when it comes to… · It drives me crazy when…</li>
+      </ul>
+      <div class="btns"><button class="btn" id="exBtn">See an example</button></div>
+      <div class="ex-box" id="exBox" hidden>My manager is pretty <b>risk-averse</b>. <b>She's the type who</b> reads every report twice before she signs it. <b>We're total opposites when it comes to</b> new ideas — I like to try things fast. But last year she <b>stuck her neck out</b> for a new training program, and <b>it really paid off</b>.</div>
+    </div>
+    <div>
+      <textarea id="txt" placeholder="Start writing here…"></textarea>
+      <div id="hw-send" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>Nice work.</h2>
+    <p>Don't forget to press <b>Send my homework</b> in the last task.</p>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<script>
+document.querySelectorAll('section.task .num').forEach((n, i) => n.textContent = String(i + 1).padStart(2, '0'));
+
+/* choose-the-answer blocks */
+function quiz(boxId, resetId) {
+  const box = document.getElementById(boxId);
+  box.querySelectorAll('.q').forEach(q => q.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+    q.querySelectorAll('.chip').forEach(x => x.classList.remove('ok', 'bad'));
+    const right = c.textContent.trim() === q.dataset.ok;
+    if (!q.dataset.first) q.dataset.first = c.textContent.trim();
+    c.classList.add(right ? 'ok' : 'bad');
+    const why = q.querySelector('.why'); if (why) why.hidden = !right;
+  })));
+  document.getElementById(resetId).onclick = () => {
+    box.querySelectorAll('.chip').forEach(x => x.classList.remove('ok', 'bad'));
+    box.querySelectorAll('.why').forEach(w => w.hidden = true);
+  };
+}
+quiz('whichBox', 'whichReset');
+quiz('reactBox', 'reactReset');
+
+/* matching with lines */
+const M1 = {};
+let PAIRS;
+(function () {
+  const pairs = PAIRS = [
+    ['stick your neck out', 'take a personal risk to support an idea or a person'],
+    ['it paid off', 'the risk brought a good result'],
+    ['it backfired', 'it had the opposite result to what you wanted'],
+    ['better safe than sorry', "it's better to be careful now than to have problems later"],
+    ['be playing with fire', 'be doing something very dangerous'],
+    ['push your luck', 'keep taking risks after you were lucky once'],
+    ['that took guts', 'that needed a lot of courage'],
+  ];
+  const rightOrder = [3, 6, 0, 5, 1, 4, 2];
+  const L = document.getElementById('mL'), R = document.getElementById('mR'), svg = document.getElementById('matchLines'), box = document.getElementById('matchBox');
+  let made = {}, selL = null;
+  pairs.forEach((p, i) => { const b = document.createElement('button'); b.className = 'mi l'; b.textContent = p[0]; b.dataset.i = i; L.appendChild(b); });
+  rightOrder.forEach(i => { const b = document.createElement('button'); b.className = 'mi r'; b.textContent = pairs[i][1]; b.dataset.i = i; R.appendChild(b); });
+  function draw() {
+    const br = box.getBoundingClientRect(); svg.innerHTML = '';
+    Object.entries(made).forEach(([li, ri]) => {
+      const a = L.querySelector(`[data-i="${li}"]`).getBoundingClientRect(), b = R.querySelector(`[data-i="${ri}"]`).getBoundingClientRect();
+      const x1 = a.right - br.left, y1 = a.top + a.height / 2 - br.top, x2 = b.left - br.left, y2 = b.top + b.height / 2 - br.top;
+      const col = li === ri ? '#17876B' : '#DC4B33', mx = (x1 + x2) / 2;
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', `M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+      p.setAttribute('stroke', col); p.setAttribute('stroke-width', '4'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(p);
+      [[x1, y1], [x2, y2]].forEach(([x, y]) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 6); c.setAttribute('fill', col); svg.appendChild(c); });
+    });
+    L.querySelectorAll('.mi').forEach(b => { const m = made[b.dataset.i]; b.classList.toggle('done', m !== undefined && m === b.dataset.i); b.classList.toggle('wrong', m !== undefined && m !== b.dataset.i); });
+    R.querySelectorAll('.mi').forEach(b => { const li = Object.keys(made).find(k => made[k] === b.dataset.i); b.classList.toggle('done', li !== undefined && li === b.dataset.i); b.classList.toggle('wrong', li !== undefined && li !== b.dataset.i); });
+  }
+  L.addEventListener('click', e => { const b = e.target.closest('.mi'); if (!b) return; L.querySelectorAll('.mi').forEach(x => x.classList.remove('sel')); if (selL === b.dataset.i) { selL = null; return; } selL = b.dataset.i; b.classList.add('sel'); });
+  R.addEventListener('click', e => {
+    const b = e.target.closest('.mi'); if (!b || selL === null) return;
+    Object.keys(made).forEach(k => { if (made[k] === b.dataset.i) delete made[k]; });
+    if (!(selL in M1)) M1[selL] = b.dataset.i;
+    made[selL] = b.dataset.i; selL = null; L.querySelectorAll('.mi').forEach(x => x.classList.remove('sel')); draw();
+  });
+  document.getElementById('mReset').onclick = () => { made = {}; selL = null; L.querySelectorAll('.mi').forEach(x => x.classList.remove('sel')); draw(); };
+  document.getElementById('mShow').onclick = () => { made = {}; pairs.forEach((_, i) => made[i] = String(i)); draw(); };
+  addEventListener('resize', draw);
+})();
+
+/* example + copy */
+document.getElementById('exBtn').onclick = function () { const b = document.getElementById('exBox'); b.hidden = !b.hidden; this.textContent = b.hidden ? 'See an example' : 'Hide the example'; };
+const txt = document.getElementById('txt');
+try { txt.value = localStorage.getItem('nastya-risk-hw') || ''; } catch (e) {}
+txt.addEventListener('input', () => { try { localStorage.setItem('nastya-risk-hw', txt.value); } catch (e) {} });
+</script>
+<script src="../../assets/hw-submit.js"></script>
+<script>
+function quizItems(boxId) {
+  return [...document.querySelectorAll('#' + boxId + ' .q')].map(q => ({
+    q: q.querySelector('p').textContent.replace(/^\d+/, '').trim(),
+    a: q.dataset.first || '', correct: q.dataset.ok, ok: q.dataset.first === q.dataset.ok }));
+}
+function answersText() {
+  const out = [];
+  [['Which word fits best?', 'whichBox'], ['How would you react?', 'reactBox']].forEach(([t, id]) => {
+    out.push(t); quizItems(id).forEach((x, i) => out.push(`${i + 1}. ${x.a || '—'}${x.a && !x.ok ? ' (right: ' + x.correct + ')' : ''}`)); out.push('');
+  });
+  out.push('Idioms'); PAIRS.forEach((p, i) => out.push(`${p[0]} — ${M1[i] !== undefined ? PAIRS[+M1[i]][1] : '—'}`)); out.push('');
+  out.push('Describe someone'); out.push(txt.value.trim() || '—');
+  return out.join('\n');
+}
+HWSubmit.init({ student: 'nastya', homework: 'nastya/risk', title: 'Risk' });
+HWSubmit.mount('hw-send', () => {
+  const w = quizItems('whichBox'), r = quizItems('reactBox');
+  const m = PAIRS.map((p, i) => ({ q: p[0], a: M1[i] !== undefined ? PAIRS[+M1[i]][1] : '', correct: p[1], ok: M1[i] === String(i) }));
+  const sc = xs => xs.every(x => x.a) ? `${xs.filter(x => x.ok).length}/${xs.length}` : 'not done';
+  const scores = { 'Which word': sc(w), 'Idioms': sc(m), 'Reactions': sc(r) };
+  const sections = [
+    { title: '2. Which word fits best?', topic: 'Risk adjectives: over-cautious → reckless', skill: 'vocabulary', kind: 'quiz', items: w },
+    { title: '3. Idioms: what do they mean?', topic: 'Risk idioms', skill: 'vocabulary', kind: 'quiz', items: m },
+    { title: '4. How would you react?', topic: 'Reactions (spoken English)', skill: 'speaking', kind: 'quiz', items: r },
+    { title: '5. Describe someone', topic: 'Describing attitude to risk', skill: 'writing', kind: 'write', items: [{ q: 'Describe someone: where are they on the risk scale?', a: txt.value.trim() }] },
+  ];
+  const empty = [...w, ...m, ...r].filter(x => !x.a).length + (txt.value.trim() ? 0 : 1);
+  return { scores, sections, text: answersText(), empty };
+});
+</script>
+</body>
+</html>
