@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Somewhere, Somehow Homework</title>
+<meta property="og:title" content="Somewhere, Somehow: Homework">
+<meta property="og:description" content="Some, any, no, every and the tricky words: anytime, sometimes, anymore, anyway, somehow.">
+<meta property="og:image" content="https://tanyapzk.github.io/vocabulary-app/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@700&display=swap">
+<style>
+/* Same detective's-notebook look as the lesson. About 30 minutes: a short rule before every task, an explanation after every answer, Send my homework at the end. */
+:root{
+  --desk:#E8E2D3;--paper:#FFFDF6;--rule:#DFE6F2;--margin:#E0645A;
+  --ink:#1F2A44;--mut:#646A7A;--blue:#2E4FA6;--bluesoft:#E3E9F7;
+  --hl:#E6F57E;--pinksoft:#FCE9ED;--note:#FFF0A8;
+  --ok:#2E7D4F;--oksoft:#DDF1E3;--bad:#C6382F;--badsoft:#F9DEDA;
+  --serif:"DM Serif Display",Georgia,serif;--body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Caveat","Comic Sans MS",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 clamp(17px,1.3vw,23px)/1.45 var(--body)}
+main{max-width:1300px;margin:auto;padding:0 clamp(16px,3vw,48px) 14vh}
+p{margin:0}
+button{font:inherit;color:inherit}
+mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;font-weight:700;padding:0 .1em}
+s{color:var(--bad);text-decoration-thickness:2px}
+
+.hero{padding-block:7vh 2vh;display:flex;flex-direction:column;gap:.55em}
+.hero .kick{font:700 clamp(1.5rem,2.4vw,2.2rem)/1 var(--hand);color:var(--margin);transform:rotate(-2deg);align-self:flex-start}
+.hero h1{font:400 clamp(3rem,8vw,6.5rem)/.92 var(--serif);margin:0}
+.hero h1 em{color:var(--blue)}
+.hero .sub{color:var(--mut);max-width:40em}
+.guidebtn{align-self:flex-start;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:.45em 1.2em;font-weight:700;cursor:pointer}
+.guide{max-width:min(100%,620px);display:block;border-radius:8px;box-shadow:0 10px 24px -14px rgba(31,42,68,.5)}
+
+.sec{padding-top:6vh}
+.page{position:relative;background:var(--paper);border-radius:6px;box-shadow:0 2px 0 #cfc7b4,0 14px 30px -18px rgba(31,42,68,.45);
+  background-image:linear-gradient(90deg,transparent 40px,var(--margin) 40px,var(--margin) 42px,transparent 42px);
+  padding:1em clamp(14px,2vw,28px) 1.2em clamp(56px,4.6vw,76px)}
+.tag{position:absolute;top:-15px;right:22px;background:var(--note);padding:.15em .9em;font:700 1.1em/1.2 var(--hand);transform:rotate(2deg);box-shadow:0 3px 6px -3px rgba(0,0,0,.3)}
+.num{position:absolute;left:0;top:.55em;width:40px;text-align:center;font:700 2em/1 var(--hand);color:var(--margin)}
+h2{font:400 clamp(1.9rem,3.6vw,3rem)/1.02 var(--serif);margin:0 0 .35em}
+h2 em{color:var(--blue)}
+.task{display:flex;gap:.7em;align-items:flex-start;margin:.2em 0 .8em;max-width:60em}
+.task .t{font:700 .66em var(--body);letter-spacing:.12em;background:var(--blue);color:#fff;border-radius:4px;padding:.25em .55em;flex:none;margin-top:.3em}
+.score{display:inline-block;font-weight:700;font-size:.8em;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.1em .8em;margin-bottom:.8em}
+
+/* rule box shown before each task */
+.remember{background:var(--note);border-radius:6px;padding:.6em .9em;margin-bottom:.9em;box-shadow:0 3px 6px -4px rgba(0,0,0,.35)}
+.remember .h{font:700 1.35em/1 var(--hand);color:var(--margin);margin-bottom:.25em}
+.rgrid{display:grid;gap:6px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--rmin,300px)),1fr));font-size:.9em}
+.rgrid p b{color:var(--blue)}
+.rgrid p.x{grid-column:1/-1}
+
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,280px)),1fr))}
+.card{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:.55em .85em;display:flex;flex-direction:column;gap:.4em}
+.n{font:700 1.2em/1 var(--hand);color:var(--margin);margin-right:.35em}
+.gap{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--blue);text-align:center;font-weight:700;color:var(--blue);padding:0 .2em}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{background:var(--paper);border:2px solid #C9CEDA;border-radius:999px;padding:.12em .8em;cursor:pointer;font-weight:600;font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--badsoft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{font-size:.84em;font-weight:600;min-height:1.1em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+
+input[type=text]{font:inherit;font-size:.95em;width:100%;border:2px solid #C9CEDA;border-radius:8px;padding:.35em .65em;background:var(--paper);color:var(--ink)}
+input[type=text]:focus,textarea:focus{border-color:var(--ink);outline:none}
+textarea{font:inherit;font-size:.95em;width:100%;min-height:3.2em;border:2px solid #C9CEDA;border-radius:8px;padding:.4em .65em;background:var(--paper);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.small{background:transparent;border:2px solid var(--ink);border-radius:999px;padding:.1em .85em;cursor:pointer;font-weight:700;font-size:.82em}
+.small:hover{background:var(--hl)}
+.badge{display:inline-flex;align-items:center;gap:.35em;font-size:.84em;font-weight:700}
+.badge.ok{color:var(--ok)}.badge.no{color:var(--bad)}
+.badge svg{flex:none}
+.model{border-left:4px solid var(--ok);padding:.1em .7em;color:var(--ok);font-weight:600;font-size:.92em}
+.bad{display:flex;gap:.45em;align-items:flex-start}
+.bad svg{flex:none;margin-top:.25em;color:var(--bad)}
+.wlab{font-weight:700;color:var(--blue);font-size:.8em;letter-spacing:.1em}
+.wlab mark{color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+
+.btn{font-weight:700;background:var(--blue);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:.5em 1.4em;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.hw-alt{margin-top:.6em}
+#copied{color:var(--ok);font-weight:700}
+#copyBox{min-height:11em;font-size:.8em}
+@media (max-width:640px){.page{padding-left:48px;background-image:linear-gradient(90deg,transparent 32px,var(--margin) 32px,var(--margin) 34px,transparent 34px)}.num{width:32px;font-size:1.7em}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="kick">homework · the case goes on</p>
+  <h1>Somewhere,<br><em>somehow.</em></h1>
+  <p class="sub">Six short tasks, about 30 minutes. Every task starts with a short rule, and after every answer you'll see why. Your writing is saved on this device, so you can stop and come back.</p>
+  <button class="guidebtn" type="button" id="guideBtn">Show the full guide</button>
+  <img class="guide" id="guideImg" src="some-any-no-every-guide.png" alt="Guide: some, any, no, every and the tricky words" hidden>
+</header>
+
+<!-- 1 LOGIC -->
+<section class="sec" id="s1">
+  <div class="page"><span class="num">1</span><span class="tag">the logic</span>
+    <h2>Some, any, no <em>or every?</em></h2>
+    <div class="remember"><p class="h">Ask yourself</p><div class="rgrid">
+      <p><b>Positive?</b> some-: I met <mark>someone</mark> nice.</p>
+      <p><b>Negative?</b> not + any- or no-, ONE negative: I didn't see <mark>anyone</mark> = I saw <mark>no one</mark>.</p>
+      <p><b>Starts the sentence?</b> no-: <mark>Nobody</mark> came. <s>Anybody didn't come.</s></p>
+      <p><b>Question?</b> real question: any- (Did <mark>anyone</mark> call?). Offer or request: some- (Would you like <mark>something</mark>?)</p>
+      <p class="x"><b>Exception!</b> any- in a positive sentence = it doesn't matter who / what / where: Sit <mark>anywhere</mark>. <mark>Anyone</mark> can do it.</p>
+    </div></div>
+    <div class="task"><span class="t">TASK</span><p>Choose the word. After each answer, read why.</p></div>
+    <span class="score" id="sc1"></span>
+    <div class="grid" id="q1"></div>
+  </div>
+</section>
+
+<!-- 2 TIME -->
+<section class="sec" id="s2">
+  <div class="page"><span class="num">2</span><span class="tag">time words</span>
+    <h2>Anytime, sometime, <em>sometimes</em></h2>
+    <div class="remember"><p class="h">Remember</p><div class="rgrid" style="--rmin:260px">
+      <p><b>anytime</b> = whenever you want: Call me <mark>anytime</mark>. “Thanks!” “<mark>Anytime!</mark>”</p>
+      <p><b>sometime</b> = one day, not sure when: Let's meet <mark>sometime</mark>.</p>
+      <p><b>sometimes</b> = not always: I <mark>sometimes</mark> cook.</p>
+      <p><b>some time</b> = a period of time: I need <mark>some time</mark>.</p>
+      <p><b>someday</b> = one day in the future, a dream: <mark>Someday</mark> I'll travel the world.</p>
+    </div></div>
+    <div class="task"><span class="t">TASK</span><p>Choose the word that fits.</p></div>
+    <span class="score" id="sc2"></span>
+    <div class="grid" id="q2"></div>
+  </div>
+</section>
+
+<!-- 3 ONE OR TWO -->
+<section class="sec" id="s3">
+  <div class="page"><span class="num">3</span><span class="tag">one word or two?</span>
+    <h2>One word <em>or two?</em></h2>
+    <div class="remember"><p class="h">Remember</p><div class="rgrid" style="--rmin:260px">
+      <p><b>anymore</b> = not now (with not): I don't smoke <mark>anymore</mark>.<br><b>any more</b> = more of something: I don't want <mark>any more</mark> tea.</p>
+      <p><b>everyday</b> = normal + noun: <mark>everyday</mark> clothes.<br><b>every day</b> = each day: I run <mark>every day</mark>.</p>
+      <p><b>everyone</b> = all people: <mark>Everyone</mark> came.<br><b>every one</b> = each single one: <mark>every one</mark> of the cakes.</p>
+      <p><b>no one</b> = nobody: <mark>No one</mark> called.<br><b>none</b> = not one (+ of): <mark>None</mark> of them called.</p>
+    </div></div>
+    <div class="task"><span class="t">TASK</span><p>Choose the right spelling.</p></div>
+    <span class="score" id="sc3"></span>
+    <div class="grid" id="q3"></div>
+  </div>
+</section>
+
+<!-- 4 LITTLE WORDS -->
+<section class="sec" id="s4">
+  <div class="page"><span class="num">4</span><span class="tag">little words</span>
+    <h2>Anyway, <em>somehow</em> &amp; co.</h2>
+    <div class="remember"><p class="h">Remember</p><div class="rgrid" style="--rmin:260px">
+      <p><b>anyway</b> = 1) back to the topic: <mark>Anyway</mark>, how are you? 2) still, it doesn't matter: It rained, but we went <mark>anyway</mark>. (anyhow = anyway)</p>
+      <p><b>somehow</b> = in some way, we don't know how: <mark>Somehow</mark>, the cat opened the door.</p>
+      <p><b>or something / or anything</b> = or a similar thing: pizza <mark>or something</mark>. Do you need water <mark>or anything</mark>?</p>
+      <p><b>nowhere near</b> = not even close: I'm <mark>nowhere near</mark> ready.</p>
+      <p><b>everything</b> = the most important thing: My family is <mark>everything</mark> to me.</p>
+    </div></div>
+    <div class="task"><span class="t">TASK</span><p>Choose the word that fits.</p></div>
+    <span class="score" id="sc4"></span>
+    <div class="grid" id="q4"></div>
+  </div>
+</section>
+
+<!-- 5 FIX -->
+<section class="sec" id="s5">
+  <div class="page"><span class="num">5</span><span class="tag">fix it</span>
+    <h2>Find <em>the mistake</em></h2>
+    <div class="task"><span class="t">TASK</span><p>Each sentence has one mistake. Write the correct sentence and press <i>Check</i>. If it's not right, compare with the model and read why.</p></div>
+    <div class="grid" style="--min:340px" id="q5"></div>
+  </div>
+</section>
+
+<!-- 6 ABOUT YOU -->
+<section class="sec" id="s6">
+  <div class="page"><span class="num">6</span><span class="tag">about you</span>
+    <h2>Your <em>sentences</em></h2>
+    <div class="task"><span class="t">TASK</span><p>Answer each question in 1–2 sentences. Use the word in yellow.</p></div>
+    <div class="grid" style="--min:340px">
+      <div class="card"><p class="wlab"><mark>ANYMORE</mark></p><p>What did you do as a child that you don't do anymore?</p><textarea id="w0"></textarea></div>
+      <div class="card"><p class="wlab"><mark>SOMETIMES</mark></p><p>What do you sometimes do when you can't sleep?</p><textarea id="w1"></textarea></div>
+      <div class="card"><p class="wlab"><mark>SOMEDAY</mark></p><p>What do you want to do someday?</p><textarea id="w2"></textarea></div>
+      <div class="card"><p class="wlab"><mark>ANYWAY</mark></p><p>Write about a time you did something anyway, even when it was hard.</p><textarea id="w3"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<!-- END -->
+<section class="sec" id="end">
+  <div class="page"><span class="tag">case closed</span>
+    <h2>Send it <em>to me</em></h2>
+    <div class="task"><span class="t">TASK</span><p>Press the button to send your answers to me. I'll check them and send you my comments.</p></div>
+    <div id="hw-send"></div>
+    <p class="hw-alt">Doesn't work? <button type="button" id="copy">Copy my answers</button> and paste them into our chat. <span id="copied" hidden>Copied! Now paste it into a message.</span></p>
+    <textarea id="copyBox" hidden readonly aria-label="Your answers"></textarea>
+  </div>
+</section>
+
+</main>
+<script src="../../assets/hw-submit.js"></script>
+<script>
+var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+var OK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var NO='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 7.5v5.5M12 16.5v.1" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
+var XS='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function norm(s){
+  s=s.toLowerCase().replace(/[’‘`]/g,"'");
+  var C={"there's":"there is","don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","isn't":"is not","aren't":"are not","i'm":"i am","it's":"it is","we're":"we are","no-one":"no one"};
+  s=s.replace(/[a-z]+(?:'[a-z]+|-one)?/g,function(w){return C[w]||w;});
+  return s.replace(/can not/g,'cannot').replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim();
+}
+document.getElementById('guideBtn').addEventListener('click',function(){var i=document.getElementById('guideImg');i.hidden=!i.hidden;this.textContent=i.hidden?'Show the full guide':'Hide the guide';});
+
+var results={},details={};
+function quiz(id,scoreId,items){
+  var box=document.getElementById(id),first={};
+  function upd(){var n=Object.keys(first).length,ok=0;for(var k in first)if(first[k])ok++;
+    document.getElementById(scoreId).textContent=ok+' / '+items.length+' right first time'+(n<items.length?' · '+(items.length-n)+' left':'');results[id]=ok+'/'+items.length;}
+  items.forEach(function(it,i){
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML='<p><span class="n">'+(i+1)+'</span>'+esc(it.q).replace('___','<span class="gap">?</span>')+'</p><div class="opts"></div><p class="fb"></p>';
+    var o=c.querySelector('.opts'),g=c.querySelector('.gap'),fb=c.querySelector('.fb');
+    shuffle(it.o).forEach(function(t){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+      b.addEventListener('click',function(){
+        var right=t===it.o[0];
+        if(!(i in first)){first[i]=right;(details[id]=details[id]||[])[i]={q:it.q,a:t,correct:it.o[0],ok:right};}
+        if(right){b.classList.add('right');o.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});if(g)g.textContent=t;fb.className='fb ok';fb.textContent='Yes! '+it.why;}
+        else{b.classList.add('wrong');b.disabled=true;fb.className='fb no';fb.textContent='Not quite. Look at the rule above and try again.';}
+        upd();
+      });
+      o.append(b);
+    });
+    box.append(c);
+  });
+  upd();
+}
+function Q(q,o,why){return {q:q,o:o,why:why};}
+
+quiz('q1','sc1',[
+  Q("I'm hungry. Let's get ___ to eat.",["something","anything","nothing"],"A positive sentence: some-."),
+  Q("I didn't tell ___ about the surprise.",["anyone","no one","someone"],"Didn't + any-. Only one negative."),
+  Q("___ called today. The phone was quiet all day.",["Nobody","Anybody","Somebody"],"At the start of a negative sentence: no-."),
+  Q("Do you need ___ else from the store?",["anything","something","nothing"],"A real question: maybe yes, maybe no. So any-."),
+  Q("Would you like ___ to drink?",["something","anything","nothing"],"An offer: I expect “yes”. So some-."),
+  Q("Sit ___. All the seats are free.",["anywhere","somewhere","nowhere"],"Positive, but it doesn't matter where: any-."),
+  Q("The test is really easy. ___ can pass it.",["Anyone","No one","Everyone"],"It doesn't matter who: any-."),
+  Q("I looked ___ for my phone. It was in my bag!",["everywhere","anywhere","nowhere"],"All the places: every-."),
+  Q("There's ___ to sit. All the chairs are taken.",["nowhere","anywhere","somewhere"],"There's + no-: one negative."),
+  Q("Can ___ help me carry this box, please?",["someone","anyone","no one"],"A request: I expect “yes”. So some-.")
+]);
+quiz('q2','sc2',[
+  Q("“Thank you so much!” “___! Happy to help.”",["Anytime","Sometime","Someday"],"A friendly answer to “thank you”: Anytime!"),
+  Q("I ___ go to the gym, but not every week.",["sometimes","sometime","some time"],"Not always: sometimes."),
+  Q("Learning to drive takes ___.",["some time","sometime","sometimes"],"A period of time: two words."),
+  Q("Let's have dinner together ___ next week.",["sometime","sometimes","some time"],"One day, we don't know when: sometime."),
+  Q("___ I'll have a big house with a garden.",["Someday","Sometimes","Anytime"],"A dream about the future: someday."),
+  Q("You can call me ___. I'm always awake late.",["anytime","sometimes","some time"],"Whenever you want: anytime."),
+  Q("I need ___ alone to think about it.",["some time","sometime","sometimes"],"A period of time: two words."),
+  Q("We ___ order pizza on Fridays, when we're too tired to cook.",["sometimes","sometime","someday"],"From time to time: sometimes.")
+]);
+quiz('q3','sc3',[
+  Q("I used to eat meat, but I don't eat it ___.",["anymore","any more"],"Not now, not like before: one word."),
+  Q("No, thanks. I don't want ___ soup. I'm full.",["any more","anymore"],"More of something: two words."),
+  Q("These are my ___ shoes. I wear them all the time.",["everyday","every day"],"Normal, usual + noun: one word."),
+  Q("I check my email ___.",["every day","everyday"],"Each day: two words."),
+  Q("___ in my class likes the new teacher.",["Everyone","Every one"],"All the people: one word."),
+  Q("I read ___ of her books. They're all great.",["every one","everyone"],"Each single one (+ of): two words."),
+  Q("“How many cookies are left?” “___. Persik ate them!”",["None","No one"],"Not one (about things): none."),
+  Q("___ answered the door, so I left.",["No one","None"],"Nobody: no one.")
+]);
+quiz('q4','sc4',[
+  Q("The weather was terrible, but we had a picnic ___.",["anyway","somehow","sometime"],"It didn't matter, we still did it: anyway."),
+  Q("___, where was I? Oh yes, the party!",["Anyway","Somehow","Anytime"],"Going back to the topic: anyway."),
+  Q("I lost my keys, but ___ I got into the house.",["somehow","anyway","anytime"],"We don't know how: somehow."),
+  Q("Let's watch a movie or ___ tonight.",["something","anything","nothing"],"Positive suggestion: or something."),
+  Q("I didn't have breakfast or ___. I was late.",["anything","something","nothing"],"With not: or anything."),
+  Q("The project is ___ finished. We need two more weeks.",["nowhere near","anywhere near","somewhere near"],"Not even close: nowhere near."),
+  Q("My friends are ___ to me.",["everything","anything","something"],"The most important thing: everything."),
+  Q("Don't worry, we'll find the money ___.",["somehow","anyway","sometime"],"In some way, we don't know how yet: somehow.")
+]);
+
+/* typed fix */
+var T5=[
+  {s:"I didn't see nobody at the store.",a:["I didn't see anybody at the store.","I didn't see anyone at the store.","I saw nobody at the store.","I saw no one at the store."],why:"Only one negative: didn't + any-, or no- without not."},
+  {s:"Anybody didn't come to the meeting.",a:["Nobody came to the meeting.","No one came to the meeting."],why:"At the start of the sentence we use no-."},
+  {s:"I sometime watch TV in the evening.",a:["I sometimes watch TV in the evening."],why:"Not always = sometimes, with s."},
+  {s:"Can you give me sometime to think?",a:["Can you give me some time to think?"],why:"A period of time = some time, two words."},
+  {s:"I don't want anymore coffee, thanks.",a:["I don't want any more coffee, thanks.","I don't want any more coffee thanks."],why:"More of something = any more, two words."},
+  {s:"I go for a walk everyday.",a:["I go for a walk every day."],why:"Each day = every day, two words."},
+  {s:"None knows where he is.",a:["No one knows where he is.","Nobody knows where he is."],why:"For people: no one / nobody."},
+  {s:"We're anywhere near ready.",a:["We're nowhere near ready.","We are nowhere near ready."],why:"Positive sentence, not even close: nowhere near."}
+];
+function isRight(it,val){var v=norm(val||'');if(!v)return null;return it.a.some(function(x){return norm(x)===v;});}
+(function(){
+  var box=document.getElementById('q5');
+  T5.forEach(function(it,i){
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML='<p class="bad">'+XS+'<span><span class="n">'+(i+1)+'</span>'+esc(it.s)+'</span></p><input type="text" id="f'+i+'" autocomplete="off" aria-label="Correct sentence '+(i+1)+'"><div class="row"><button class="small" type="button">Check</button><span class="badge" hidden></span></div><p class="model" hidden></p>';
+    box.append(c);
+    var inp=c.querySelector('input'),bd=c.querySelector('.badge'),md=c.querySelector('.model');
+    function check(){
+      var ok=isRight(it,inp.value);bd.hidden=false;
+      if(ok===null){bd.className='badge no';bd.innerHTML=NO+'Write your sentence first.';md.hidden=true;return;}
+      bd.className='badge '+(ok?'ok':'no');bd.innerHTML=ok?OK+'Correct!':NO+'Not quite. Compare:';
+      md.hidden=false;md.textContent=(ok?'':it.a[0]+' ')+'('+it.why+')';
+    }
+    c.querySelector('button').addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+  });
+})();
+
+/* save */
+var F=[];T5.forEach(function(_,i){F.push('f'+i);});F.push('w0','w1','w2','w3');
+F.forEach(function(id){var el=document.getElementById(id),v=store.get('ssh-'+id);if(v)el.value=v;el.addEventListener('input',function(){store.set('ssh-'+id,el.value);});});
+
+/* answers text + copy */
+var W6=["Something I don't do anymore","Something I sometimes do when I can't sleep","Something I want to do someday","A time I did something anyway"];
+function _v(id){return document.getElementById(id).value.trim();}
+function answersText(){
+  function val(id){return _v(id)||'(no answer)';}
+  var out=['Somewhere, Somehow homework',''];
+  out.push('Tasks 1–4 (right first time): 1: '+(results.q1||'-')+' · 2: '+(results.q2||'-')+' · 3: '+(results.q3||'-')+' · 4: '+(results.q4||'-'),'');
+  out.push('TASK 5. Fix it');T5.forEach(function(_,i){out.push((i+1)+'. '+val('f'+i));});
+  out.push('','TASK 6. About me');W6.forEach(function(l,i){out.push((i+1)+'. '+l+': '+val('w'+i));});
+  return out.join('\n');
+}
+document.getElementById('copy').addEventListener('click',function(){
+  var text=answersText(),box=document.getElementById('copyBox'),msg=document.getElementById('copied');
+  function fallback(){box.hidden=false;box.value=text;box.focus();box.select();msg.hidden=false;msg.textContent='Select all the text below and copy it.';}
+  try{navigator.clipboard.writeText(text).then(function(){msg.hidden=false;msg.textContent='Copied! Now paste it into a message.';},fallback);}catch(e){fallback();}
+});
+
+/* send */
+function _sc(id){return (details[id]||[]).filter(Boolean).length?results[id]:'not done';}
+function _quiz(id,title,topic){return {title:title,topic:topic,kind:'quiz',items:(details[id]||[]).filter(Boolean)};}
+if(window.HWSubmit){
+HWSubmit.init({student:'ksyusha',homework:'ksyusha/somewhere-somehow',title:'Somewhere, Somehow'});
+HWSubmit.mount('hw-send',function(){
+  var sections=[
+    _quiz('q1','1. Some, any, no or every?','Grammar: some / any / no / every (logic and exceptions)'),
+    _quiz('q2','2. Time words','Vocabulary: anytime / sometime / sometimes / some time / someday'),
+    _quiz('q3','3. One word or two?','Spelling: anymore / any more, everyday / every day, everyone / every one, no one / none'),
+    _quiz('q4','4. Little words','Vocabulary: anyway / somehow / or something / nowhere near / everything'),
+    {title:'5. Find the mistake',topic:'Grammar: some / any / no / every + tricky words (error correction)',kind:'write',items:T5.map(function(it,i){var a=_v('f'+i);return {q:it.s,a:a,correct:it.a[0],ok:isRight(it,a)};})},
+    {title:'6. About you',topic:'Writing: anymore / sometimes / someday / anyway',kind:'write',items:W6.map(function(q,i){return {q:q,a:_v('w'+i)};})}
+  ];
+  return {scores:{'Task 1':_sc('q1'),'Task 2':_sc('q2'),'Task 3':_sc('q3'),'Task 4':_sc('q4')},sections:sections,text:answersText(),empty:F.filter(function(id){return !_v(id);}).length};
+});
+}
+</script>
+</body>
+</html>
