@@ -32,6 +32,7 @@ b.be,b.do{font-weight:800}
 .top h1 .be,.top h1 .do{display:inline-block}
 .top p{font-size:21px;color:var(--muted);margin-top:10px;max-width:560px}
 
+.saved{font-size:16px;color:var(--ok);font-weight:600;margin:0 0 4px}
 /* sticky progress */
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:10px 0;margin:0 -4px}
 .bar .row{display:flex;gap:6px;flex-wrap:wrap}
@@ -174,6 +175,7 @@ table.rt th.rl i{display:inline-grid;place-items:center;width:28px;height:28px;b
   </div>
 </header>
 
+<p id="savedNote" class="saved"></p>
 <nav class="bar"><div class="row" id="bar"></div></nav>
 
 <!-- REMINDERS -->
@@ -211,26 +213,10 @@ table.rt th.rl i{display:inline-grid;place-items:center;width:28px;height:28px;b
 </div>
 
 <script src="../../assets/hw-submit.js"></script>
+<script src="../../assets/hw-practice.js"></script>
 <script>
-const $ = s => document.querySelector(s);
-const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const bump = e => { e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); };
-const FAM = { b: ['to be', 'var(--be)'], d: ['another verb', 'var(--do)'] };
-
-/* answer checking: contractions = full forms, punctuation and case ignored */
-const CONTR = [["isn't","is not"],["aren't","are not"],["wasn't","was not"],["weren't","were not"],["don't","do not"],["doesn't","does not"],["didn't","did not"],["i'm","i am"],["you're","you are"],["we're","we are"],["they're","they are"],["she's","she is"],["he's","he is"],["it's","it is"],["'m","am"],
-  ["isnt","is not"],["arent","are not"],["wasnt","was not"],["werent","were not"],["dont","do not"],["doesnt","does not"],["didnt","did not"],["im","i am"]];
-function norm(s) {
-  s = ' ' + s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[.?!,]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
-  CONTR.forEach(([a, b]) => { s = s.split(' ' + a + ' ').join(' ' + b + ' ').split(a + ' ').join(' ' + b + ' '); });
-  return s.replace(/\s+/g, ' ').trim();
-}
-const same = (v, list) => list.some(x => norm(x) === norm(v));
-
-/* ================= PARTS ================= */
 const PARTS = [
- { id:'p1', type:'sort', title:'Find the verb', topic:'to be vs other verbs',
+ { id:'p1', type:'sort', choices:[['b','to be','var(--be)'],['d','another verb','var(--do)']], title:'Find the verb', topic:'to be vs other verbs',
    inst:'<b>Is the verb <span class="be">to be</span> or <span class="do">another verb</span>?</b> The verb is underlined after you answer.',
    items:[["She [is] a teacher.","b"],["She [teaches] children.","d"],["I[’m] tired today.","b"],["We [have] a small flat.","d"],["The café [was] full.","b"],["We [went] to the market.","d"],["They[’re] from Novi Sad.","b"],["He [likes] ćevapi.","d"],["It [was] cold yesterday.","b"],["I [bought] new shoes.","d"],["The shops [are] closed on Sunday.","b"],["My cat [sleeps] all day.","d"]] },
  { id:'p2', type:'choose', title:'Now: say “no”', topic:'Present Simple negative: to be vs do',
@@ -258,149 +244,10 @@ const PARTS = [
    inst:'<b>Anna meets her neighbor Milan. Write one or two words in each gap.</b> Press Check at the end.',
    lines:[["m","Hi, Anna! {Are} you busy?"],["a","No, I {am not|'m not|m not} busy today. Why?"],["m","{Do} you like Serbian music?"],["a","Yes, I {do}! I love it."],["m","My son {is} a guitarist in a band. They {were} in the park last Saturday."],["a","Oh, really? {Did} you go?"],["m","No, I {didn't|did not}. I {was} at work. But they play again tonight."],["a","{Is} the concert free?"],["m","Yes, it {is}. And it {doesn't|does not} start late: at seven."]] }
 ];
-
-/* ================= STATE for sending ================= */
-const D = {};      // details: part id -> [ {q,a,correct,ok} ] (first try)
-const LAST = {};   // last answer per item (for copy)
-function first(pid, i, q, a, correct, ok) { (D[pid] ||= []); if (!D[pid][i]) D[pid][i] = { q, a, correct, ok }; LAST[pid + i] = a; updBar(); }
-
-/* ================= RENDER ================= */
-const parts = $('#parts');
-PARTS.forEach((P, pi) => {
-  const s = el('section'); s.id = P.id;
-  s.innerHTML = `<div class="sh"><span class="no-">Part ${pi + 1}</span><h2>${P.title}</h2></div><p class="inst">${P.inst}</p><div class="body"></div><div class="score" id="sc-${P.id}"></div>`;
-  const body = s.querySelector('.body');
-
-  if (P.type === 'sort') {
-    body.className = 'body sort';
-    P.items.forEach(([t, f], i) => {
-      const plain = t.replace(/[\[\]]/g, '');
-      const r = el('div', 'si ' + f, `<span class="t">${t.replace(/\[([^\]]+)\]/, '<u>$1</u>')}</span><span class="bt"><button style="--c:var(--be)" data-f="b">to be</button><button style="--c:var(--do)" data-f="d">another verb</button></span><span class="tag" style="--c:${FAM[f][1]}">${f === 'b' ? 'to be' : 'another verb'}</span>`);
-      r.querySelectorAll('.bt button').forEach(b => b.onclick = () => {
-        const ok = b.dataset.f === f;
-        first(P.id, i, plain, b.textContent, f === 'b' ? 'to be' : 'another verb', ok);
-        if (ok) { r.classList.add('ok'); score(P); } else { b.classList.add('no'); bump(r); }
-      });
-      body.append(r);
-    });
-  }
-
-  if (P.type === 'choose') {
-    body.className = 'body ch';
-    P.items.forEach(([t, opts, f], i) => {
-      const right = opts[0];
-      const r = el('div', 'ci', `<div class="t">${t.replace('___', `<span class="gap">${right}</span>`)}</div><div class="opts">${shuffle(opts).map(o => `<button>${o}</button>`).join('')}</div><div class="fb">${FAM[f][0]}</div>`);
-      r.style.setProperty('--c', FAM[f][1]);
-      r.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
-        const ok = b.textContent === right;
-        first(P.id, i, t, b.textContent, right, ok);
-        if (ok) { r.classList.add('ok'); score(P); } else { b.classList.add('no'); bump(b); }
-      });
-      body.append(r);
-    });
-  }
-
-  if (P.type === 'pick') {
-    body.className = 'body ch pick';
-    P.items.forEach(([opts, f], i) => {
-      const right = opts[0];
-      const r = el('div', 'ci', `<div class="t">Sentence ${i + 1}</div><div class="opts">${shuffle(opts).map(o => `<button>${o}</button>`).join('')}</div><div class="ans">${right}</div>`);
-      r.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
-        const ok = b.textContent === right;
-        first(P.id, i, opts.join(' / '), b.textContent, right, ok);
-        if (ok) { r.classList.add('ok'); score(P); } else { b.classList.add('no'); bump(b); }
-      });
-      body.append(r);
-    });
-  }
-
-  if (P.type === 'type') {
-    body.className = 'body ty';
-    P.items.forEach(([p, acc, f], i) => {
-      const r = el('div', 'ti', `<div class="p">${p}</div><input autocomplete="off" spellcheck="false" aria-label="${p}"><div class="btns"><button class="sbtn">Check</button></div><div class="hint" hidden></div>`);
-      const inp = r.querySelector('input'), hint = r.querySelector('.hint'), btns = r.querySelector('.btns');
-      let tries = 0;
-      const check = () => {
-        const v = inp.value.trim(); if (!v) return;
-        const ok = same(v, acc); tries++;
-        first(P.id, i, p, v, acc[0], ok); LAST[P.id + i] = v;
-        r.classList.toggle('ok', ok); r.classList.toggle('no', !ok);
-        if (ok) { hint.hidden = true; inp.readOnly = true; btns.innerHTML = ''; score(P); }
-        else {
-          hint.hidden = false;
-          hint.innerHTML = tries < 2 ? `Not quite. Is the verb <b class="${f === 'b' ? 'be' : 'do'}" style="color:${FAM[f][1]}">${f === 'b' ? 'to be' : 'another verb'}</b>? Try again.` : `Answer: <b>${acc[0]}</b>`;
-          bump(inp);
-        }
-      };
-      r.querySelector('.sbtn').onclick = check;
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
-      inp.addEventListener('input', () => r.classList.remove('no'));
-      body.append(r);
-    });
-  }
-
-  if (P.type === 'dialog') {
-    body.className = 'body dlg';
-    let gi = 0; P.gaps = [];
-    P.lines.forEach(([w, t]) => {
-      const html = t.replace(/\{([^}]+)\}/g, (m, inner) => { const acc = inner.split('|'); P.gaps.push({ acc, line: t }); return `<input class="g" data-g="${gi++}" autocomplete="off" spellcheck="false" aria-label="gap ${gi}">`; });
-      body.append(el('div', 'dl ' + w, `<span class="who">${w === 'm' ? 'Milan' : 'Anna'}</span><span>${html}</span>`));
-    });
-    const ctl = el('div', 'ctl', `<button class="sbtn">Check</button><button class="sbtn l">Show answers</button>`);
-    s.querySelector('.score').before(ctl);
-    const [chk, show] = ctl.querySelectorAll('button');
-    const inputs = () => [...body.querySelectorAll('.g')];
-    chk.onclick = () => {
-      inputs().forEach(inp => {
-        const g = P.gaps[inp.dataset.g], v = inp.value.trim(); if (!v) { inp.classList.remove('ok', 'no'); return; }
-        const ok = same(v, g.acc);
-        first(P.id, +inp.dataset.g, g.line.replace(/\{([^}]+)\}/g, '___'), v, g.acc[0], ok); LAST[P.id + inp.dataset.g] = v;
-        inp.classList.toggle('ok', ok); inp.classList.toggle('no', !ok);
-      });
-      score(P);
-    };
-    show.onclick = () => { inputs().forEach(inp => { const g = P.gaps[inp.dataset.g]; if (!inp.classList.contains('ok')) { if (!inp.value.trim()) first(P.id, +inp.dataset.g, g.line.replace(/\{([^}]+)\}/g, '___'), '(shown)', g.acc[0], false); inp.value = g.acc[0]; inp.classList.add('ok'); inp.classList.remove('no'); } }); score(P); };
-    body.addEventListener('input', e => e.target.classList.remove('no'));
-  }
-  parts.append(s);
-});
-
-const total = P => P.type === 'dialog' ? P.gaps.length : P.items.length;
-const right1 = P => (D[P.id] || []).filter(x => x && x.ok).length;
-const done = P => (D[P.id] || []).filter(Boolean).length;
-function score(P) { const d = done(P); $('#sc-' + P.id).textContent = d ? `Right the first time: ${right1(P)} / ${total(P)}` : ''; updBar(); }
-
-/* progress bar */
-function updBar() {
-  $('#bar').innerHTML = `<a href="#rule">Present</a><a href="#rule2">Past</a>` + PARTS.map((P, i) => `<a href="#${P.id}" class="${done(P) >= total(P) ? 'done' : ''}">Part ${i + 1}</a>`).join('') + `<a href="#finish">Send</a>`;
-}
-updBar();
-
-/* ================= SEND / COPY ================= */
-function answersText() {
-  return 'Be or Do? (homework)\n' + PARTS.map((P, pi) => {
-    const lines = [];
-    for (let i = 0; i < total(P); i++) {
-      const d = (D[P.id] || [])[i];
-      lines.push(`${i + 1}. ${d ? d.q.replace(/\[|\]/g, '') + ' -> ' + (LAST[P.id + i] || d.a) + (d.ok ? '' : '  (first try: ' + d.a + ')') : '—'}`);
-    }
-    return `\nPart ${pi + 1}. ${P.title} — ${done(P) ? right1(P) + '/' + total(P) : 'not done'}\n` + lines.join('\n');
-  }).join('\n');
-}
-$('#copyBtn').onclick = () => {
-  const box = $('#copyBox'); box.value = answersText(); box.hidden = false; box.select();
-  try { navigator.clipboard.writeText(box.value); } catch (e) { document.execCommand && document.execCommand('copy'); }
-};
-HWSubmit.init({ student: 'alena', homework: 'alena/be-or-do', title: 'Be or Do?' });
-HWSubmit.mount('hw-send', () => {
-  const scores = {}, sections = [];
-  PARTS.forEach((P, i) => {
-    scores['Part ' + (i + 1)] = done(P) ? `${right1(P)}/${total(P)}` : 'not done';
-    sections.push({ title: `Part ${i + 1}. ${P.title}`, topic: P.topic, skill: 'grammar', kind: 'quiz', items: (D[P.id] || []).filter(Boolean).map(x => ({ q: x.q.replace(/\[|\]/g, ''), a: x.a, correct: x.correct, ok: x.ok })) });
-  });
-  const empty = PARTS.reduce((n, P) => n + (total(P) - done(P)), 0);
-  return { scores, sections, text: answersText(), empty };
-});
+const typeHint = f => `Not quite. Is the verb <b style="color:${f === 'b' ? 'var(--be)' : 'var(--do)'}">${f === 'b' ? 'to be' : 'another verb'}</b>? Try again.`;
+PARTS.forEach(P => { if (P.type === 'type') P.hint = typeHint; if (P.type === 'dialog') P.who = { m: ['Milan', 'var(--do)'], a: ['Anna', 'var(--be)'] }; });
+HWP.run({ student: 'alena', homework: 'alena/be-or-do', title: 'Be or Do?', parts: PARTS,
+  tags: { b: ['to be', 'var(--be)'], d: ['another verb', 'var(--do)'] }, navPre: [['rule', 'Present'], ['rule2', 'Past']] });
 </script>
 </body>
 </html>
