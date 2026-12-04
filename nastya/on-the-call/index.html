@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Call · Homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F4EE; --card:#fff; --ink:#1B2140; --slate:#4E5570; --mute:#8D92A6; --line:#E4E0D6;
+  --night:#1B2140; --night2:#262D52; --night3:#343C68;
+  --live:#2DB36F; --live-soft:#D5F2E2; --red:#E5484D; --red-soft:#FBDADB;
+  --sky:#DCE5FF; --sky-deep:#3A55C8; --sun:#FFC94D; --sun-soft:#FFF0C7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;margin:0;letter-spacing:-.015em}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 0%,rgba(58,85,200,.45),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(45,179,111,.18),transparent 60%)}
+.hero .wrap{position:relative;padding-top:56px;padding-bottom:56px}
+.rec{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9CFEA}
+.rec i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.hero h1{font-size:clamp(56px,8vw,104px);font-weight:800;line-height:.95;margin:16px 0 14px}
+.hero h1 span{color:var(--sun)}
+.hero p{font-size:22px;color:#C9CFEA;margin:0;max-width:680px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tag{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-weight:600;font-size:15px}
+
+section.task{padding:56px 0;border-top:1px solid var(--line)}
+.label{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.num{font-family:'Bricolage Grotesque';font-weight:800;font-size:15px;background:var(--ink);color:#fff;border-radius:8px;padding:3px 9px}
+.what{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px}
+.what .dot{width:9px;height:9px;border-radius:50%;background:var(--live)}
+h2{font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1.05;margin-bottom:10px}
+.lead{font-size:20px;color:var(--slate);margin:0 0 24px;max-width:960px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;font-weight:700;font-size:15px}
+.btn:hover,.btn.solid{background:var(--ink);color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.q .sit{margin:0;font-size:17px;font-weight:600;line-height:1.4}
+.q .sit b{font-family:'Bricolage Grotesque';color:var(--sky-deep);margin-right:6px}
+.q .t{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 12px;font-size:16px;font-weight:500;line-height:1.35;transition:all .15s}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:var(--live-soft);border-color:var(--live);color:#11603A;font-weight:600}
+.opt.bad{background:var(--red-soft);border-color:var(--red);color:#8C1E22}
+
+/* video */
+.vlay{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start}
+.vbox{position:sticky;top:16px}
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--night);box-shadow:0 20px 50px rgba(27,33,64,.18)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmeta{margin-top:12px;font-size:15px;color:var(--slate)}
+.vmeta a{color:var(--sky-deep);font-weight:600}
+.chap{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15px}
+.chap div{display:flex;gap:10px;padding:3px 0}
+.chap span{font-variant-numeric:tabular-nums;color:var(--mute);min-width:40px;font-weight:600}
+.vq{display:grid;gap:12px}
+.vq .q{grid-template-columns:1fr}
+
+.think{background:var(--night);color:#fff;border-radius:18px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start;margin-top:18px}
+.think h3{font-size:20px;margin-bottom:4px}
+.think p{margin:0;color:#C9CFEA;font-size:17px}
+
+.score{font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;margin-top:16px}
+.send{padding:48px 0 64px;border-top:1px solid var(--line);text-align:center}
+.send h2{font-size:42px}
+.send p{color:var(--slate);font-size:19px;margin:6px 0 18px}
+.send #hw-send{display:inline-grid;justify-items:center}
+.endbar{height:12px;background:linear-gradient(90deg,var(--live),var(--sky-deep),var(--sun))}
+
+@media (max-width:1100px){.qs{grid-template-columns:1fr 1fr}.vlay{grid-template-columns:1fr}.vbox{position:static}}
+@media (max-width:700px){body{font-size:17px}.wrap{padding:0 16px}.qs{grid-template-columns:1fr}.hero p{font-size:19px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="rec"><i></i>Homework · Risk part 2</div>
+    <h1>On the <span>call</span>.</h1>
+    <p>A quick phrase review, then a short Harvard Business Review video about disagreeing with your boss. About 15–20 minutes.</p>
+    <div class="tags"><span class="tag">Phrase review</span><span class="tag">Video · 7 min</span><span class="tag">10 questions</span></div>
+  </div>
+</header>
+
+<!-- 1 PHRASES -->
+<section class="task" id="phrases">
+<div class="wrap">
+  <div class="label"><span class="num">01</span><span class="what"><i class="dot"></i>Phrase review</span></div>
+  <h2>Which phrase fits?</h2>
+  <p class="lead">You're running the call. All three phrases are from our lesson — tap the one that fits the situation.</p>
+  <div class="qs" id="phraseBox">
+    <div class="q" data-ok="1"><p class="sit"><b>1</b>Mike starts talking about the parking lot again.</p>
+      <button class="opt">So what you're saying is…?</button><button class="opt">Good point — let's park that for now.</button><button class="opt">Sounds like we're all on the same page.</button></div>
+    <div class="q" data-ok="2"><p class="sit"><b>2</b>Sam said "end of the week". You're not sure if he means Friday or Monday.</p>
+      <button class="opt">I'm not totally sold on that.</button><button class="opt">Hold that thought.</button><button class="opt">Just to make sure I'm following — Friday or Monday?</button></div>
+    <div class="q" data-ok="0"><p class="sit"><b>3</b>Kate works on the floor every day, but she hasn't said a word.</p>
+      <button class="opt">Kate, you're closest to this. Want to jump in?</button><button class="opt">Kate, let's take that offline.</button><button class="opt">Kate, let me just finish my thought.</button></div>
+    <div class="q" data-ok="1"><p class="sit"><b>4</b>Your manager wants to skip a step in the audit. You disagree.</p>
+      <button class="opt">We're getting a little off track.</button><button class="opt">I hear you, but I still have some concerns about that.</button><button class="opt">Can you walk us through this?</button></div>
+    <div class="q" data-ok="2"><p class="sit"><b>5</b>Sam and Kate start talking at the same time.</p>
+      <button class="opt">In the interest of time…</button><button class="opt">I feel like we're going in circles.</button><button class="opt">Hang on — one at a time. Kate, go ahead.</button></div>
+    <div class="q" data-ok="0"><p class="sit"><b>6</b>You're explaining the new procedure, and Sam keeps cutting in.</p>
+      <button class="opt">Sam, I'll come to you in a sec — let me just finish my thought.</button><button class="opt">Sam, what's your take?</button><button class="opt">Sam, sounds like we're all on the same page.</button></div>
+    <div class="q" data-ok="1"><p class="sit"><b>7</b>The team has discussed the same two options for 15 minutes. Nobody is changing their mind.</p>
+      <button class="opt">Can you walk us through what happened?</button><button class="opt">I feel like we're going in circles.</button><button class="opt">Want to jump in?</button></div>
+    <div class="q" data-ok="2"><p class="sit"><b>8</b>Mike is telling a long story about his vacation. You want to get back to the agenda — nicely.</p>
+      <button class="opt">I'm not totally sold on that.</button><button class="opt">Just to make sure I'm following…</button><button class="opt">Sounds amazing, Mike! Hold that thought, though.</button></div>
+    <div class="q" data-ok="0"><p class="sit"><b>9</b>It's five minutes past the end time.</p>
+      <button class="opt">In the interest of time, let's wrap this up.</button><button class="opt">Let's circle back to the beginning.</button><button class="opt">Can you walk us through this?</button></div>
+  </div>
+  <div class="score" id="phraseScore"></div>
+  <div class="btns"><button class="btn" id="phraseReset">Start again</button></div>
+</div>
+</section>
+
+<!-- 2 VIDEO -->
+<section class="task" id="video">
+<div class="wrap">
+  <div class="label"><span class="num">02</span><span class="what"><i class="dot"></i>Listening · video</span></div>
+  <h2>How to disagree with someone more powerful</h2>
+  <p class="lead">Watch the video (7 minutes). Then answer the questions — they go in the same order as the video. You can pause and go back.</p>
+  <div class="vlay">
+    <div class="vbox">
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/FbtHJm8vFpE?rel=0" title="How to Disagree with Someone More Powerful" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="vmeta">Harvard Business Review · Amy Gallo · <a href="https://www.youtube.com/watch?v=FbtHJm8vFpE" target="_blank" rel="noopener">Open on YouTube</a></div>
+      <div class="chap">
+        <div><span>0:00</span>Should you say so?</div>
+        <div><span>0:30</span>Before deciding, do a risk assessment</div>
+        <div><span>1:39</span>When and where to disagree</div>
+        <div><span>2:20</span>What to say…</div>
+        <div><span>4:00</span>…and how to say it</div>
+        <div><span>5:38</span>Recap</div>
+      </div>
+    </div>
+    <div class="vq" id="videoBox">
+      <div class="q" data-ok="1"><div class="t">0:30</div><p class="sit"><b>1</b>Before you decide to speak up, what does Amy suggest you do first?</p>
+        <button class="opt">Talk to HR.</button><button class="opt">Do a risk assessment.</button><button class="opt">Write down your opinion in an email.</button></div>
+      <div class="q" data-ok="2"><div class="t">0:52</div><p class="sit"><b>2</b>Most of us think about the risk of saying something. Joseph Grenny says we should focus first on…</p>
+        <button class="opt">…how our boss usually reacts.</button><button class="opt">…what our colleagues will think.</button><button class="opt">…the risk of <i>not</i> saying something.</button></div>
+      <div class="q" data-ok="0"><div class="t">1:26</div><p class="sit"><b>3</b>When may speaking up really <i>not</i> be worth it?</p>
+        <button class="opt">When your boss may be vindictive, or your company punishes people for speaking their mind.</button><button class="opt">When your boss is new to the company.</button><button class="opt">When you don't have all the numbers yet.</button></div>
+      <div class="q" data-ok="1"><div class="t">1:41</div><p class="sit"><b>4</b>Why can it help to wait a little before you disagree?</p>
+        <button class="opt">Your boss may change their mind on their own.</button><button class="opt">You can research the facts and find colleagues who are on the same page.</button><button class="opt">It shows that you respect the hierarchy.</button></div>
+      <div class="q" data-ok="2"><div class="t">2:22</div><p class="sit"><b>5</b>Holly Weeks says disagreeing with a superior is not a boxing match. It's more like…</p>
+        <button class="opt">…a job interview.</button><button class="opt">…a team sport.</button><button class="opt">…a chess game.</button></div>
+      <div class="q" data-ok="0"><div class="t">2:39</div><p class="sit"><b>6</b>What can you do <i>before</i> there's even a disagreement?</p>
+        <button class="opt">Ask your boss how they'd like you to share an opinion that's different from theirs.</button><button class="opt">Agree on everything for the first few months.</button><button class="opt">Find a mentor in another department.</button></div>
+      <div class="q" data-ok="1"><div class="t">3:22</div><p class="sit"><b>7</b>Which line is an example of "asking permission to disagree"?</p>
+        <button class="opt">"With all due respect, that won't work."</button><button class="opt">"I'd like to lay out my reasoning. Would that be OK?"</button><button class="opt">"Can I talk to your manager about this?"</button></div>
+      <div class="q" data-ok="2"><div class="t">3:43</div><p class="sit"><b>8</b>What does Amy call "really important"?</p>
+        <button class="opt">Bringing a written proposal.</button><button class="opt">Disagreeing in front of the whole team.</button><button class="opt">Connecting your idea to a shared goal — like earnings or team morale.</button></div>
+      <div class="q" data-ok="0"><div class="t">4:48</div><p class="sit"><b>9</b>"Stay neutral" in the video means…</p>
+        <button class="opt">Share facts, not judgments — avoid words like <i>foolish</i>, <i>naive</i> or <i>wrong</i>.</button><button class="opt">Don't show any emotion on your face.</button><button class="opt">Don't take sides between colleagues.</button></div>
+      <div class="q" data-ok="1"><div class="t">5:20</div><p class="sit"><b>10</b>Which phrase shows the boss that the final decision is theirs?</p>
+        <button class="opt">"Tell me where I'm wrong on this."</button><button class="opt">"I know you'll make the final call here."</button><button class="opt">"I'm just thinking out loud here."</button></div>
+      <div class="score" id="videoScore"></div>
+      <div class="btns" style="margin-top:4px"><button class="btn" id="videoReset">Start again</button></div>
+    </div>
+  </div>
+  <div class="think">
+    <svg width="28" height="28" viewBox="0 0 24 24" style="flex:none;margin-top:2px"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#FFC94D" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <div><h3>Think about it — we'll talk in class</h3><p>Have you ever disagreed with someone more powerful at work? What did you do — and would you do it differently after this video?</p></div>
+  </div>
+</div>
+</section>
+
+<section class="send">
+  <div class="wrap">
+    <h2>Done?</h2>
+    <p>Press the button so I can see your answers.</p>
+    <div id="hw-send"></div>
+  </div>
+</section>
+<div class="endbar"></div>
+
+<script>
+const FIRST = {};
+function quiz(boxId, scoreId, resetId) {
+  const box = document.getElementById(boxId), qs = [...box.querySelectorAll('.q')];
+  qs.forEach(q => {   /* shuffle the options so the right answer isn't always in the same place */
+    const os = [...q.querySelectorAll('.opt')], right = os[+q.dataset.ok];
+    for (let i = os.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [os[i], os[j]] = [os[j], os[i]]; }
+    os.forEach(o => q.appendChild(o)); q.dataset.ok = String(os.indexOf(right));
+  });
+  const score = () => {
+    const done = qs.filter(q => q.dataset.first !== undefined).length;
+    const right = qs.filter(q => q.dataset.first === q.dataset.ok).length;
+    document.getElementById(scoreId).textContent = done === qs.length ? `Right first time: ${right} / ${qs.length}` : '';
+  };
+  qs.forEach(q => [...q.querySelectorAll('.opt')].forEach((o, i) => o.addEventListener('click', () => {
+    q.querySelectorAll('.opt').forEach(x => x.classList.remove('ok', 'bad'));
+    o.classList.add(String(i) === q.dataset.ok ? 'ok' : 'bad');
+    if (q.dataset.first === undefined) q.dataset.first = String(i);
+    score();
+  })));
+  document.getElementById(resetId).onclick = () => { qs.forEach(q => q.querySelectorAll('.opt').forEach(x => x.classList.remove('ok', 'bad'))); };
+}
+quiz('phraseBox', 'phraseScore', 'phraseReset');
+quiz('videoBox', 'videoScore', 'videoReset');
+</script>
+<script src="../../assets/hw-submit.js"></script>
+<script>
+function items(boxId) {
+  return [...document.querySelectorAll('#' + boxId + ' .q')].map(q => {
+    const o = [...q.querySelectorAll('.opt')].map(x => x.textContent.trim());
+    return { q: q.querySelector('.sit').textContent.replace(/^\d+/, '').trim(), a: q.dataset.first !== undefined ? o[+q.dataset.first] : '', correct: o[+q.dataset.ok], ok: q.dataset.first === q.dataset.ok };
+  });
+}
+function answersText() {
+  const out = [];
+  [['Which phrase fits?', 'phraseBox'], ['Video questions', 'videoBox']].forEach(([t, id]) => {
+    out.push(t); items(id).forEach((x, i) => out.push(`${i + 1}. ${x.a || '—'}${x.a && !x.ok ? '  (right: ' + x.correct + ')' : ''}`)); out.push('');
+  });
+  return out.join('\n');
+}
+HWSubmit.init({ student: 'nastya', homework: 'nastya/on-the-call', title: 'On the Call' });
+HWSubmit.mount('hw-send', () => {
+  const p = items('phraseBox'), v = items('videoBox');
+  const sc = xs => xs.every(x => x.a) ? `${xs.filter(x => x.ok).length}/${xs.length}` : 'not done';
+  return {
+    scores: { 'Phrases': sc(p), 'Video': sc(v) },
+    sections: [
+      { title: '1. Which phrase fits?', topic: 'Running a call: phrases', skill: 'vocabulary', kind: 'quiz', items: p },
+      { title: '2. HBR video: How to disagree with someone more powerful', topic: 'Listening: video comprehension', skill: 'listening', kind: 'quiz', items: v },
+    ],
+    text: answersText(),
+    empty: [...p, ...v].filter(x => !x.a).length,
+  };
+});
+</script>
+</body>
+</html>
