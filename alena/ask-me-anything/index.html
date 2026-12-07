@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Me Anything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F4EF; --card:#FFFFFF; --ink:#202436; --muted:#6A6F85; --line:#E6E0D7; --soft:#F1ECE4;
+  --be:#6A4CE8; --do:#E8742A; --pp:#6A4CE8; --gt:#2F78E4; --will:#D9407A; --ps:#1B9C85; --pc:#46A84F; --pas:#E8613C; --pac:#E8962E; --ok:#22955A; --no:#D23B3B;
+  --f:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:19px;line-height:1.5;padding:0 20px 80px}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--be);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto}
+[hidden]{display:none!important}
+.be{color:var(--be)} .do{color:var(--do)}
+b.be,b.do{font-weight:800}
+
+/* header */
+.top{padding:48px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.top .k{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top h1{font-size:clamp(48px,7vw,84px);font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:8px}
+.top h1 .be,.top h1 .do{display:inline-block}
+.top p{font-size:21px;color:var(--muted);margin-top:10px;max-width:560px}
+
+.saved{font-size:16px;color:var(--ok);font-weight:600;margin:0 0 4px}
+/* sticky progress */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:10px 0;margin:0 -4px}
+.bar .row{display:flex;gap:6px;flex-wrap:wrap}
+.bar a{font-size:14px;font-weight:700;text-decoration:none;color:var(--muted);padding:5px 11px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.bar a.done{background:var(--ok);color:#fff;box-shadow:none}
+
+/* sections */
+section{margin-top:28px;background:var(--card);border-radius:26px;padding:28px 32px 30px;box-shadow:0 16px 44px -32px rgba(32,36,54,.4);scroll-margin-top:64px}
+.sh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.no-{font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:5px 12px;border-radius:99px}
+section h2{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.inst{color:var(--muted);font-size:19px;margin-bottom:18px}
+.inst b{color:var(--ink)}
+.score{margin-top:16px;font-weight:700;color:var(--muted);font-size:17px}
+
+/* rules */
+.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:6px}
+.fbox{border-radius:20px;padding:20px 22px;background:color-mix(in srgb,var(--c) 8%,white);border:2px solid color-mix(in srgb,var(--c) 30%,white)}
+.fbox h3{font-size:24px;font-weight:800;color:var(--c)}
+.fbox .w{font-size:19px;font-weight:700;margin:4px 0 12px}
+.fbox ul{margin:0;padding-left:20px}
+.fbox li{margin:4px 0}
+.fbox li b{color:var(--c)}
+.f-be{--c:var(--be)} .f-do{--c:var(--do)}
+.step{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:19px;background:var(--soft);border-radius:16px;padding:14px 18px}
+.step .q{font-weight:800}
+.step span.p{padding:3px 12px;border-radius:99px;color:#fff;font-size:16px}
+table.ex{width:100%;border-collapse:separate;border-spacing:0;margin-top:16px;font-size:18px}
+table.ex th{text-align:left;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 12px}
+table.ex td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.ex tr td:first-child{width:12px;padding-right:0}
+table.ex .dot{display:block;width:10px;height:10px;border-radius:50%;margin-top:9px}
+.never{margin-top:16px;border-radius:16px;padding:14px 18px;background:color-mix(in srgb,var(--no) 8%,white);font-weight:600}
+.never s{color:var(--no);text-decoration-thickness:2px;margin:0 6px}
+
+/* reminders */
+.rem .inst .clues{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:8px;vertical-align:middle}
+.rem .inst .clues span{font-size:15px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
+table.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:20px}
+table.rt th{text-align:left;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 14px}
+table.rt tr:first-child th:nth-child(2){color:var(--do)} table.rt tr:first-child th:nth-child(3){color:var(--be)}
+table.rt td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;line-height:1.55}
+table.rt td:nth-child(3){background:color-mix(in srgb,var(--be) 5%,white)}
+table.rt td:nth-child(2){background:color-mix(in srgb,var(--do) 5%,white)}
+table.rt th.rl{border-top:1px solid var(--line);width:170px;font-size:15px;letter-spacing:.04em;padding:14px 14px 12px 0;vertical-align:top;white-space:nowrap}
+table.rt th.rl i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:18px;margin-right:8px;vertical-align:middle}
+.rem .note{margin-top:14px;font-size:17px;color:var(--muted);font-weight:500}
+.rem .note b{color:var(--ink)} .rem .note b.be{color:var(--be)} .rem .note s{color:var(--no)}
+@media (max-width:700px){table.rt{font-size:17px} table.rt th.rl{width:auto;white-space:normal}}
+
+/* recipe + cheat sheet */
+.recipe{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:6px}
+.recipe div{background:var(--soft);border-radius:16px;padding:10px 18px;display:flex;flex-direction:column;align-items:center;min-width:110px}
+.recipe div span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.recipe div b{font-size:28px;font-weight:800}
+.recipe div.hl{background:var(--gt);color:#fff} .recipe div.hl span{color:#fff;opacity:.85}
+.recipe i{align-self:center;font-style:normal;font-size:26px;font-weight:800;color:var(--muted)}
+table.cheat{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:10px;font-size:18px}
+table.cheat th{text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:2px 12px}
+table.cheat tr:not(:first-child) th{font-size:15px;letter-spacing:0;text-transform:none;color:var(--c);font-weight:800;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 8%,white);border-radius:10px 0 0 10px;padding:8px 12px;white-space:nowrap}
+table.cheat td{background:color-mix(in srgb,var(--c) 5%,white);padding:8px 12px}
+table.cheat td:last-child{border-radius:0 10px 10px 0}
+table.cheat td b{color:var(--c);font-weight:800}
+
+/* throw game */
+.stage{display:grid;grid-template-columns:1fr minmax(0,1.6fr) 1fr;grid-template-rows:auto minmax(220px,auto) auto;grid-template-areas:". t0 ." "t3 card t1" ". t2 .";gap:14px;align-items:center;justify-items:stretch;user-select:none;padding:6px 0}
+.tgt{min-height:64px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 3px var(--line);font-size:22px;font-weight:800;padding:10px 14px;transition:background .15s,box-shadow .15s}
+.tgt:hover{box-shadow:inset 0 0 0 3px var(--gt)}
+.t0{grid-area:t0}.t1{grid-area:t1}.t2{grid-area:t2}.t3{grid-area:t3}
+.tgt.yes{background:var(--ok);color:#fff;box-shadow:none}
+.tgt.no{background:color-mix(in srgb,var(--no) 14%,white);box-shadow:inset 0 0 0 3px var(--no);color:var(--no)}
+.card{grid-area:card;background:#fff;border-radius:24px;min-height:200px;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;box-shadow:0 18px 40px -22px rgba(32,36,54,.55);border:3px solid var(--gt);cursor:grab;touch-action:none;position:relative;z-index:2}
+.card.drag{cursor:grabbing;box-shadow:0 28px 50px -20px rgba(32,36,54,.6)}
+.card.good{border-color:var(--ok)}
+.card .cnt{font-size:14px;font-weight:700;color:var(--muted)}
+.card .qtxt{font-size:26px;font-weight:700;line-height:1.3}
+.card .blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--gt);color:transparent}
+.card .how{font-size:14px;color:var(--muted)}
+.stage.fin .tgt{visibility:hidden}
+.stage.fin .card{border-color:var(--ok);cursor:default}
+.tdone{display:flex;flex-direction:column;gap:6px;margin-top:14px;max-height:220px;overflow:auto}
+.td{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:6px 14px;font-size:17px}
+.td i{font-style:normal;font-size:12px;font-weight:800;color:#fff;padding:3px 9px;border-radius:99px;white-space:nowrap}
+
+/* build */
+.blist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.brow{background:var(--soft);border-radius:16px;padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+.brow .n{font-weight:800;color:var(--muted);grid-row:span 2}
+.brow .out{min-height:44px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:2px dashed var(--line);padding-bottom:8px}
+.brow .bank{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{font-weight:700;font-size:18px;padding:5px 12px;border-radius:10px;background:#fff;box-shadow:0 2px 8px -5px rgba(32,36,54,.4)}
+.out .wchip{background:color-mix(in srgb,var(--gt) 12%,white)}
+.brow.ok .out .wchip{background:color-mix(in srgb,var(--ok) 14%,white);color:var(--ok)}
+.brow.no .out{border-bottom-color:var(--no)}
+.brow .tt{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;color:#fff;margin-left:auto}
+@media (max-width:820px){
+  .blist{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-template-areas:"card card" "t0 t1" "t3 t2";gap:10px}
+  .stage .card{min-height:150px}
+  .tgt{font-size:19px;min-height:58px}
+  .card{min-height:170px}
+  .card .qtxt{font-size:22px}
+  table.cheat{font-size:15px} table.cheat tr:not(:first-child) th{white-space:normal}
+}
+
+/* sort */
+.sort{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.si{border-radius:16px;background:var(--soft);padding:12px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.si .t{font-size:20px;font-weight:600}
+.si .t u{text-decoration:none}
+.si.ok .t u{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.si.ok.b .t u{text-decoration-color:var(--be);color:var(--be)}
+.si.ok.d .t u{text-decoration-color:var(--do);color:var(--do)}
+.si .bt{display:flex;gap:6px;flex:none}
+.si .bt button{font-size:15px;font-weight:700;padding:6px 12px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 2px var(--c);color:var(--c)}
+.si .bt button.no{opacity:.35;text-decoration:line-through}
+.si.ok .bt button{display:none}
+.si .tag{display:none;font-size:14px;font-weight:800;color:#fff;padding:4px 10px;border-radius:99px;background:var(--c);flex:none}
+.si.ok .tag{display:inline-block}
+
+/* choose */
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ci{border-radius:16px;background:var(--soft);padding:12px 16px}
+.ci .t{font-size:20px;font-weight:600}
+.ci .t .gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--line);text-align:center;color:transparent}
+.ci.ok .t .gap{color:var(--c);border-bottom-color:var(--c);font-weight:800;padding:0 4px}
+.ci .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ci .opts button{font-size:17px;font-weight:700;padding:5px 13px;border-radius:10px;background:#fff;box-shadow:0 2px 8px -5px rgba(32,36,54,.4)}
+.ci .opts button.no{color:var(--no);text-decoration:line-through;background:color-mix(in srgb,var(--no) 8%,white);box-shadow:none}
+.ci.ok .opts{display:none}
+.ci .fb{display:none;font-size:14px;font-weight:800;margin-top:6px;color:var(--c)}
+.ci.ok .fb{display:block}
+.ci.one{grid-column:auto}
+.pick .ci .t{font-size:18px;color:var(--muted)}
+.pick .ci .opts{flex-direction:column;align-items:stretch}
+.pick .ci .opts button{text-align:left;font-size:19px}
+.pick .ci .ans{display:none;font-size:20px;font-weight:700;color:var(--ok);margin-top:6px}
+.pick .ci.ok .ans{display:block}
+
+/* type */
+.ty{display:flex;flex-direction:column;gap:12px}
+.ti{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:10px 14px}
+.ti .p{font-size:20px;font-weight:600}
+.ti input{font:inherit;font-size:19px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;width:100%;color:var(--ink)}
+.ti input:focus{outline:none;border-color:var(--be)}
+.ti.ok input{border-color:var(--ok);color:var(--ok);font-weight:700;background:color-mix(in srgb,var(--ok) 7%,white)}
+.ti.no input{border-color:var(--no)}
+.ti .btns{display:flex;gap:6px}
+.sbtn{font-size:15px;font-weight:700;padding:9px 14px;border-radius:12px;background:var(--ink);color:#fff}
+.sbtn.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.ti .hint{grid-column:2/-1;font-size:16px;color:var(--muted);font-weight:600;margin-top:-4px}
+.ti .hint b{color:var(--ok)}
+.ti .p .cue{color:var(--muted);font-weight:700;font-size:17px}
+
+/* dialogue */
+.dlg{display:flex;flex-direction:column;gap:10px;font-size:21px;line-height:2}
+.dl{display:flex;gap:14px;align-items:baseline}
+.dl .who{flex:none;width:72px;font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dl.m .who{color:var(--do)} .dl.a .who{color:var(--be)}
+.g{font:inherit;font-size:19px;font-weight:700;width:6.2em;padding:0 8px;border:0;border-bottom:3px solid var(--line);background:var(--soft);border-radius:8px 8px 0 0;color:var(--ink)}
+.g:focus{outline:none;border-bottom-color:var(--be)}
+.g.ok{border-bottom-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,white)}
+.g.no{border-bottom-color:var(--no);background:color-mix(in srgb,var(--no) 8%,white)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+
+/* finish */
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;padding:12px 22px;border-radius:99px;background:var(--be);color:#fff}
+.btn.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+#copyBox{width:100%;min-height:120px;margin-top:12px;font:inherit;font-size:15px;border-radius:14px;border:2px solid var(--line);padding:12px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-2px)}}
+
+@media (max-width:820px){
+  .fam,.sort,.ch{grid-template-columns:1fr}
+  .ti{grid-template-columns:1fr}
+  .ti .hint{grid-column:1}
+  section{padding:22px 18px}
+  table.ex{font-size:16px}
+}
+@media (max-width:560px){
+  body{font-size:17px;padding:0 14px 60px}
+  .si{flex-direction:column;align-items:flex-start}
+  .dl{flex-direction:column;gap:0}
+  table.ex th:nth-child(3),table.ex td:nth-child(3){display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <div class="k">Homework · Questions &amp; short answers · all tenses</div>
+    <h1>Ask Me<br><span style="color:var(--gt)">Anything</span></h1>
+    <p>How to start a question, and how to answer it in two words.</p>
+  </div>
+</header>
+
+<p id="savedNote" class="saved"></p>
+<nav class="bar"><div class="row" id="bar"></div></nav>
+
+<section id="rule" class="rem">
+  <div class="sh"><span class="no-">Reminder</span><h2>The question recipe</h2></div>
+  <div class="recipe">
+    <div><span>(question word)</span><b>Where</b></div><i>+</i>
+    <div class="hl"><span>helper</span><b>did</b></div><i>+</i>
+    <div><span>who</span><b>you</b></div><i>+</i>
+    <div><span>verb</span><b>go?</b></div>
+  </div>
+  <p class="inst" style="margin-top:12px"><b>Helpers:</b> do · does · did · am · is · are · was · were · have · has · will. <b>Short answer = the same helper:</b> <b>Did</b> you go? → Yes, I <b>did</b>. &nbsp;<b>Is</b> it cold? → No, it <b>isn’t</b>.</p>
+  <table class="cheat">
+    <tr><th></th><th>Question</th><th>Yes</th><th>No</th></tr>
+    <tr style="--c:var(--ps)"><th>Present Simple</th><td><b>Do</b> you work? · <b>Does</b> she work?</td><td>Yes, I <b>do</b>.</td><td>No, she <b>doesn’t</b>.</td></tr><tr style="--c:var(--ps)"><th>Present Simple: to be</th><td><b>Are</b> you tired? · <b>Is</b> she at home?</td><td>Yes, I <b>am</b>.</td><td>No, she <b>isn’t</b>.</td></tr><tr style="--c:var(--pc)"><th>Present Continuous</th><td><b>Are</b> you working? · <b>Is</b> it raining?</td><td>Yes, I <b>am</b>.</td><td>No, it <b>isn’t</b>.</td></tr><tr style="--c:var(--pas)"><th>Past Simple</th><td><b>Did</b> you go out?</td><td>Yes, I <b>did</b>.</td><td>No, I <b>didn’t</b>.</td></tr><tr style="--c:var(--pas)"><th>Past Simple: to be</th><td><b>Were</b> you at home? · <b>Was</b> it good?</td><td>Yes, I <b>was</b>.</td><td>No, it <b>wasn’t</b>.</td></tr><tr style="--c:var(--pac)"><th>Past Continuous</th><td><b>Were</b> you sleeping? · <b>Was</b> it snowing?</td><td>Yes, I <b>was</b>.</td><td>No, it <b>wasn’t</b>.</td></tr><tr style="--c:var(--pp)"><th>Present Perfect</th><td><b>Have</b> you ever been…? · <b>Has</b> she finished?</td><td>Yes, I <b>have</b>.</td><td>No, she <b>hasn’t</b>.</td></tr><tr style="--c:var(--gt)"><th>be going to</th><td><b>Are</b> you going to cook? · <b>Is</b> it going to rain?</td><td>Yes, I <b>am</b>.</td><td>No, it <b>isn’t</b>.</td></tr><tr style="--c:var(--will)"><th>will</th><td><b>Will</b> you come? · <b>Will</b> it be cold?</td><td>Yes, I <b>will</b>.</td><td>No, it <b>won’t</b>.</td></tr>
+  </table>
+</section>
+<div id="parts"></div>
+
+<!-- FINISH -->
+<section id="finish">
+  <div class="sh"><span class="no-">Finish</span><h2>Send your homework</h2></div>
+  <p class="inst">When you finish, send it to me. You can come back and change your answers.</p>
+  <div id="hw-send"></div>
+  <p class="hw-alt">Didn’t work? <button type="button" id="copyBtn">Copy my answers</button> and paste them into our chat.</p>
+  <textarea id="copyBox" hidden readonly></textarea>
+</section>
+
+</div>
+
+<script src="../../assets/hw-submit.js"></script>
+<script src="../../assets/hw-practice.js"></script>
+<script>
+const PARTS = [
+ { id:'p1', type:'throw', title:'Throw the helper', topic:'Question start: choosing the helper (all tenses)',
+   inst:'<b>How does the question start?</b> Drag the card to the right word (or tap the word). Look at the verb and the time words.',
+   doneText:'Great job! All 16 questions are ready.',
+   items:[["___ you live near the center?",["Do","Are","Did","Have"],"ps"],["___ your sister work on Saturdays?",["Does","Is","Do","Has"],"ps"],["___ you tired today?",["Are","Do","Have","Will"],"ps"],["___ she cooking dinner now?",["Is","Does","Has","Did"],"pc"],["___ they waiting for the bus right now?",["Are","Do","Did","Have"],"pc"],["___ you go to the market yesterday?",["Did","Were","Do","Have"],"pas"],["___ the film good last night?",["Was","Did","Were","Has"],"pas"],["___ you at home last weekend?",["Were","Did","Was","Have"],"pas"],["___ it raining when you left?",["Was","Did","Is","Has"],"pac"],["What ___ you doing at 8 pm yesterday?",["were","did","are","have"],"pac"],["___ you ever been to Montenegro?",["Have","Did","Are","Were"],"pp"],["___ she finished her work yet?",["Has","Did","Is","Does"],"pp"],["___ you going to visit your parents next month?",["Are","Will","Do","Have"],"gt"],["___ it going to rain?",["Is","Does","Will","Has"],"gt"],["___ you help me with my bags, please?",["Will","Are","Have","Did"],"will"],["___ the shop be open tomorrow?",["Will","Is","Does","Has"],"will"]] },
+ { id:'p2', type:'throw', title:'Throw the short answer', topic:'Short answers (all tenses)',
+   inst:'<b>Answer in two words!</b> Drag the question to the right short answer. Use the same helper as the question.',
+   doneText:'Well done! You know your short answers.',
+   items:[["Do you like coffee?",["Yes, I do.","Yes, I am.","Yes, I like.","Yes, I have."],"ps"],["Is your flat big?",["No, it isn’t.","No, it doesn’t.","No, it not.","No, it wasn’t."],"ps"],["Does Milan speak English?",["Yes, he does.","Yes, he is.","Yes, he speaks.","Yes, he do."],"ps"],["Are you working now?",["No, I’m not.","No, I don’t.","No, I amn’t.","No, I wasn’t."],"pc"],["Did you see my message?",["Yes, I did.","Yes, I saw.","Yes, I was.","Yes, I do."],"pas"],["Were they at home?",["No, they weren’t.","No, they didn’t.","No, they wasn’t.","No, they aren’t."],"pas"],["Was it snowing yesterday?",["Yes, it was.","Yes, it did.","Yes, it snowed.","Yes, it is."],"pac"],["Have you ever tried burek?",["Yes, I have.","Yes, I did.","Yes, I tried.","Yes, I am."],"pp"],["Has she called you?",["No, she hasn’t.","No, she didn’t.","No, she doesn’t.","No, she isn’t."],"pp"],["Are you going to cook tonight?",["Yes, I am.","Yes, I do.","Yes, I have.","Yes, I going."],"gt"],["Will you be at home?",["Yes, I will.","Yes, I am.","Yes, I’ll.","Yes, I be."],"will"],["Is it going to rain?",["No, it isn’t.","No, it doesn’t.","No, it not.","No, it wasn’t."],"gt"]] },
+ { id:'p3', type:'build', title:'Build the question', topic:'Question word order (all tenses)',
+   inst:'<b>Tap the words in the right order.</b> Remember the recipe: question word + helper + who + verb. Tap a word again to take it back.',
+   items:[["Where do you work?","ps"],["What time does the bus come?","ps"],["What are you reading now?","pc"],["When did you move to Belgrade?","pas"],["What were you doing at 9 pm?","pac"],["Have you ever been to Niš?","pp"],["What are you going to cook tonight?","gt"],["Will you come to my party?","will"]] },
+ { id:'p4', type:'type', title:'Ask the question', topic:'Writing questions from answers (all tenses)',
+   inst:'<b>Here is the answer. Write the question.</b> Start with the word in brackets.',
+   items:[["“I live in Zemun.” <span class=\"cue\">(Where…?)</span>",["Where do you live?"],"ps"],["“She works at a school.” <span class=\"cue\">(Where…?)</span>",["Where does she work?"],"ps3"],["“I’m reading a book.” <span class=\"cue\">(What…?)</span>",["What are you reading?"],"pc"],["“We went to Novi Sad.” <span class=\"cue\">(Where…?)</span>",["Where did you go?"],"pas"],["“I was at home.” <span class=\"cue\">(Where…?)</span>",["Where were you?"],"pasb"],["“Yes, I’ve been to Niš.” <span class=\"cue\">(Have… ever…?)</span>",["Have you ever been to Niš?"],"pp"],["“I’m going to buy a bike.” <span class=\"cue\">(What…?)</span>",["What are you going to buy?"],"gt"],["“Yes, I’ll help you.” <span class=\"cue\">(Will…?)</span>",["Will you help me?"],"will"]] },
+ { id:'p5', type:'dialog', title:'Quick answers', topic:'Short answers in a dialogue (all tenses)',
+   inst:'<b>Milan asks you questions. Write the short answer.</b> Press Check at the end.',
+   who:{ m:['Milan','var(--do)'], a:['You','var(--be)'] },
+   lines:[["m","Do you like Serbian food?"],["a","Yes, I {do}."],["m","Are you from Belgrade?"],["a","No, I {'m not|am not|m not}."],["m","Did you go out yesterday?"],["a","No, I {didn't|did not}."],["m","Were you tired after work?"],["a","Yes, I {was}."],["m","Is it raining now?"],["a","No, it {isn't|is not}."],["m","Have you ever been to Zlatibor?"],["a","Yes, I {have}."],["m","Has your friend visited you?"],["a","No, she {hasn't|has not}."],["m","Are you going to travel this summer?"],["a","Yes, I {am}."],["m","Will you come to the concert?"],["a","Yes, I {will}."],["m","Does your neighbor have a dog?"],["a","No, he {doesn't|does not}."]] }
+];
+const NAMES = { ps:['Present Simple','var(--ps)'], ps3:['Present Simple','var(--ps)'], pc:['Present Continuous','var(--pc)'], pas:['Past Simple','var(--pas)'], pasb:['Past Simple','var(--pas)'], pac:['Past Continuous','var(--pac)'], pp:['Present Perfect','var(--pp)'], gt:['be going to','var(--gt)'], will:['will','var(--will)'] };
+const RECIPE = { ps:'Where + <b>do</b> + you + live?', ps3:'Where + <b>does</b> + she + work?', pc:'What + <b>are</b> + you + reading?', pas:'Where + <b>did</b> + you + go?', pasb:'Where + <b>were</b> + you?', pp:'<b>Have</b> + you + ever + been…?', gt:'What + <b>are</b> + you + going to + buy?', will:'<b>Will</b> + you + help + me?' };
+const PATTERN = { ps:'question word + do + you + verb', ps3:'question word + does + she + verb', pc:'question word + are + you + verb-ing', pas:'question word + did + you + verb', pasb:'question word + were + you', pp:'Have + you + ever + 3rd form', gt:'question word + are + you + going to + verb', will:'Will + you + verb' };
+PARTS.forEach(P => { if (P.type === 'type') P.hint = f => `Not quite. <b style="color:${NAMES[f][1]}">${NAMES[f][0]}</b>: ${PATTERN[f]}. Try again.`; });
+HWP.run({ student: 'alena', homework: 'alena/ask-me-anything', title: 'Ask Me Anything', parts: PARTS, tags: NAMES, navPre: [['rule', 'Recipe']] });
+
+</script>
+</body>
+</html>

@@ -137,6 +137,81 @@
           inp.classList.toggle('ok', ok); inp.classList.toggle('no', !ok); if (ok) inp.readOnly = true;
         };
       }
+
+      if (P.type === 'throw') {
+        body.className = 'body throw';
+        let cur = 0;
+        const stage = el('div', 'stage', `<button class="tgt t0"></button><button class="tgt t1"></button><button class="tgt t2"></button><button class="tgt t3"></button><div class="card" tabindex="0" aria-live="polite"><div class="cnt"></div><div class="qtxt"></div><div class="how">Drag the card to the right answer, or tap the answer.</div></div>`);
+        const list = el('div', 'tdone');
+        body.append(stage, list);
+        const tg = [...stage.querySelectorAll('.tgt')], card = stage.querySelector('.card');
+        const order = P.items.map(it => shuffle(it[1]));
+        const show = () => {
+          card.style.transition = 'none'; card.style.transform = '';
+          if (cur >= P.items.length) { stage.classList.add('fin'); card.querySelector('.qtxt').innerHTML = P.doneText || 'All done!'; card.querySelector('.cnt').textContent = ''; card.querySelector('.how').textContent = ''; tg.forEach(t => { t.textContent = ''; t.disabled = true; }); return; }
+          const it = P.items[cur];
+          card.querySelector('.qtxt').innerHTML = it[0].replace('___', '<span class="blank">___</span>');
+          card.querySelector('.cnt').textContent = `${cur + 1} / ${P.items.length}`;
+          tg.forEach((t, k) => { t.style.transition = 'none'; t.textContent = order[cur][k]; t.className = 'tgt t' + k; void t.offsetWidth; t.style.transition = ''; });
+        };
+        tg.forEach(t => t.onclick = () => { if (cur < P.items.length) ACT[P.id](cur, t.textContent); });
+        /* drag */
+        let sx = 0, sy = 0, drag = false;
+        card.addEventListener('pointerdown', e => { if (cur >= P.items.length) return; drag = true; sx = e.clientX; sy = e.clientY; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; card.classList.add('drag'); });
+        card.addEventListener('pointermove', e => { if (!drag) return; card.style.transform = `translate(${e.clientX - sx}px, ${e.clientY - sy}px) rotate(${(e.clientX - sx) / 30}deg)`; });
+        const end = e => {
+          if (!drag) return; drag = false; card.classList.remove('drag');
+          const dx = e.clientX - sx, dy = e.clientY - sy;
+          let hit = tg.find(t => { const r = t.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+          if (!hit && Math.hypot(dx, dy) > 70) hit = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? tg[1] : tg[3]) : (dy > 0 ? tg[2] : tg[0]);
+          card.style.transition = 'transform .25s'; card.style.transform = '';
+          if (hit) ACT[P.id](cur, hit.textContent);
+        };
+        card.addEventListener('pointerup', end); card.addEventListener('pointercancel', () => { drag = false; card.classList.remove('drag'); card.style.transform = ''; });
+        card.addEventListener('keydown', e => { const k = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3 }[e.key]; if (k != null && cur < P.items.length) { e.preventDefault(); ACT[P.id](cur, tg[k].textContent); } });
+        show();
+        ACT[P.id] = (i, v) => {
+          if (i !== cur) return;
+          const it = P.items[i], right = it[1][0], ok = v === right;
+          log(P.id, i, v); first(P.id, i, it[0], v, right, ok);
+          const t = tg.find(x => x.textContent === v);
+          if (ok) {
+            list.prepend(el('div', 'td', `<span>${it[0].replace('___', `<b style="color:${tagColor(it[2])}">${right}</b>`)}</span>${TAGS[it[2]] ? `<i style="background:${tagColor(it[2])}">${TAGS[it[2]][0]}</i>` : ''}`));
+            cur++;
+            if (REPLAY) show();
+            else { t && t.classList.add('yes'); card.classList.add('good'); setTimeout(() => { card.classList.remove('good'); show(); }, 450); }
+          } else if (!REPLAY) { t && t.classList.add('no'); bump(card); setTimeout(() => t && t.classList.remove('no'), 700); }
+        };
+      }
+
+      if (P.type === 'build') {
+        body.className = 'body blist';
+        P.items.forEach(([q, f], i) => {
+          const words = q.split(' ');
+          let ord = shuffle(words); for (let k = 0; k < 5 && ord.join(' ') === q; k++) ord = shuffle(words);
+          const r = el('div', 'brow', `<span class="n">${i + 1}</span><div class="out"></div><div class="bank"></div>`);
+          const out = r.querySelector('.out'), bank = r.querySelector('.bank');
+          ord.forEach(w => {
+            const c = el('button', 'wchip', w);
+            c.onclick = () => {
+              if (r.classList.contains('ok')) return;
+              (c.parentElement === bank ? out : bank).append(c); r.classList.remove('no');
+              if (!bank.children.length) ACT[P.id](i, [...out.children].map(x => x.textContent).join(' '));
+            };
+            bank.append(c);
+          });
+          rows.push(r); body.append(r);
+        });
+        ACT[P.id] = (i, v) => {
+          const [q, f] = P.items[i], r = rows[i]; if (r.classList.contains('ok')) return;
+          const ok = v === q; log(P.id, i, v); first(P.id, i, q.split(' ').sort().join(' / '), v, q, ok);
+          if (ok) {
+            const out = r.querySelector('.out'), bank = r.querySelector('.bank'), chips = [...out.children, ...bank.children];
+            q.split(' ').forEach(w => { const c = chips.find(x => x.textContent === w && !x.dataset.u); c.dataset.u = 1; out.append(c); });
+            r.classList.add('ok'); if (TAGS[f]) { const tt = el('span', 'tt', TAGS[f][0]); tt.style.background = tagColor(f); out.append(tt); }
+          } else if (!REPLAY) { r.classList.add('no'); bump(r); }
+        };
+      }
       const act = ACT[P.id];
       ACT[P.id] = (i, v) => { act(i, v); score(P); updBar(); };
       $('#parts').append(s);
