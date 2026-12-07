@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Conflict Playbook</title>
+<meta name="description" content="Final homework on conflict management: styles, techniques, triggers, soft phrases and the five steps.">
+<meta property="og:title" content="The Conflict Playbook · Final review">
+<meta property="og:description" content="Styles, techniques, triggers, soft phrases and the five steps.">
+<meta property="og:image" content="https://tanyapzk.github.io/vocabulary-app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root{
+  --bg:#f7f5f0;--card:#fff;--line:#e2dfd7;--ink:#222220;--mute:#5c5c57;
+  --tau:#94806f;--ter:#b86248;--oli:#6b7a58;--tint:#eeece6;
+  --oli-soft:#e7eadf;--ter-soft:#f6e6df;--tau-soft:#efe9e3;
+  --serif:"Playfair Display",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1f1e1c;--card:#2a2926;--line:#3d3b37;--ink:#f3f0ea;--mute:#b9b5ac;--tint:#34322e;
+  --tau:#b8a492;--ter:#d98a70;--oli:#9aab84;--oli-soft:#2f3529;--ter-soft:#3a2a24;--tau-soft:#332e29;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1f1e1c;--card:#2a2926;--line:#3d3b37;--ink:#f3f0ea;--mute:#b9b5ac;--tint:#34322e;
+  --tau:#b8a492;--ter:#d98a70;--oli:#9aab84;--oli-soft:#2f3529;--ter-soft:#3a2a24;--tau-soft:#332e29;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--tau);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 80px max(16px,env(safe-area-inset-right,0px))}
+.tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tau);font-weight:700}
+.ic{width:1em;height:1em;vertical-align:-.14em;flex:none}
+
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;border-bottom:1px solid var(--line)}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.restart{white-space:nowrap;background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mute)}
+.restart.warn{border-color:var(--ter);color:var(--ter)}
+.bar{height:5px;background:var(--tint);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--oli);transition:width .4s}
+
+.hero{padding:40px 0 28px;display:grid;gap:14px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(44px,10vw,76px)}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--tau)}
+.hero p{color:var(--mute);max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.steps a{display:grid;gap:2px;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.25}
+.steps a b{font-family:var(--serif);font-size:22px;color:var(--tau);font-weight:600}
+.steps a.done{border-color:var(--oli);background:var(--oli-soft)}
+
+.part{margin-top:52px;display:grid;gap:14px;scroll-margin-top:80px}
+.part > h2{font-size:clamp(30px,6vw,40px)}
+.lead{color:var(--mute)}
+
+/* reference chips */
+.ref{display:grid;gap:6px;background:var(--tau-soft);border-radius:16px;padding:12px 14px}
+.ref .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.35}
+.ref .row b{color:var(--ink)}
+.ref .row span{color:var(--mute)}
+.ref .row i{font-style:normal;color:var(--ink)}
+
+/* task card */
+.task{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:12px}
+.num{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sit{background:var(--tau-soft);border-radius:14px;padding:12px 14px;font-size:17.5px}
+.sit .who{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tau);font-weight:700;margin-bottom:2px}
+.sharp{display:flex;gap:10px;align-items:flex-start;background:var(--ter-soft);border-radius:14px;padding:12px 14px}
+.sharp svg{flex:none;width:22px;height:22px;color:var(--ter);margin-top:3px}
+.sharp p{font-size:19px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts.chips{display:flex;flex-wrap:wrap;gap:8px}
+.o{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:17px;line-height:1.4;text-align:left;display:grid;gap:4px;transition:background .2s,border-color .2s}
+.chips .o{border-radius:999px;padding:6px 14px;font-size:16px;font-weight:600}
+.o:hover{border-color:var(--tau)}
+.o .lb{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.o.right{border-color:var(--oli);background:var(--oli-soft)}
+.o.right .lb{color:var(--oli)}
+.o.wrong{border-color:var(--ter);background:var(--ter-soft)}
+.o.wrong .lb{color:var(--ter)}
+.o.shown .lb{color:var(--mute)}
+.note{display:flex;gap:8px;align-items:flex-start;background:var(--oli-soft);border-radius:12px;padding:10px 12px;font-size:16px}
+.note svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--oli)}
+.model{display:grid;gap:2px;border-left:3px solid var(--oli);padding:2px 0 2px 12px;font-size:16.5px}
+.model .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--oli)}
+.reply{display:grid;gap:2px;background:var(--tau-soft);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:92%;font-size:16.5px}
+.reply .who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tau);font-weight:700}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nav button{background:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;font-size:15px}
+.nav button.go{background:var(--tau);border-color:var(--tau);color:#fff}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.d{background:var(--oli)}
+.dots i.c{outline:2px solid var(--tau);outline-offset:2px}
+
+/* triggers */
+.msg{background:var(--tau-soft);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:17.5px;line-height:1.7}
+.msg .who{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tau);font-weight:700;margin-bottom:4px;line-height:1.4}
+.seg{background:none;border:0;padding:0 2px;font:inherit;text-align:left;border-radius:6px;transition:background .2s}
+.seg:hover{background:var(--card)}
+.seg.hit{background:var(--ter-soft);color:var(--ter);text-decoration:line-through}
+.seg.miss{background:var(--tint)}
+.fixes{display:grid;gap:8px}
+.fx{display:grid;gap:2px;background:var(--bg);border:2px solid var(--oli);border-radius:12px;padding:8px 12px;font-size:16px}
+.fx s{color:var(--ter)}
+.fx span{color:var(--ink);font-weight:600}
+.found{font-size:15px;color:var(--mute)}
+
+/* final */
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pk{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;display:grid;gap:4px;font-size:16.5px}
+.pk b{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tau)}
+.pk.on{border-color:var(--tau);background:var(--tau-soft)}
+.box{display:flex;flex-wrap:wrap;gap:6px;background:var(--tau-soft);border-radius:14px;padding:10px 12px;font-size:15px}
+.box b{width:100%;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tau)}
+.box span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+textarea{width:100%;min-height:170px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:10px 12px}
+.check{display:grid;gap:6px}
+.ck{display:flex;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:7px 12px;text-align:left;font-size:16px}
+.ck .bx{width:20px;height:20px;border:2px solid var(--line);border-radius:6px;flex:none;display:grid;place-items:center;color:#fff}
+.ck .bx svg{width:14px;height:14px;display:none}
+.ck.on{border-color:var(--oli)}
+.ck.on .bx{background:var(--oli);border-color:var(--oli)}
+.ck.on .bx svg{display:block}
+.hint{font-size:14.5px;color:var(--mute)}
+
+.finish{margin-top:56px;background:var(--card);border:2px solid var(--tau);border-radius:20px;padding:20px;display:grid;gap:12px}
+.finish h2{font-size:32px}
+.score{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.score div{background:var(--tau-soft);border-radius:14px;padding:10px 6px;text-align:center;font-size:13.5px;color:var(--mute)}
+.score b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink)}
+.auto{display:flex;gap:10px;align-items:flex-start;background:var(--oli-soft);border-radius:14px;padding:12px 14px;font-size:16px}
+.auto svg{flex:none;width:20px;height:20px;color:var(--oli);margin-top:2px}
+
+@media (max-width:560px){
+  body{font-size:17px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ref .row{grid-template-columns:1fr;gap:0}
+  .task{padding:14px}
+  .o{font-size:16px}
+  .pick{grid-template-columns:1fr}
+  .score{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="wrap">
+  <div class="top">
+    <div class="top-row"><span class="ttl">The Conflict Playbook</span><span class="count" id="count">0 / 0</span><button class="restart" id="restart" type="button">Start again</button></div>
+    <div class="bar"><i id="pb"></i></div>
+  </div>
+
+  <header class="hero">
+    <span class="tag">Final review · Lessons 1 and 2</span>
+    <h1>The Conflict <em>Playbook</em></h1>
+    <p>Everything from our conflict lessons in one place: the five styles, the six techniques, triggers, soft phrases and the five steps. Choose the best way for each situation. At the end, send your homework to me.</p>
+    <nav class="steps" id="steps">
+      <a href="#p1"><b>1</b>Which style?</a>
+      <a href="#p2"><b>2</b>Which technique?</a>
+      <a href="#p3"><b>3</b>Spot the triggers</a>
+      <a href="#p4"><b>4</b>Make it softer</a>
+      <a href="#p5"><b>5</b>The candle case</a>
+      <a href="#p6"><b>6</b>Your turn</a>
+    </nav>
+  </header>
+
+  <section class="part" id="p1">
+    <span class="tag">Part 1 · Lesson 1</span>
+    <h2>Which style is best here?</h2>
+    <p class="lead">There is no style that is always right. Read the situation and choose the style that works best this time.</p>
+    <div class="ref" id="refStyles"></div>
+    <div class="task" data-q="style"></div>
+  </section>
+
+  <section class="part" id="p2">
+    <span class="tag">Part 2 · Lesson 2</span>
+    <h2>Which technique would you use?</h2>
+    <p class="lead">Choose a technique. Then read an example of what you could say.</p>
+    <div class="ref" id="refTech"></div>
+    <div class="task" data-q="tech"></div>
+  </section>
+
+  <section class="part" id="p3">
+    <span class="tag">Part 3</span>
+    <h2>Spot the triggers</h2>
+    <p class="lead">A manager wrote this message to the team chat. Five phrases will make people angry. Tap them.</p>
+    <div class="task">
+      <div class="msg" id="msg"><span class="who">Team chat · Store manager</span></div>
+      <p class="found" id="found"></p>
+      <div class="fixes" id="fixes"></div>
+    </div>
+  </section>
+
+  <section class="part" id="p4">
+    <span class="tag">Part 4</span>
+    <h2>Make it softer</h2>
+    <p class="lead">Choose the answer that is kind but firm. Too sweet is also wrong.</p>
+    <div class="task" data-q="soft"></div>
+  </section>
+
+  <section class="part" id="p5">
+    <span class="tag">Part 5 · The five steps</span>
+    <h2>The candle case</h2>
+    <p class="lead">You are the manager. Go through the five steps with this customer. At each step, choose the best thing to say.</p>
+    <div class="sit"><span class="who">Customer</span>“I bought this candle last week. I lit it once, and I hate the smell! It’s not the scent I wanted. I want my money back.”</div>
+    <div class="task" data-q="candle"></div>
+  </section>
+
+  <section class="part" id="p6">
+    <span class="tag">Part 6</span>
+    <h2>Your turn</h2>
+    <p class="lead">Choose one situation and write your answer: 5 to 7 sentences. Use the five steps, one technique and soft phrases.</p>
+    <div class="pick" id="pick">
+      <button type="button" class="pk" data-k="0"><b>Your team</b>“I’ve been working every Saturday for a month! I want this Saturday off, or I’ll call in sick.”</button>
+      <button type="button" class="pk" data-k="1"><b>A customer</b>“The handle of this mug broke after two days! I don’t have the receipt, but I paid by card. I want my money back now!”</button>
+    </div>
+    <div class="box"><b>Phrases you can use</b><span>I hear you.</span><span>I understand, that’s really frustrating.</span><span>Could you tell me what happened?</span><span>I’m afraid…</span><span>What I can do is…</span><span>We can… or… Which works better for you?</span><span>What would make this easier for you?</span><span>It looks like a manufacturing defect.</span><span>Let’s look at this together.</span><span>Thank you for telling me.</span></div>
+    <textarea id="final" placeholder="Choose a situation above, then write here…" aria-label="Your answer"></textarea>
+    <p class="tag">Did you do this? Tick it.</p>
+    <div class="check" id="check"></div>
+  </section>
+
+  <section class="finish" id="finish">
+    <span class="tag">Finish</span>
+    <h2>Send me your homework</h2>
+    <div class="score">
+      <div><b id="s-style">0/6</b>Styles</div>
+      <div><b id="s-tech">0/8</b>Techniques</div>
+      <div><b id="s-trig">0/5</b>Triggers</div>
+      <div><b id="s-soft">0/6</b>Softer</div>
+      <div><b id="s-candle">0/5</b>Candle</div>
+    </div>
+    <p class="hint">The score counts first tries only.</p>
+    <p class="hint" id="missing"></p>
+    <div class="auto"><svg><use href="#i-ok"/></svg><span>Tap <b>Send my homework</b> and your answers go to me automatically. You don’t need to copy anything or send screenshots.</span></div>
+    <div id="hw-send"></div>
+  </section>
+</div>
+
+<script src="../../assets/hw-submit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const KEY='dominika-conflict-playbook-v1';
+const CHECK='<svg class="ic"><use href="#i-ok"/></svg>';
+
+/* ---------- DATA ---------- */
+const STYLES=[
+ ["Competing","Safety or a strict deadline.","“Do it now, please.”"],
+ ["Collaborating","An important problem that keeps coming back.","“Let’s plan it together.”"],
+ ["Compromising","Not much time; each side gets half.","“You take this one, she takes the next.”"],
+ ["Avoiding","People are too upset to talk right now.","“Let’s talk after your break.”"],
+ ["Accommodating","A small thing; the relationship matters more.","“Let’s do it your way.”"]];
+const TECH=[
+ ["Join them: solve it together","“Let’s look at this together.”"],
+ ["Explain your limits","“I can’t…, but what I can do is…”"],
+ ["Offer two options","“We can… or… Which works better for you?”"],
+ ["Ask for their advice","“What would be the best solution for you?”"],
+ ["Turn a limit into a benefit","“That’s why… / The good thing is…”"],
+ ["Move it to the past","“That was a problem before. Since then, we’ve…”"]];
+
+const Q={
+ style:{name:'Which style?',chips:true,labels:STYLES.map(s=>s[0]),items:[
+  {p:"A customer slipped on water near the entrance. Two assistants are arguing about whose job it was to mop the floor.",a:0,
+   w:"Safety comes first. There is no time to discuss whose job it is.",m:"“Please clean it up right now. We’ll talk about whose job it is later.”"},
+  {p:"Every week, the morning team and the evening team blame each other for the messy stockroom.",a:1,
+   w:"It is important and it keeps happening, so both teams need to find a solution together.",m:"“Let’s meet with both teams and agree on a system that works for everyone.”"},
+  {p:"Two assistants want the same day off before Christmas. You can only let one person go for the whole day.",a:2,
+   w:"There is not enough for both, so each person gets half.",m:"“How about this: one of you leaves at 1, and the other starts at 1?”"},
+  {p:"An assistant is crying after a very rude customer. She also wants to talk about her schedule right now.",a:3,
+   w:"She is too upset to have a good conversation now. You don’t ignore it; you choose a better time.",m:"“Take ten minutes and have some water. Let’s talk about the schedule after your break.”"},
+  {p:"Your visual merchandiser wants to change the cushions on the front table. You liked the old ones, but it isn’t important.",a:4,
+   w:"It’s a small thing, and a happy, motivated colleague is worth more.",m:"“Sure, let’s try your idea. It looks fresh!”"},
+  {p:"Three assistants say every month that the schedule is unfair. The same people always get the closings.",a:1,
+   w:"A problem that keeps coming back needs a real solution that everyone agrees with.",m:"“Let’s look at the last two months together and agree on a fair way to share the closings.”"}]},
+ tech:{name:'Which technique?',chips:false,labels:TECH.map(t=>t[0]),items:[
+  {who:"Customer",p:"“Last time I came here, nobody helped me for twenty minutes!”",a:5,
+   m:"“I’m sorry, that wasn’t OK. Since then, we’ve added one more person on the floor at weekends.”"},
+  {who:"Customer",p:"“Why can’t I return this candle? I only lit it once!”",a:4,
+   m:"“We don’t take back candles that have been lit. That’s why every candle you buy here is new and clean.”"},
+  {who:"Sales assistant",p:"“Can I get a raise? I work harder than everyone else here.”",a:1,
+   m:"“Salaries are decided by head office, so I can’t promise that. What I can do is write about your great work in your review.”"},
+  {who:"Sales assistant",p:"“I can’t do the closing on Friday.” The schedule is already done.",a:2,
+   m:"“You can swap with Petra, or close on Friday and start late on Saturday. Which works better for you?”"},
+  {who:"Customer",p:"“This is all wrong! I don’t even know what I want now!”",a:3,
+   m:"“I’m sorry about this. What would be the best solution for you today?”"},
+  {who:"Two assistants",p:"Both are unhappy with how the stockroom is organized, and both want it fixed.",a:0,
+   m:"“Let’s sit down together and find a system that works for both of you.”"},
+  {who:"Customer",p:"“I want a cash refund, not an exchange!” She has no receipt.",a:1,
+   m:"“I’m afraid I can’t give cash without a receipt, but what I can do is an exchange or a store credit.”"},
+  {who:"Sales assistant",p:"“Why do we have to count the tills twice at closing? It takes so long!”",a:4,
+   m:"“I know it takes time. The good thing is that nobody can blame you if money is missing.”"}]},
+ soft:{name:'Make it softer',chips:false,tagLabels:{sweet:'Too sweet',sharp:'Too sharp',right:'Kind but firm'},items:[
+  {s:"You’re late again.",o:[["Oh, don’t worry about being late, it really doesn’t matter!","sweet"],["I’ve noticed you’ve been late a few times this week. Is everything OK?","right"],["Late again? This can’t continue, I’m afraid.","sharp"]],
+   w:"You notice the problem without attacking, and you ask a real question."},
+  {s:"Fold the towels again. They look terrible.",o:[["These towels look a bit terrible, to be honest.","sharp"],["Thank you for folding the towels. Could you make the edges a bit straighter, like this?","right"],["The towels are perfect, you’re the best!","sweet"]],
+   w:"Thanks first, then a clear request and a demonstration. “A bit” doesn’t hide “terrible”."},
+  {s:"No, you can’t have Saturday off.",o:[["I’m afraid Saturday is difficult, because we have the delivery. Would Sunday work for you?","right"],["Of course, take Saturday, I’ll work instead of you!","sweet"],["Unfortunately, no. That’s my final answer.","sharp"]],
+   w:"A soft start, a reason and another option."},
+  {s:"You can’t return it without a receipt.",o:[["No receipt, no return. Sorry.","sharp"],["No receipt? No problem at all, I’ll give you the money anyway!","sweet"],["I’m afraid we need proof of purchase. Did you pay by card? Then we can find it in the system.","right"]],
+   w:"You explain the rule and help to find a solution."},
+  {s:"Stop talking and help the customers.",o:[["Could you stop talking and do your job, please?","sharp"],["Could one of you help the customer at the table, please? Thank you!","right"],["Sorry to interrupt! Chat as long as you like, I’ll do it.","sweet"]],
+   w:"A polite request about the task, not about the person. “Please” can’t fix “do your job”."},
+  {s:"That’s not my job.",o:[["Of course, I’ll do everything, don’t worry about me!","sweet"],["I’m afraid that’s simply not my job.","sharp"],["That might be difficult for me today, but let me find someone who can help.","right"]],
+   w:"Instead of “no”, you leave a window open and find a solution."}]},
+ candle:{name:'The candle case',chips:false,tagLabels:{right:'Kind but firm',sharp:'Trigger',sweet:'Too soft'},items:[
+  {st:"Step 1 · Listen",o:[["We don’t accept lit candles. Next customer, please.","sharp"],["I see. Could you tell me a bit more? Which scent did you want?","right"],["Oh no, I’m so sorry, I’ll give you your money right now!","sweet"]],
+   r:"“I wanted vanilla, but this one smells of clove.”"},
+  {st:"Step 2 · Empathise and stay positive",o:[["I understand. It’s disappointing when a scent isn’t what you expected.","right"],["Well, you should smell it before you buy it.","sharp"],["You’re absolutely right, this candle is awful. I hate it too.","sweet"]],
+   r:"“Exactly! I was so disappointed.”"},
+  {st:"Step 3 · Ask questions",o:[["So… what do you want me to do?","sweet"],["Why didn’t you check it in the store?","sharp"],["Is there anything wrong with the candle itself, for example the wick or the glass?","right"]],
+   r:"“No, the wick is fine. I just don’t like the smell.”"},
+  {st:"Step 4 · Give a reasoned answer",o:[["It’s company policy. I can’t do anything.","sharp"],["I’m afraid we can’t take back a lit candle that isn’t faulty, because every candle we sell must be new. What I can do is help you choose a vanilla one, and you can smell it first.","right"],["OK, I’ll make an exception. Just take the money.","sweet"]],
+   r:"“Hmm, OK. Can I smell the vanilla ones?”"},
+  {st:"Step 5 · Close kindly, no triggers",o:[["Of course. Thank you for understanding! And a little tip: burn it for two hours the first time.","right"],["I’m so, so sorry again, I feel terrible!","sweet"],["Fine. Next time, read the label.","sharp"]],
+   r:"“Thank you, you’ve been really helpful!”"}]}};
+
+const TRIG=[
+ ["Hi team. ",0],
+ ["The schedule is final, so don’t ask me to change it.","The schedule for next week is ready. If something is a real problem, let’s talk in person."],
+ [" Thank you for your hard work last week; the sales were great. ",0],
+ ["Petra, you always forget to lock the stockroom.","Petra, could you double-check the stockroom door at closing? It was open twice this week."],
+ [" ",0],
+ ["It’s not my problem if Saturday is busy.","I know Saturday will be busy, so I’ve added one more person."],
+ [" ",0],
+ ["Rules are rules.","These rules come from head office, and they keep everyone safe."],
+ [" ",0],
+ ["Because I said so, everyone stays until 10 on Thursday for the re-tagging.","We need everyone until 10 on Thursday for the re-tagging. Thank you, I know it’s a long day."],
+ [" See you tomorrow!",0]];
+const NTRIG=TRIG.filter(x=>x[1]).length;
+
+const CHECKS=["I listened and asked a question","I showed I understand","I used one technique","I used soft phrases","I was firm about what I can’t change","I closed kindly, with no triggers"];
+
+/* ---------- STATE ---------- */
+const fresh=()=>({q:{style:{pos:0,r:{}},tech:{pos:0,r:{}},soft:{pos:0,r:{}},candle:{pos:0,r:{}}},trig:{hit:[],miss:0},pick:null,final:"",checks:[]});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.q)st=Object.assign(fresh(),s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const ORDER=['style','tech','soft','candle'];
+const TOTAL=Q.style.items.length+Q.tech.items.length+1+Q.soft.items.length+Q.candle.items.length+1;
+
+/* ---------- reference boxes ---------- */
+$('#refStyles').innerHTML=STYLES.map(([n,w,e])=>`<div class="row"><b>${n}</b><span>${w} <i>${e}</i></span></div>`).join('');
+$('#refTech').innerHTML=TECH.map(([n,e],k)=>`<div class="row"><b>${k+1} · ${n}</b><span><i>${e}</i></span></div>`).join('');
+
+/* ---------- generic quiz ---------- */
+function isRight(id,it,i){return it.o?it.o[i][1]==='right':i===it.a}
+function solved(id,k){const r=st.q[id].r[k];return !!(r&&r.solved)}
+function render(id){
+  const D=Q[id],S=st.q[id],k=S.pos,it=D.items[k],r=S.r[k]||{tried:[],first:null,solved:false};
+  const box=document.querySelector(`.task[data-q="${id}"]`);
+  let h=`<span class="num">${k+1} of ${D.items.length}</span>`;
+  if(id==='style')h+=`<div class="sit">${it.p}</div>`;
+  if(id==='tech')h+=`<div class="sit"><span class="who">${it.who}</span>${it.p}</div>`;
+  if(id==='soft')h+=`<div class="sharp"><svg><use href="#i-bolt"/></svg><p>“${it.s}”</p></div>`;
+  if(id==='candle')h+=`<p class="tag">${it.st}</p>`;
+  const opts=it.o?it.o.map(x=>x[0]):D.labels;
+  h+=`<div class="opts${D.chips?' chips':''}">`;
+  opts.forEach((t,i)=>{
+    let c='o',lb='';const tg=it.o?D.tagLabels[it.o[i][1]]:'';
+    if(r.solved){c+=isRight(id,it,i)?' right':(it.o?' shown':'');if(it.o)lb=`<span class="lb">${tg}</span>`}
+    else if(r.tried.includes(i)){c+=' wrong';if(it.o)lb=`<span class="lb">${tg}</span>`}
+    if(r.solved&&!it.o&&!isRight(id,it,i)&&!r.tried.includes(i))c+=' muted';
+    const txt=it.o?`“${t}”`:(id==='tech'?`${i+1} · ${t}`:t);
+    h+=`<button type="button" class="${c}" data-i="${i}">${lb}<span>${txt}</span></button>`;
+  });
+  h+='</div>';
+  if(r.solved){
+    if(it.w)h+=`<div class="note">${CHECK}<span>${it.w}</span></div>`;
+    if(it.m)h+=`<div class="model"><span class="k">You could say</span>${it.m}</div>`;
+    if(it.r)h+=`<div class="reply"><span class="who">Customer</span>${it.r}</div>`;
+  }
+  h+=`<div class="nav"><button type="button" data-nav="-1" ${k===0?'disabled':''}>Back</button><span class="dots">`+
+     D.items.map((_,j)=>`<i class="${solved(id,j)?'d':''}${j===k?' c':''}"></i>`).join('')+
+     `</span><button type="button" class="go" data-nav="1">${k===D.items.length-1?'Next part':'Next'}</button></div>`;
+  box.innerHTML=h;
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,rr=S.r[k]||(S.r[k]={tried:[],first:null,solved:false});
+    if(rr.solved||rr.tried.includes(i))return;
+    if(rr.first===null)rr.first=i;
+    if(isRight(id,it,i))rr.solved=true;else rr.tried.push(i);
+    save();render(id);progress();
+  });
+  box.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
+    const n=S.pos+(+b.dataset.nav);
+    if(n>=D.items.length){const nx={style:'#p2',tech:'#p3',soft:'#p5',candle:'#p6'}[id];$(nx).scrollIntoView({behavior:'smooth',block:'start'});return}
+    S.pos=Math.max(0,n);save();render(id);
+  });
+}
+
+/* ---------- triggers ---------- */
+function renderTrig(){
+  const m=$('#msg');m.querySelectorAll('.seg,.plain').forEach(x=>x.remove());
+  TRIG.forEach(([t,fix],i)=>{
+    const b=document.createElement(fix||t.trim()?'button':'span');
+    if(b.tagName==='BUTTON'){b.type='button';b.className='seg'+(st.trig.hit.includes(i)?' hit':'');
+      b.onclick=()=>{if(st.trig.hit.includes(i))return;
+        if(fix){st.trig.hit.push(i);save();renderTrig();progress()}
+        else{st.trig.miss++;b.classList.add('miss');setTimeout(()=>b.classList.remove('miss'),500);save();progress()}}}
+    else b.className='plain';
+    b.textContent=t;m.appendChild(b);
+  });
+  $('#found').textContent=`Found: ${st.trig.hit.length} of ${NTRIG}`+(st.trig.hit.length===NTRIG?'. Well done!':'');
+  $('#fixes').innerHTML=TRIG.map((x,i)=>st.trig.hit.includes(i)?`<div class="fx"><s>“${x[0]}”</s><span>“${x[1]}”</span></div>`:'').join('');
+}
+
+/* ---------- final ---------- */
+document.querySelectorAll('.pk').forEach(b=>{b.classList.toggle('on',st.pick===+b.dataset.k);
+  b.onclick=()=>{st.pick=+b.dataset.k;document.querySelectorAll('.pk').forEach(x=>x.classList.toggle('on',x===b));save()}});
+const fin=$('#final');fin.value=st.final||'';fin.oninput=()=>{st.final=fin.value;save();progress()};
+CHECKS.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='ck'+(st.checks.includes(i)?' on':'');
+  b.innerHTML=`<span class="bx"><svg><use href="#i-ok"/></svg></span><span>${t}</span>`;
+  b.onclick=()=>{const p=st.checks.indexOf(i);if(p>-1)st.checks.splice(p,1);else st.checks.push(i);b.classList.toggle('on');save()};
+  $('#check').appendChild(b)});
+
+/* ---------- scores + progress ---------- */
+function firstScore(id){const D=Q[id];return D.items.reduce((a,it,k)=>{const r=st.q[id].r[k];return a+(r&&r.first!==null&&isRight(id,it,r.first)?1:0)},0)}
+function trigScore(){return Math.max(0,st.trig.hit.length-st.trig.miss)}
+function progress(){
+  const dq=ORDER.map(id=>Q[id].items.filter((_,k)=>solved(id,k)).length);
+  const dT=st.trig.hit.length===NTRIG?1:0,dF=(st.final||'').trim()?1:0;
+  const done=dq.reduce((a,b)=>a+b,0)+dT+dF;
+  $('#count').textContent=done+' / '+TOTAL;$('#pb').style.width=(done/TOTAL*100)+'%';
+  const parts=[dq[0]===Q.style.items.length,dq[1]===Q.tech.items.length,!!dT,dq[2]===Q.soft.items.length,dq[3]===Q.candle.items.length,!!dF];
+  document.querySelectorAll('#steps a').forEach((a,j)=>a.classList.toggle('done',parts[j]));
+  $('#s-style').textContent=firstScore('style')+'/'+Q.style.items.length;
+  $('#s-tech').textContent=firstScore('tech')+'/'+Q.tech.items.length;
+  $('#s-trig').textContent=trigScore()+'/'+NTRIG;
+  $('#s-soft').textContent=firstScore('soft')+'/'+Q.soft.items.length;
+  $('#s-candle').textContent=firstScore('candle')+'/'+Q.candle.items.length;
+  const left=TOTAL-done;$('#missing').textContent=left?`${left} task${left>1?'s':''} not finished yet. You can still send what you have.`:'All tasks are done. Great work!';
+}
+
+/* ---------- send ---------- */
+function qSection(id,title,topic){
+  const D=Q[id];
+  return {title,topic,kind:'quiz',items:D.items.map((it,k)=>{const r=st.q[id].r[k];const f=r&&r.first!==null?r.first:null;
+    const q=id==='soft'?it.s:id==='candle'?it.st:it.p;
+    const txt=i=>it.o?it.o[i][0]+' ('+D.tagLabels[it.o[i][1]]+')':D.labels[i];
+    const ci=it.o?it.o.findIndex(x=>x[1]==='right'):it.a;
+    return {q,a:f!==null?txt(f):'',correct:txt(ci),ok:f!==null?isRight(id,it,f):null}})};
+}
+function answersText(){
+  const L=['The Conflict Playbook · Final review',''];
+  L.push('Styles: '+$('#s-style').textContent,'Techniques: '+$('#s-tech').textContent,'Triggers: '+st.trig.hit.length+'/'+NTRIG+' found, '+st.trig.miss+' wrong taps',
+         'Make it softer: '+$('#s-soft').textContent,'Candle case: '+$('#s-candle').textContent,'');
+  L.push('Your turn ('+(st.pick===null?'no situation chosen':st.pick===0?'team: Saturday off':'customer: broken mug')+'):',(st.final||'').trim()||'(not done)','',
+         'Checklist: '+(st.checks.length?st.checks.slice().sort().map(i=>CHECKS[i]).join('; '):'(nothing ticked)'));
+  return L.join('\n');
+}
+function payload(){
+  progress();
+  const trig={title:'3. Spot the triggers',topic:'Trigger phrases in a team message',kind:'quiz',
+    items:TRIG.filter(x=>x[1]).map(x=>{const i=TRIG.indexOf(x);const ok=st.trig.hit.includes(i);return {q:x[0],a:ok?'found':'not found',correct:x[1],ok}})};
+  trig.items.push({q:'Wrong taps (not triggers)',a:String(st.trig.miss),correct:'0',ok:st.trig.miss===0});
+  const fin={title:'6. Your turn',topic:'Writing: the five steps, a technique and soft phrases',kind:'write',items:[
+    {q:st.pick===null?'(no situation chosen)':st.pick===0?'Team: “I’ve been working every Saturday for a month! I want this Saturday off, or I’ll call in sick.”':'Customer: “The handle of this mug broke after two days! No receipt, paid by card. I want my money back now!”',a:(st.final||'').trim()},
+    {q:'Checklist ticked',a:st.checks.slice().sort().map(i=>CHECKS[i]).join('; ')}]};
+  return {scores:{'Styles':$('#s-style').textContent,'Techniques':$('#s-tech').textContent,'Triggers':$('#s-trig').textContent,'Make it softer':$('#s-soft').textContent,'Candle case':$('#s-candle').textContent},
+    sections:[qSection('style','1. Which style is best here?','Five conflict styles (Lesson 1)'),qSection('tech','2. Which technique would you use?','Six techniques to prevent a conflict'),trig,
+      qSection('soft','4. Make it softer','Softening phrases: kind but firm'),qSection('candle','5. The candle case','The five steps with a customer'),fin],
+    text:answersText(),empty:(st.final||'').trim()?0:1};
+}
+if(window.HWSubmit){HWSubmit.init({student:'dominika',homework:'dominika/conflict-playbook',title:'The Conflict Playbook'});HWSubmit.mount('hw-send',payload)}
+
+/* ---------- restart ---------- */
+let armed=false;
+$('#restart').onclick=()=>{const b=$('#restart');
+  if(!armed){armed=true;b.textContent='Sure? Tap again';b.classList.add('warn');setTimeout(()=>{armed=false;b.textContent='Start again';b.classList.remove('warn')},3000);return}
+  st=fresh();save();location.reload();
+};
+
+ORDER.forEach(render);renderTrig();progress();
+</script>
+</body>
+</html>
