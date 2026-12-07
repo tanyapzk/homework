@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>It, this or that? Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--ink:#1B2140;--slate:#4E5570;--mute:#8D92A6;--line:#E4E0D6;--night:#1B2140;--live:#2DB36F;--live-soft:#D5F2E2;--red:#E5484D;--red-soft:#FBDADB;--sky:#DCE5FF;--sky-deep:#3A55C8;--sun:#FFC94D;--sun-soft:#FFF0C7}
+*{box-sizing:border-box}
+html,body{margin:0}
+p,h1,h2,h3,ul{margin:0}
+body{width:1440px;background:var(--bg);color:var(--ink);font:500 19px/1.45 Inter,sans-serif;padding:44px;display:flex;flex-direction:column;gap:22px;-webkit-font-smoothing:antialiased}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.kick{font:800 14px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+h1{font:800 76px/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin-top:10px}
+h1 span{color:var(--sky-deep)}
+.intro{max-width:600px;font-size:19px;color:var(--slate)}
+.ru{font-family:Inter;color:#6B3A00}
+.note{background:var(--sun-soft);border-radius:12px;padding:10px 14px;font-size:17px;line-height:1.45;color:#5A3A00;position:relative;padding-left:40px}
+.note:before{content:"";position:absolute;left:14px;top:13px;width:16px;height:16px;border-radius:50%;background:var(--sun)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.col{border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.col.it{background:#fff;border:1.5px solid var(--line)}
+.col.this{background:var(--sun-soft)}
+.col.this .note{background:#fff}
+.col.that{background:var(--sky)}
+.col.that .note{background:#fff}
+.w{display:flex;align-items:baseline;gap:12px}
+.w b{font:800 64px/1 'Bricolage Grotesque'}
+.w small{font:800 13px/1.3 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.en{font-size:18px;font-weight:600;line-height:1.4}
+.en em{font-style:normal;background:rgba(27,33,64,.08);border-radius:5px;padding:0 5px}
+.ex{background:rgba(255,255,255,.8);border-radius:14px;padding:12px 14px;display:grid;gap:8px;font-size:17px;line-height:1.4}
+.col.it .ex{background:var(--bg)}
+.ex u{text-decoration:none;font-weight:800;border-bottom:3px solid var(--sun)}
+.ex i{color:var(--mute);font-style:normal;font-size:15px}
+h2{font:800 28px/1.1 'Bricolage Grotesque';margin-bottom:12px}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pair{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;align-content:start}
+.pair h3{font:800 13px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--sky-deep)}
+.pair .s{font-size:16px;line-height:1.4}
+.pair .s u{text-decoration:none;font-weight:800;border-bottom:3px solid var(--sun)}
+.pair .s .ru{display:block;font-size:14.5px;margin-top:3px}
+.pair hr{border:0;border-top:1.5px dashed var(--line);margin:0}
+.row2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.traps{background:var(--night);color:#fff;border-radius:22px;padding:20px 22px}
+.traps h2{color:#fff}
+.traps h2 span{color:var(--sun);font-family:Inter;font-weight:800}
+.tr{display:grid;grid-template-columns:1fr 26px 1fr;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:17px}
+.tr:last-child{border-bottom:0}
+.tr .r{color:#C9CFEA}
+.tr .r small{display:block;color:#8D92A6;font-size:13.5px}
+.tr .e{font-weight:700}
+.tr .e u{text-decoration:none;color:var(--sun)}
+.side{display:grid;gap:14px;align-content:start}
+.box{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.box h2{font-size:22px;margin-bottom:8px}
+.plural{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.plural div{background:var(--bg);border-radius:12px;padding:8px;text-align:center;font:800 20px/1.2 'Bricolage Grotesque'}
+.plural div span{display:block;font:600 13px Inter;color:var(--mute)}
+.box p{font-size:16px;line-height:1.45}
+.box p+p{margin-top:6px}
+.box u{text-decoration:none;font-weight:800;border-bottom:3px solid var(--sun)}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw div{border-radius:12px;padding:9px 12px;font-size:15.5px;line-height:1.35}
+.sw .s1{background:var(--sun-soft)}.sw .s2{background:var(--sky)}
+.sw b{font-family:'Bricolage Grotesque';font-size:18px}
+
+/* narrow (phone picture) */
+body.narrow{width:1080px;font-size:22px;padding:40px}
+.narrow .top{flex-direction:column;align-items:flex-start}
+.narrow h1{font-size:88px}
+.narrow .intro{max-width:none;font-size:22px}
+.narrow .cols,.narrow .row2{grid-template-columns:1fr}
+.narrow .pairs{grid-template-columns:1fr 1fr}
+.narrow .en{font-size:21px}.narrow .ex,.narrow .note{font-size:20px}
+.narrow .pair .s{font-size:19px}.narrow .pair .s .ru{font-size:17px}
+.narrow .tr{font-size:20px}.narrow .tr .r small{font-size:16px}
+.narrow .box p{font-size:19px}.narrow .sw div{font-size:18px}
+</style>
+</head>
+<body>
+<script>if (location.hash === '#narrow') document.body.classList.add('narrow');</script>
+
+<div class="top">
+  <div>
+    <div class="kick">Business Result · Unit 4 · Referencing</div>
+    <h1>It, <span>this</span> or that?</h1>
+  </div>
+  <p class="intro"><span class="ru">Все три слова могут ссылаться на то, что уже прозвучало. Часто грамматически подходят все три — разница в том, <b>как вы смотрите</b> на эту информацию: спокойно, «вот это, важно!» или «вот то, что сказали».</span></p>
+</div>
+
+<div class="cols">
+  <div class="col it">
+    <div class="w"><b>it</b><small>neutral<br>never stressed</small></div>
+    <p class="en">Just continues the topic. <em>No emphasis.</em> If several things were mentioned, <em>it</em> = the main topic.</p>
+    <p class="note">Просто продолжаем разговор — спокойно, без нажима. Как русское «он / она / это», когда мы не выделяем слово голосом.</p>
+    <div class="ex">
+      <span>Here's the new checklist. <u>It</u> covers all three sites.</span>
+      <span>There's also a canteen. <u>It</u>'s OK, nothing special.</span>
+    </div>
+  </div>
+  <div class="col this">
+    <div class="w"><b>this</b><small>close · new<br>important · forward</small></div>
+    <p class="en">Near to me — in time, place or in my mind. New or especially relevant. <em>Can point forward.</em></p>
+    <p class="note">«Вот это» — рядом со мной и важно прямо сейчас. Я это представляю и хочу, чтобы вы обратили внимание. Только <b>this</b> может указывать <b>вперёд</b> — на то, что я скажу дальше.</p>
+    <div class="ex">
+      <span>And finally, our near-miss app. <u>This</u> has cut reporting time in half.</span>
+      <span><u>This</u> is the main problem: nobody double-checks. <i>(forward)</i></span>
+    </div>
+  </div>
+  <div class="col that">
+    <div class="w"><b>that</b><small>distant · past<br>back · emphasis</small></div>
+    <p class="en">Further away — in the past, said by someone else. Points <em>back</em> to what was just said, with emphasis. <em>Never forward.</em></p>
+    <p class="note">«Вот то, что прозвучало» — возвращаем внимание к сказанному, часто как реакция: <b>That's great! That's the problem. That's right.</b></p>
+    <div class="ex">
+      <span>He left five years ago. <u>That</u> caused big problems.</span>
+      <span>John wants to cut the safety budget. <u>That</u>'s the last thing we need.</span>
+    </div>
+  </div>
+</div>
+
+<div>
+  <h2>Same start — different word, different meaning</h2>
+  <div class="pairs">
+    <div class="pair"><h3>it or that</h3>
+      <p class="s">There's a meeting in Room 4. <u>It</u>'s very important.<span class="ru">it = встреча (главная тема)</span></p><hr>
+      <p class="s">There's a meeting in Room 4. <u>That</u>'s on the third floor.<span class="ru">that = Room 4 (последнее упомянутое)</span></p></div>
+    <div class="pair"><h3>that or this</h3>
+      <p class="s">Craig isn't a team player. <u>That</u>'s his main problem.<span class="ru">← назад: то, что он не командный</span></p><hr>
+      <p class="s">Craig isn't a team player. <u>This</u> is his main problem, though: he's not creative.<span class="ru">→ вперёд: новая информация</span></p></div>
+    <div class="pair"><h3>this or that</h3>
+      <p class="s">Carlos asked about the dollar. "<u>This</u> will affect us all," he said.<span class="ru">близко, касается нас сейчас</span></p><hr>
+      <p class="s">Carlos asked about the euro. "<u>That</u> was unlikely," Kate answered.<span class="ru">далеко, «не наше», маловероятно</span></p></div>
+    <div class="pair"><h3>on the phone</h3>
+      <p class="s">Hi, <u>this</u> is Nastya. Is <u>that</u> Mark?<span class="ru">я — this, человек на том конце — that</span></p><hr>
+      <p class="s">Who's <u>this</u>? / Who was <u>that</u>?<span class="ru">тот, кто сейчас звонит / тот, кто только что звонил</span></p></div>
+  </div>
+</div>
+
+<div class="row2">
+  <div class="traps">
+    <h2>Russian <span>«это»</span> — which word?</h2>
+    <div class="tr"><span class="r">«Это отличная идея!»<small>реакция на чужие слова</small></span><span>→</span><span class="e"><u>That</u>'s a great idea!</span></div>
+    <div class="tr"><span class="r">«Это моя коллега Анна.»<small>представляю, человек рядом</small></span><span>→</span><span class="e"><u>This</u> is my colleague Anna.</span></div>
+    <div class="tr"><span class="r">«Вот в чём проблема: …»<small>указываю вперёд</small></span><span>→</span><span class="e"><u>This</u> is the problem: …</span></div>
+    <div class="tr"><span class="r">«Что это было?»<small>уже прошло</small></span><span>→</span><span class="e">What was <u>that</u>?</span></div>
+    <div class="tr"><span class="r">«Именно! Точно!»<small>согласие со сказанным</small></span><span>→</span><span class="e"><u>That</u>'s it! <u>That</u>'s right!</span></div>
+    <div class="tr"><span class="r">«Это займёт час.»<small>нейтрально, без акцента</small></span><span>→</span><span class="e"><u>It</u>'ll take an hour.</span></div>
+  </div>
+  <div class="side">
+    <div class="box">
+      <h2>Plural &amp; people</h2>
+      <div class="plural"><div>they<span>instead of it</span></div><div>these<span>instead of this</span></div><div>those<span>instead of that</span></div></div>
+      <p>We discussed three options. <u>They</u> were all too expensive. <span class="ru">(нейтрально)</span></p>
+      <p>Remember the fines in 2019? <u>Those</u> were a wake-up call. <span class="ru">(далеко, в прошлом)</span></p>
+      <p><span class="ru">О человеке — he / she, так же нейтрально, как it.</span></p>
+    </div>
+    <div class="box">
+      <h2>Say it right</h2>
+      <div class="sw"><div class="s1"><b>/ðæt/</b> strong<br><u>That</u>'s interesting.<br><span class="ru">местоимение — ударное</span></div><div class="s2"><b>/ðət/</b> weak<br>I think <u>that</u> it's fine.<br><span class="ru">союз «что» — безударный</span></div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

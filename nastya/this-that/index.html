@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This, That &amp; It · Homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F4EE; --card:#fff; --ink:#1B2140; --slate:#4E5570; --mute:#8D92A6; --line:#E4E0D6;
+  --night:#1B2140; --live:#2DB36F; --live-soft:#D5F2E2; --red:#E5484D; --red-soft:#FBDADB;
+  --sky:#DCE5FF; --sky-deep:#3A55C8; --sun:#FFC94D; --sun-soft:#FFF0C7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;margin:0;letter-spacing:-.015em}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 0%,rgba(58,85,200,.45),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(255,201,77,.16),transparent 60%)}
+.hero .wrap{position:relative;padding-top:56px;padding-bottom:56px}
+.rec{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9CFEA}
+.rec i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.hero h1{font-size:clamp(56px,8vw,104px);font-weight:800;line-height:.95;margin:16px 0 14px}
+.hero h1 span{color:var(--sun)}
+.hero p{font-size:22px;color:#C9CFEA;margin:0;max-width:720px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tag{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-weight:600;font-size:15px}
+
+section.task{padding:56px 0;border-top:1px solid var(--line)}
+.label{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.num{font-family:'Bricolage Grotesque';font-weight:800;font-size:15px;background:var(--ink);color:#fff;border-radius:8px;padding:3px 9px}
+.what{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px}
+.what .dot{width:9px;height:9px;border-radius:50%;background:var(--live)}
+.what .min{color:var(--sky-deep)}
+h2{font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1.05;margin-bottom:10px}
+h3.sub{font-size:26px;margin:34px 0 6px}
+.lead{font-size:20px;color:var(--slate);margin:0 0 24px;max-width:980px}
+.lead .ru, .ru{color:#6B4A00}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--ink);color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* guide picture */
+.guide{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 20px 50px rgba(27,33,64,.12);background:#fff}
+
+/* quiz cards */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.qs.two{grid-template-columns:repeat(2,1fr)}
+.qs.one{grid-template-columns:1fr}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.q .sit{margin:0;font-size:17px;font-weight:600;line-height:1.45}
+.q .sit b.n{font-family:'Bricolage Grotesque';color:var(--sky-deep);margin-right:6px}
+.q .sit .who{font-weight:800}
+.q .sit u{text-decoration:none;border-bottom:3px solid var(--sun);font-weight:800}
+.q .t{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.gap{display:inline-block;min-width:54px;border-bottom:2.5px solid var(--ink);text-align:center;font-weight:800;color:#11603A}
+.opts{display:grid;gap:7px}
+.opts.row{grid-template-columns:repeat(3,1fr)}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 12px;font-size:16px;font-weight:500;line-height:1.35;transition:all .15s}
+.opts.row .opt{text-align:center;font-family:'Bricolage Grotesque';font-weight:700;font-size:18px}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:var(--live-soft);border-color:var(--live);color:#11603A;font-weight:600}
+.opt.bad{background:var(--red-soft);border-color:var(--red);color:#8C1E22}
+.why{font-size:15.5px;line-height:1.45;background:var(--sun-soft);color:#5A3A00;border-radius:10px;padding:8px 12px}
+.why[hidden]{display:none}
+.why b{color:var(--ink)}
+
+/* presentation text */
+.pres{background:#fff;border:1px solid var(--line);border-left:6px solid var(--sky-deep);border-radius:16px;padding:18px 22px;font-size:19px;line-height:1.7;margin-bottom:18px;max-width:1100px}
+.pres sup{font-family:'Bricolage Grotesque';font-weight:800;color:var(--sky-deep);font-size:14px;margin-right:2px}
+.pres .gap{min-width:70px}
+.pq{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pq .col{display:grid;gap:12px;align-content:start}
+
+/* video */
+.vlay{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start}
+.vbox{position:sticky;top:16px}
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--night);box-shadow:0 20px 50px rgba(27,33,64,.18)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmeta{margin-top:12px;font-size:15px;color:var(--slate)}
+.vmeta a{color:var(--sky-deep);font-weight:600}
+.chap{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15px}
+.chap div{display:flex;gap:10px;padding:3px 0}
+.chap span{font-variant-numeric:tabular-nums;color:var(--mute);min-width:40px;font-weight:600}
+
+.think{background:var(--night);color:#fff;border-radius:18px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start;margin-top:18px}
+.think h3{font-size:20px;margin-bottom:4px}
+.think p{margin:0;color:#C9CFEA;font-size:17px}
+
+.score{font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;margin-top:16px}
+.send{padding:48px 0 64px;border-top:1px solid var(--line);text-align:center}
+.send h2{font-size:42px}
+.send p{color:var(--slate);font-size:19px;margin:6px 0 18px}
+.send #hw-send{display:inline-grid;justify-items:center}
+.endbar{height:12px;background:linear-gradient(90deg,var(--live),var(--sky-deep),var(--sun))}
+
+@media (max-width:1100px){.qs{grid-template-columns:1fr 1fr}.vlay{grid-template-columns:1fr}.vbox{position:static}.pq{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){body{font-size:17px}.wrap{padding:0 16px}.qs,.qs.two,.pq{grid-template-columns:1fr}.hero p{font-size:19px}.pres{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="rec"><i></i>Homework · Risk part 3</div>
+    <h1>This, that <span>&amp; it</span>.</h1>
+    <p>The rule in one picture, then lots of practice — your world, the book, chairing a meeting and a short HBR video about hybrid calls. About 40 minutes.</p>
+    <div class="tags"><span class="tag">Rule card</span><span class="tag">It, this or that? · 16</span><span class="tag">Chairing phrases · 16</span><span class="tag">Video · 6.5 min</span></div>
+  </div>
+</header>
+
+<!-- 1 RULE -->
+<section class="task" id="rule">
+<div class="wrap">
+  <div class="label"><span class="num">01</span><span class="what"><i class="dot"></i>The rule <span class="min">· 5 min</span></span></div>
+  <h2>It, this or that — the whole rule</h2>
+  <p class="lead">Read it slowly — the Russian notes explain <i>why</i>. Keep it open while you do the exercises. <span class="ru">На телефоне картинку можно открыть целиком и увеличить.</span></p>
+  <a href="it-this-that-guide.png" target="_blank" rel="noopener">
+    <picture>
+      <source media="(max-width:800px)" srcset="it-this-that-guide.png">
+      <img class="guide" src="it-this-that-guide-wide.png" alt="It, this or that? The rule with Russian notes" width="2880" height="2970">
+    </picture>
+  </a>
+  <div class="btns"><a class="btn" href="it-this-that-guide.png" target="_blank" rel="noopener" download>Save the picture</a></div>
+</div>
+</section>
+
+<!-- 2 YOUR WORLD -->
+<section class="task" id="mine">
+<div class="wrap">
+  <div class="label"><span class="num">02</span><span class="what"><i class="dot"></i>Practice <span class="min">· 10 min</span></span></div>
+  <h2>It, this or that?</h2>
+  <p class="lead">Situations from your job. Choose the best word — when you get it right, you'll see <span class="ru">почему</span>. Sometimes two answers are possible.</p>
+  <div class="qs" id="mineBox"></div>
+  <div class="score" id="mineScore"></div>
+</div>
+</section>
+
+<!-- 3 BOOK PRESENTATION -->
+<section class="task" id="book">
+<div class="wrap">
+  <div class="label"><span class="num">03</span><span class="what"><i class="dot"></i>From the book <span class="min">· 5 min</span></span></div>
+  <h2>Opening a planning meeting</h2>
+  <p class="lead">Read the start of this presentation. For each gap, choose the word — then decide what it refers to. More than one word is sometimes possible.</p>
+  <div class="pres">We can't say exactly what will happen next year. <sup>1</sup><span class="gap" data-g="1">&nbsp;</span> would make our jobs much less interesting, anyway! But there are some predictions we can make fairly confidently. <sup>2</sup><span class="gap" data-g="2">&nbsp;</span> is why I've called the meeting today. <sup>3</sup><span class="gap" data-g="3">&nbsp;</span> will have three parts. Firstly, we'll carry out a review of our performance last year. <sup>4</sup><span class="gap" data-g="4">&nbsp;</span> will help us identify the current trends in the market, and our strengths and weaknesses. Next will be a 'blue skies' session. <sup>5</sup><span class="gap" data-g="5">&nbsp;</span> will involve us splitting into groups of six.</div>
+  <div class="pq" id="bookBox"></div>
+  <div class="score" id="bookScore"></div>
+</div>
+</section>
+
+<!-- 4 PHRASES -->
+<section class="task" id="phrases">
+<div class="wrap">
+  <div class="label"><span class="num">04</span><span class="what"><i class="dot"></i>Chairing a meeting <span class="min">· 8 min</span></span></div>
+  <h2>Keep the meeting on track</h2>
+  <p class="lead">The phrases from our lesson (the tour company meeting). First, a meeting about a company party — choose the right word in each line.</p>
+  <div class="qs" id="partyBox"></div>
+  <h3 class="sub">Now you're the chair</h3>
+  <p class="lead">What would you say? Tap the best phrase.</p>
+  <div class="qs" id="chairBox"></div>
+  <div class="score" id="phraseScore"></div>
+</div>
+</section>
+
+<!-- 5 VIDEO -->
+<section class="task" id="video">
+<div class="wrap">
+  <div class="label"><span class="num">05</span><span class="what"><i class="dot"></i>Listening · video <span class="min">· 12 min</span></span></div>
+  <h2>How to have a hybrid meeting that works for everyone</h2>
+  <p class="lead">Social psychologist Heidi Grant on cameras on or off, and how to stop remote people from becoming "second tier". Watch the video (6.5 minutes), then answer — the questions go in the same order as the video.</p>
+  <div class="vlay">
+    <div class="vbox">
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/qRSrgLtok7I?rel=0" title="How to Have a Hybrid Meeting That Works for Everyone" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="vmeta">Harvard Business Review · Heidi Grant · <a href="https://www.youtube.com/watch?v=qRSrgLtok7I" target="_blank" rel="noopener">Open on YouTube</a></div>
+      <div class="chap">
+        <div><span>0:00</span>Cameras on or cameras off?</div>
+        <div><span>1:11</span>When cameras should be on</div>
+        <div><span>2:45</span>…and when they can be off</div>
+        <div><span>3:10</span>Why getting dressed matters</div>
+        <div><span>4:07</span>Don't create two tiers</div>
+        <div><span>5:12</span>The camera in the room</div>
+      </div>
+    </div>
+    <div class="qs one" id="videoBox"></div>
+  </div>
+  <div class="score" id="videoScore"></div>
+
+  <h3 class="sub">It, this and that in the video</h3>
+  <p class="lead">Heidi uses these words all the time. What does each one refer to? Replay the moment if you need to.</p>
+  <div class="qs" id="noticeBox"></div>
+  <div class="score" id="noticeScore"></div>
+
+  <div class="think">
+    <svg width="28" height="28" viewBox="0 0 24 24" style="flex:none;margin-top:2px"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#FFC94D" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <div><h3>Think about it — we'll talk in class</h3><p>Cameras on or off in your team? Which of Heidi's ideas would work at your company — and which wouldn't? Try to use <b>it</b>, <b>this</b> and <b>that</b> when you tell me.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="send">
+  <div class="wrap">
+    <h2>Done?</h2>
+    <p>Press the button so I can see your answers.</p>
+    <div id="hw-send"></div>
+  </div>
+</section>
+<div class="endbar"></div>
+
+<script>
+const ITT = ['It', 'This', 'That'];
+const DATA = {
+  mineBox: { row: true, items: [
+    { q: "We've updated the lockout procedure. ___ is on the shared drive now.", o: ITT, ok: [0], why: "Просто продолжаем тему, без акцента → <b>it</b>. This / that прозвучали бы так, будто в процедуре есть что-то особенное." },
+    { q: "<span class='who'>A:</span> The warehouse had zero incidents last quarter.<br><span class='who'>B:</span> Wow, ___'s great news!", o: ITT, ok: [2], why: "Реакция на слова собеседника — возвращаемся к сказанному с эмоцией → <b>that</b>: That's great! That's amazing!" },
+    { q: "___ is what worries me: nobody checks the fire doors at night.", o: ITT, ok: [1], why: "Слово указывает <b>вперёд</b> — на то, что после двоеточия. Так умеет только <b>this</b>." },
+    { q: "The old contractor left in 2021. ___ was when the training records got messy.", o: ITT, ok: [2], why: "Далеко в прошлом + акцент на этом моменте → <b>that</b>." },
+    { q: "Hi, ___ is Nastya from EHS. Is ___ Mark?", o: ['this … that', 'that … this', 'it … it'], ok: [0], why: "По телефону: я — <b>this</b> (рядом), собеседник — <b>that</b> (на том конце)." },
+    { q: "There's a safety briefing in Room 4 tomorrow. ___ could take two hours.", o: ITT, ok: [0], why: "Речь о главной теме — брифинге. Главную тему продолжает <b>it</b>." },
+    { q: "There's a safety briefing in Room 4 tomorrow. ___'s the room next to the canteen.", o: ITT, ok: [2], why: "Ссылаемся на <b>последнее упомянутое</b> — Room 4, а не на брифинг → <b>that</b> (как Kennedy Suite в учебнике)." },
+    { q: "And finally, there's our new near-miss app. ___ has already cut reporting time in half.", o: ITT, ok: [1], why: "Вы представляете что-то новое и важное и хотите, чтобы на это обратили внимание → <b>this</b>." },
+    { q: "Someone suggested removing the guard rails to speed up loading. ___'s the last thing we need!", o: ITT, ok: [2], why: "Возвращаемся к чужой идее с сильной эмоцией и дистанцируемся от неё → <b>that</b>." },
+    { q: "Here's the inspection checklist. ___ shows everything we need to look at.", o: ITT, ok: [0, 1], why: "Оба варианта возможны: <b>it</b> — нейтрально, <b>this</b> — если хотите подчеркнуть. <b>That</b> странно: чек-лист прямо перед вами, он не «далёкий»." },
+    { q: "We discussed three options for the new badge system. ___ were all too expensive, though.", o: ['They', 'These', 'Those'], ok: [0], why: "Множественное число, нейтрально → <b>they</b> (вместо it)." },
+    { q: "Look at the chart on my screen. ___ are this month's incidents.", o: ['They', 'These', 'Those'], ok: [1], why: "Рядом со мной, на моём экране, и я привлекаю внимание → <b>these</b> (множественное от this)." },
+    { q: "Remember the fines we paid back in 2019? ___ were a real wake-up call.", o: ['They', 'These', 'Those'], ok: [2], why: "Далеко в прошлом, множественное число → <b>those</b> (от that)." },
+    { q: "<span class='who'>A:</span> So we train everyone before the audit, not after.<br><span class='who'>B:</span> Yes, ___'s exactly what I mean.", o: ITT, ok: [2], why: "Соглашаемся с тем, что только что сказал собеседник → <b>that</b>: That's exactly what I mean. That's right." },
+    { q: "Carlos mentioned the new OSHA rules. \"___ will affect all our sites,\" he said.", o: ITT, ok: [1, 0], why: "Новые правила — близко, актуально, касаются нас → лучше всего <b>this</b> (как пример с долларом в учебнике). <b>It</b> тоже возможно, но звучит спокойнее, без акцента." },
+    { q: "What was ___ noise? Did something fall in the warehouse?", o: ITT, ok: [2], why: "Звук уже прозвучал, и он где-то там, не рядом → <b>that</b>: What was that?" },
+  ]},
+  bookBox: { row: true, pairs: true, items: [
+    { q: "Gap 1 · word", g: 1, o: ITT, ok: [2, 0], why: "Ссылаемся на идею «знать точно, что будет» — <b>that</b> (с акцентом) или <b>it</b>. <b>This</b> не подходит: это не новая информация и не указание вперёд." },
+    { q: "Gap 1 · it refers to…", o: ['next year', 'knowing exactly what will happen next year'], ok: [1], why: "Если бы мы точно знали будущее, работа была бы скучнее." },
+    { q: "Gap 2 · word", g: 2, o: ITT, ok: [1, 2], why: "<b>This / That is why…</b> — ссылаемся на целую мысль из прошлого предложения. This — «вот это, важно сейчас», that — «вот то, что я сказал». It is why — так не говорят." },
+    { q: "Gap 2 · it refers to…", o: ['the fact that we can make some predictions', "the fact that we can't say what will happen"], ok: [0], why: "Встречу собрали, потому что <i>кое-что</i> предсказать можно." },
+    { q: "Gap 3 · word", g: 3, o: ITT, ok: [0, 1], why: "Продолжаем главную тему — встречу → <b>it</b>. <b>This</b> тоже возможно: встреча — сейчас, «эта встреча»." },
+    { q: "Gap 3 · it refers to…", o: ['the meeting', 'today'], ok: [0], why: "Три части будут у встречи." },
+    { q: "Gap 4 · word", g: 4, o: ITT, ok: [0, 1], why: "Обзор (review) — часть сегодняшней встречи: <b>it</b> — нейтрально, <b>this</b> — подчёркиваем. <b>That</b> прозвучало бы «далеко»." },
+    { q: "Gap 4 · it refers to…", o: ['our performance', 'the review'], ok: [1], why: "Тренды поможет увидеть именно обзор." },
+    { q: "Gap 5 · word", g: 5, o: ITT, ok: [0, 1], why: "Как и в 4: <b>it</b> или <b>this</b> — сессия близко, это план на сегодня." },
+    { q: "Gap 5 · it refers to…", o: ["the 'blue skies' session", 'splitting into groups of six'], ok: [0], why: "Делиться на группы будем во время сессии." },
+  ]},
+  partyBox: { row: false, items: [
+    { q: "<span class='who'>Katja:</span> Maybe we can ___ Elke answer that. She's been working on entertainment.", o: ['let', 'allow', 'ask'], ok: [0] },
+    { q: "<span class='who'>Katja:</span> That's interesting, Elke, but I think it's probably best ___ for another meeting.", o: ['discussed', 'left', 'given'], ok: [1] },
+    { q: "<span class='who'>Elke:</span> We were thinking of hiring that Abba tribute band, but I'm having second ___ about it now.", o: ['opinions', 'ideas', 'thoughts'], ok: [2] },
+    { q: "<span class='who'>Torsten:</span> With ___, Elke, do we really believe those kinds of bands are a good idea at such a sophisticated evening event?", o: ['regret', 'respect', 'regards'], ok: [1] },
+    { q: "<span class='who'>Katja:</span> I'm not sure this ___ us anywhere.", o: ['gets', 'leaves', 'is getting'], ok: [2] },
+    { q: "<span class='who'>Katja:</span> Can I just ask everyone ___ their views on this?", o: ['to conclude', 'to sum up', 'to tell'], ok: [1] },
+    { q: "<span class='who'>Wolfgang:</span> OK, well I still have serious ___ about having a tribute band.", o: ['reservations', 'considerations', 'observations'], ok: [0] },
+    { q: "<span class='who'>Katja:</span> So am I right ___ saying that the general opinion is we'll go with either jazz or classical?", o: ['about', 'with', 'in'], ok: [2] },
+    { q: "<span class='who'>Katja:</span> Good. I'd like to ___ things to a close now, so could we check that we are all clear on what needs to be done next?", o: ['draw', 'say', 'manage'], ok: [0] },
+  ]},
+  chairBox: { row: false, shuffle: true, items: [
+    { q: "Tom starts talking about next year's budget — interesting, but not today's topic.", o: ["That's interesting, Tom, but I think it's probably best left for another meeting.", "With respect, Tom, that's not true.", "Am I right in saying you agree, Tom?"], ok: [0] },
+    { q: "Mark has been talking for five minutes. Lisa, the site manager, knows the answer better.", o: ["Thanks, Mark. Maybe we can let Lisa answer that.", "Mark, I'd like to draw things to a close.", "Lisa, you've made your point."], ok: [0] },
+    { q: "Your director says the audit can wait. You strongly disagree, but you want to stay polite.", o: ["With respect, I think waiting would be a real risk.", "That's interesting, but it's best left for another meeting.", "Sorry, could you let me finish?"], ok: [0] },
+    { q: "Dave keeps interrupting Anna while she's explaining the new procedure.", o: ["Sorry, Dave — could you let Anna finish, please?", "Dave, am I right in saying you disagree?", "Anna, you've made your point."], ok: [0] },
+    { q: "Twenty minutes, the same two arguments, no decision.", o: ["I'm not sure this is getting us anywhere. Can I ask everyone to sum up their views?", "I'm having second thoughts about this.", "That's interesting — let's discuss it some more."], ok: [0] },
+    { q: "Ten minutes left. You think everyone agrees on option B, but you want to check.", o: ["So am I right in saying we're all going with option B?", "With respect, option B is better.", "I still have serious reservations about option B."], ok: [0] },
+    { q: "Ken has repeated the same objection three times.", o: ["OK, Ken, you've made your point. Let's hear from someone else.", "Ken, that's interesting — tell us more.", "Ken, could you sum up your views again?"], ok: [0] },
+  ]},
+  videoBox: { row: false, shuffle: true, items: [
+    { t: '0:39', q: "What does Heidi say is the most important thing about cameras?", o: ["Choose one: everyone on or everyone off — not a mix.", "Cameras should always be on.", "Let each person decide for themselves."], ok: [0] },
+    { t: '0:46', q: "Why is a mix of cameras on and off a problem?", o: ["People with cameras on feel more exposed, and people with cameras off get left out of the conversation.", "It uses too much internet bandwidth.", "It makes the meeting take longer."], ok: [0] },
+    { t: '1:18', q: "When should cameras be on?", o: ["For sensitive things — like constructive feedback or bad news.", "For quick check-ins and logistics.", "Only when a client joins."], ok: [0] },
+    { t: '1:41', q: "Why do emojis exist, according to Heidi?", o: ["To fill the gap when we communicate without faces.", "Because people are too busy to write.", "To make messages look less formal."], ok: [0] },
+    { t: '1:56', q: "Some people can't come to a team celebration in person. What should happen?", o: ["Everyone joins virtually — even people in the office, from their desks.", "Hold the party in the office and send a recording later.", "Remote people send a short video message."], ok: [0] },
+    { t: '2:45', q: "What does she recommend for check-ins and logistics?", o: ["Cameras off — give people a break.", "Cameras on, to build team connection.", "Skip the meeting and send an email."], ok: [0] },
+    { t: '2:54', q: "How should people know that a meeting is \"cameras on\"?", o: ["You say it in the meeting invite.", "The chair asks at the start of the meeting.", "It's on the team's wiki page."], ok: [0] },
+    { t: '3:34', q: "What does research say about getting dressed when you work from home?", o: ["It has a big impact on how we see ourselves — it's good for self-esteem.", "It makes people more productive in the morning.", "It only matters if your camera is on."], ok: [0] },
+    { t: '4:31', q: "What simple practice stops remote people from becoming \"second tier\"?", o: ["When it's time for questions or input, go to the virtual people first.", "Give remote people more time to prepare.", "Record the meeting for them."], ok: [0] },
+    { t: '4:38', q: "Going to remote people first gives them the primacy effect. Which bias does it balance?", o: ["Distance bias — we value things that are closer to us.", "Confirmation bias — we only hear what we agree with.", "Status bias — we listen to senior people more."], ok: [0] },
+    { t: '5:28', q: "What should people in the meeting room do about the camera?", o: ["Treat it like another person — never turn your back on it.", "Turn it off during the discussion.", "Put it at the back of the room."], ok: [0] },
+    { t: '6:10', q: "\"If you don't have enough gum for everyone, you can't have it\" means…", o: ["If something can't work for everyone on the call, don't do it.", "Always bring snacks to meetings.", "Share your ideas with everyone before the meeting."], ok: [0] },
+  ]},
+  noticeBox: { row: false, shuffle: true, items: [
+    { t: '0:31', q: "\"…let people keep their cameras off — <u>that</u>'s what you should be doing.\" &nbsp;That =", o: ["keeping cameras off", "Zoom fatigue", "reading the articles"], ok: [0], why: "<b>That</b> возвращает к только что прозвучавшему совету — и это чужой совет, отсюда дистанция." },
+    { t: '0:31', q: "\"So which is <u>it</u>?\" &nbsp;It =", o: ["the right rule — cameras on or off", "the camera", "the article"], ok: [0], why: "Нейтральное <b>it</b>: «так какой же вариант верный?»" },
+    { t: '0:46', q: "\"…some people are on and some people are off — <u>that</u>'s going to create a very uncomfortable dynamic.\" &nbsp;That =", o: ["the situation where some cameras are on and some are off", "the people with cameras on", "the meeting invite"], ok: [0], why: "<b>That</b> указывает назад на всю ситуацию целиком и подчёркивает её." },
+    { t: '2:45', q: "\"…<u>this</u> is just a check-in, <u>this</u> is just logistics…\" &nbsp;Why <i>this</i>?", o: ["It's the meeting we're planning now — close to us.", "It's a meeting in the past.", "We always say \"this\" about meetings."], ok: [0], why: "<b>This</b> — близко: та встреча, которую мы сейчас обсуждаем и планируем." },
+    { t: '3:34', q: "\"…bothering to get dressed, bothering to groom yourself — <u>that</u> has an enormous impact…\" &nbsp;That =", o: ["getting dressed and looking after yourself", "the research", "the mirror"], ok: [0], why: "<b>That</b> собирает только что перечисленное и выделяет его." },
+    { t: '6:01', q: "\"…if <u>this</u> is something that cannot work for everyone on this call, then we can't have <u>it</u>.\" &nbsp;Why <i>this</i> first, then <i>it</i>?", o: ["This points to the thing we're talking about now; it then just refers back to it, neutrally.", "This is singular, it is plural.", "There's no difference."], ok: [0], why: "Сначала <b>this</b> выделяет, о чём речь, потом <b>it</b> спокойно продолжает ту же тему." },
+  ]},
+};
+
+const STATE = {};
+function render(boxId) {
+  const cfg = DATA[boxId], box = document.getElementById(boxId);
+  let target = box;
+  cfg.items.forEach((it, idx) => {
+    if (cfg.pairs && idx % 2 === 0) { target = document.createElement('div'); target.className = 'col'; box.appendChild(target); }
+    let o = it.o.map((text, i) => ({ text, ok: it.ok.includes(i) }));
+    if (cfg.shuffle) for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    const q = document.createElement('div'); q.className = 'q';
+    const n = cfg.pairs ? '' : `<b class="n">${idx + 1}</b>`;
+    const qText = it.q.split('___').map((part, k, arr) => {
+      if (k === arr.length - 1) return part;
+      const before = arr.slice(0, k + 1).join(' ').replace(/<br>/g, '. ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+      const cap = before === '' || /[.?!:"]$/.test(before);
+      return part + `<span class="gap" data-cap="${cap ? 1 : 0}">&nbsp;</span>`;
+    }).join('');
+    q.innerHTML = (it.t ? `<div class="t">${it.t}</div>` : '') + `<p class="sit">${n}${qText}</p>` +
+      `<div class="opts${cfg.row && o.length === 3 && o.every(x => x.text.length < 8) ? ' row' : ''}"></div>` + (it.why ? `<div class="why" hidden>${it.why}</div>` : '');
+    const opts = q.querySelector('.opts');
+    const st = { q: it.q.replace(/<br>/g, ' / ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim(), first: null, correct: o.filter(x => x.ok).map(x => x.text).join(' / ') };
+    (STATE[boxId] = STATE[boxId] || []).push(st);
+    o.forEach(x => {
+      const b = document.createElement('button'); b.className = 'opt'; b.textContent = x.text; opts.appendChild(b);
+      b.onclick = () => {
+        opts.querySelectorAll('.opt').forEach(y => y.classList.remove('ok', 'bad'));
+        b.classList.add(x.ok ? 'ok' : 'bad');
+        if (st.first === null) st.first = x;
+        const w = q.querySelector('.why'); if (w && x.ok) w.hidden = false;
+        if (x.ok && it.g) document.querySelector(`.pres .gap[data-g="${it.g}"]`).textContent = x.text;
+        if (x.ok && !it.g) { const g = q.querySelector('.sit .gap'); if (g && x.text.length < 14) { const parts = x.text.split(' … '); q.querySelectorAll('.sit .gap').forEach((gg, k) => { const w = parts[k] || parts[0]; gg.textContent = gg.dataset.cap === '1' ? w[0].toUpperCase() + w.slice(1) : w.toLowerCase(); }); } }
+        updateScores();
+      };
+    });
+    target.appendChild(q);
+  });
+}
+const SCORES = { mineScore: ['mineBox'], bookScore: ['bookBox'], phraseScore: ['partyBox', 'chairBox'], videoScore: ['videoBox'], noticeScore: ['noticeBox'] };
+function updateScores() {
+  Object.entries(SCORES).forEach(([id, boxes]) => {
+    const all = boxes.flatMap(b => STATE[b]);
+    const done = all.filter(s => s.first).length, right = all.filter(s => s.first && s.first.ok).length;
+    document.getElementById(id).textContent = done === all.length ? `Right first time: ${right} / ${all.length}` : '';
+  });
+}
+Object.keys(DATA).forEach(render);
+</script>
+<script src="../../assets/hw-submit.js"></script>
+<script>
+function items(boxId) { return STATE[boxId].map(s => ({ q: s.q, a: s.first ? s.first.text : '', correct: s.correct, ok: !!(s.first && s.first.ok) })); }
+const SECTIONS = [
+  ['2. It, this or that? (my job)', 'mineBox', 'Referencing: it / this / that', 'grammar'],
+  ['3. Book: opening a planning meeting', 'bookBox', 'Referencing: it / this / that', 'grammar'],
+  ['4a. Chairing a meeting: the party meeting', 'partyBox', 'Chairing a meeting: phrases', 'vocabulary'],
+  ['4b. Now you are the chair', 'chairBox', 'Chairing a meeting: phrases', 'vocabulary'],
+  ['5. HBR video: hybrid meetings', 'videoBox', 'Listening: video comprehension', 'listening'],
+  ['5b. It, this and that in the video', 'noticeBox', 'Referencing: it / this / that', 'grammar'],
+];
+function answersText() {
+  const out = [];
+  SECTIONS.forEach(([t, id]) => { out.push(t); items(id).forEach((x, i) => out.push(`${i + 1}. ${x.a || '—'}${x.a && !x.ok ? '  (right: ' + x.correct + ')' : ''}`)); out.push(''); });
+  return out.join('\n');
+}
+HWSubmit.init({ student: 'nastya', homework: 'nastya/this-that', title: 'This, That & It' });
+HWSubmit.mount('hw-send', () => {
+  const sc = xs => xs.every(x => x.a) ? `${xs.filter(x => x.ok).length}/${xs.length}` : 'not done';
+  const all = SECTIONS.map(([t, id, topic, skill]) => ({ title: t, topic, skill, kind: 'quiz', items: items(id) }));
+  return {
+    scores: { 'It/this/that': sc([...items('mineBox'), ...items('bookBox'), ...items('noticeBox')]), 'Phrases': sc([...items('partyBox'), ...items('chairBox')]), 'Video': sc(items('videoBox')) },
+    sections: all,
+    text: answersText(),
+    empty: all.flatMap(s => s.items).filter(x => !x.a).length,
+  };
+});
+</script>
+</body>
+</html>
