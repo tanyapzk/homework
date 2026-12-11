@@ -71,15 +71,20 @@ h2.t{font-size:clamp(34px,4.2vw,48px);font-weight:700;line-height:1.1;margin-bot
 .pair span{display:block;background:var(--bg);border-radius:12px;padding:10px 14px;font-weight:600}
 
 /* matching */
-.match{position:relative;display:grid;grid-template-columns:1fr 1.2fr;gap:0 140px}
-.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.mcol{display:grid;gap:12px}
-.mi{background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 18px;font-weight:600;font-size:18px;text-align:left;transition:all .15s;color:var(--ink)}
+.match{display:grid;grid-template-columns:1fr 1.2fr;gap:0 40px}
+.mcol{display:grid;gap:12px;align-content:start}
+.mi{background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 18px;font-weight:600;font-size:18px;text-align:left;transition:border-color .15s,box-shadow .15s;color:var(--ink)}
 .mi.l{font-family:Fraunces;font-weight:700;font-size:21px}
 .mi:hover{border-color:var(--ink)}
 .mi.sel{box-shadow:0 0 0 3px var(--coral);border-color:var(--ink)}
-.mi.done{border-color:var(--ok);background:var(--ok-soft)}
-.mi.wrong{border-color:var(--red);background:var(--red-soft)}
+.mi.shake{animation:shake .45s;border-color:var(--red);background:var(--red-soft)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.mdone{display:grid;gap:10px;margin-top:28px}
+.mdone:empty{display:none}
+.mpair{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;background:var(--ok-soft);border:2px solid var(--ok);border-radius:14px;padding:12px 18px;animation:pop .3s}
+.mpair b{font-family:Fraunces;font-size:20px}
+.mpair span{font-size:18px;font-weight:500;color:#145C3D}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* energy cards */
 .energy{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:44px}
@@ -92,6 +97,9 @@ h2.t{font-size:clamp(34px,4.2vw,48px);font-weight:700;line-height:1.1;margin-bot
 .play svg{width:15px;height:15px}
 
 /* rule cards */
+.uk{display:inline-block;font-family:Inter;font-size:12px;font-weight:700;letter-spacing:.06em;background:var(--sand);color:#8A5A12;border-radius:6px;padding:1px 7px;vertical-align:4px;margin-left:4px}
+.usnote{background:#fff;border-radius:16px;padding:14px 20px;margin:-14px 0 28px;font-size:17px;max-width:820px}
+.usnote b{color:var(--sage-deep)}
 .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .rc{background:#fff;border-radius:22px;padding:22px 20px;display:grid;gap:8px;align-content:start}
 .rc .f{font-family:Fraunces;font-weight:800;font-size:25px;line-height:1.1}
@@ -121,8 +129,8 @@ h2.t{font-size:clamp(34px,4.2vw,48px);font-weight:700;line-height:1.1;margin-bot
 .send p{color:var(--slate);font-size:20px;margin:8px 0 22px}
 .send #hw-send{display:inline-grid;justify-items:center}
 
-@media (max-width:1000px){.energy,.rules{grid-template-columns:1fr 1fr}.hero .wrap{grid-template-columns:1fr}.hero svg{display:none}.match{gap:0 60px}}
-@media (max-width:700px){body{font-size:18px}.wrap{padding:0 18px}.qs,.energy,.rules{grid-template-columns:1fr}.opts.row{grid-template-columns:1fr}.match{gap:0 24px}.mi{font-size:15px;padding:9px 11px}.mi.l{font-size:16px}.part .pn{font-size:44px}.part h2{font-size:32px}}
+@media (max-width:1000px){.energy,.rules{grid-template-columns:1fr 1fr}.hero .wrap{grid-template-columns:1fr}.hero svg{display:none}.match{gap:0 24px}}
+@media (max-width:700px){body{font-size:18px}.wrap{padding:0 18px}.qs,.energy,.rules{grid-template-columns:1fr}.opts.row{grid-template-columns:1fr}.match{gap:0 14px}.mpair{grid-template-columns:1fr;gap:2px}.mi{font-size:15px;padding:9px 11px}.mi.l{font-size:16px}.part .pn{font-size:44px}.part h2{font-size:32px}}
 </style>
 </head>
 <body>
@@ -153,8 +161,9 @@ h2.t{font-size:clamp(34px,4.2vw,48px);font-weight:700;line-height:1.1;margin-bot
 <div class="wrap">
   <div class="label"><b>Task 1</b> · match</div>
   <h2 class="t">What does it mean?</h2>
-  <p class="lead">Tap a phrase on the left, then its meaning on the right. Green line — correct, red — try again.</p>
-  <div class="match" id="matchBox"><svg class="lines" id="matchLines"></svg><div class="mcol" id="mL"></div><div class="mcol" id="mR"></div></div>
+  <p class="lead">Tap a phrase on the left, then its meaning on the right. A correct pair moves down; a wrong one shakes — try again.</p>
+  <div class="match" id="matchBox"><div class="mcol" id="mL"></div><div class="mcol" id="mR"></div></div>
+  <div class="mdone" id="mDone"></div>
   <div class="score" id="matchScore"></div>
   <button class="btn" id="mReset">Start again</button>
 </div>
@@ -189,12 +198,13 @@ h2.t{font-size:clamp(34px,4.2vw,48px);font-weight:700;line-height:1.1;margin-bot
   <div class="label"><b>Task 4</b> · the basics</div>
   <h2 class="t">Modals in one look</h2>
   <p class="lead">Read the cards, then do the exercise below.</p>
+  <div class="usnote"><span class="uk">UK</span> = mostly British. In American English people usually say <b>don't need to</b> (not <i>needn't</i>) and <b>should</b> (not <i>ought to</i>). Know them, but use the American ones.</div>
   <div class="rules">
     <div class="rc"><div class="f">must<br>have to</div><span class="k">necessary</span><div class="x">I have to see a doctor about my back.</div></div>
     <div class="rc"><div class="f">mustn't<br>can't</div><span class="k">not allowed</span><div class="x">You mustn't share her diagnosis.</div></div>
     <div class="rc"><div class="f">don't have to</div><span class="k">your choice</span><div class="x">You don't have to explain.</div></div>
-    <div class="rc"><div class="f">don't need to<br>needn't</div><span class="k">not necessary</span><div class="x">You needn't fix it all today.</div></div>
-    <div class="rc"><div class="f">should<br>ought to</div><span class="k">advice</span><div class="x">You ought to talk to someone.</div></div>
+    <div class="rc"><div class="f">don't need to<br>needn't <span class="uk">UK</span></div><span class="k">not necessary</span><div class="x">You don't need to fix it all today.</div></div>
+    <div class="rc"><div class="f">should<br>ought to <span class="uk">UK</span></div><span class="k">advice</span><div class="x">You should talk to someone.</div></div>
     <div class="rc"><div class="f">can<br>may</div><span class="k">permission</span><div class="x">You can take a wellbeing day.</div></div>
     <div class="rc"><div class="f">could · might<br>may</div><span class="k">possible</span><div class="x">A walk could clear your head.</div></div>
     <div class="rc trap"><div class="f">mustn't ≠<br>don't have to</div><span class="k">careful</span><div class="x">mustn't = it's forbidden<br>don't have to = it's up to you</div></div>
@@ -266,14 +276,14 @@ function battery(level, col, cross) {
     (w ? `<rect x="10" y="13" width="${w}" height="38" rx="6" fill="${col}"/>` : '') +
     (cross ? `<path d="M40 20l26 24M66 20L40 44" stroke="#D9534F" stroke-width="6" stroke-linecap="round"/>` : '') + `</svg>`;
 }
-function full() {
-  return `<svg viewBox="0 0 120 64"><rect x="3" y="6" width="100" height="52" rx="12" fill="none" stroke="#1E3B37" stroke-width="5"/><rect x="105" y="22" width="10" height="20" rx="4" fill="#1E3B37"/><rect x="10" y="13" width="26" height="38" rx="5" fill="#2F7A62"/><rect x="40" y="13" width="26" height="38" rx="5" fill="#2F7A62"/><rect x="70" y="13" width="26" height="38" rx="5" fill="#2F7A62"/></svg>`;
+function overload() {
+  return `<svg viewBox="0 0 120 64"><rect x="3" y="6" width="100" height="52" rx="12" fill="none" stroke="#1E3B37" stroke-width="5"/><rect x="105" y="22" width="10" height="20" rx="4" fill="#1E3B37"/><rect x="10" y="13" width="86" height="38" rx="6" fill="#F29D85" opacity=".35"/><path d="M60 11L45 35h12l-5 18 17-25H57l6-17z" fill="#D9534F"/><path d="M20 24l8 8M28 24l-8 8M80 32l8 8M88 32l-8 8" stroke="#D9534F" stroke-width="4" stroke-linecap="round"/></svg>`;
 }
 const ENERGY = [
   { id: 'drained', p: "I'm drained", m: 'no energy left — often emotional, after one hard day', img: battery(.16, '#F29D85') },
   { id: 'running-on-fumes', p: "I'm running on fumes", m: 'almost nothing left, but still going', img: battery(.06, '#D9534F') },
   { id: 'running-on-empty', p: "I'm running on empty", m: 'nothing left at all, after a long time', img: battery(0, '', true) },
-  { id: 'capacity', p: "I don't have the capacity", m: "no room for anything more — I'm full", img: full() },
+  { id: 'capacity', p: "I don't have the capacity", m: "I can't take on anything else — I just can't handle more right now", img: overload() },
 ];
 const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#1E3B37"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="#1E3B37"/></svg>';
@@ -295,7 +305,7 @@ ENERGY.forEach(e => {
 /* ---------- quizzes ---------- */
 const DATA = {
   energyBox: { shuffle: true, items: [
-    { q: "Two hours of sleep, and the incident report still has to go out tonight. You keep working — just.", o: ["I'm running on fumes.", "I don't have the capacity.", "I've bounced back."], ok: [0], why: "Almost no fuel, but the car is still moving." },
+    { q: "You slept for two hours, but you still have to finish the incident report tonight. You're exhausted, but you're still working.", o: ["I'm running on fumes.", "I don't have the capacity.", "I've bounced back."], ok: [0], why: "Almost no fuel, but the car is still moving." },
     { q: "Your manager asks you to lead a new committee. You're already covering for two people.", o: ["Sorry, I don't have the capacity right now.", "I'm running on fumes, so yes.", "I'm at ease."], ok: [0], why: "<b>Capacity</b> = no room for something <i>more</i>." },
     { q: "You spent the whole day supporting a team after an accident on site. Tonight you just want silence.", o: ["I'm completely drained.", "I'm running on empty.", "There's a stigma."], ok: [0], why: "One emotional day used up all your energy." },
     { q: "The end of a terrible quarter: no energy, no patience, no ideas — nothing left at all.", o: ["I'm running on empty.", "I'm drained for today.", "I've hit a wall."], ok: [0], why: "The tank is completely empty after a long time." },
@@ -303,7 +313,7 @@ const DATA = {
   phraseBox: { shuffle: true, items: [
     { q: "Mark hasn't said a word about his father's illness. He just works longer and longer hours.", o: ["He's bottling it up.", "He's bouncing back.", "He's opening up."], ok: [0] },
     { q: "A new team member looks nervous before her first safety briefing. You tell a funny story to…", o: ["…put her at ease.", "…cut her some slack.", "…take a toll on her."], ok: [0] },
-    { q: "Workers at the plant rarely ask for help with stress — they're afraid of looking weak.", o: ["There's a stigma around it.", "It's a weight off their shoulders.", "They're at ease with it."], ok: [0] },
+    { q: "Many people at her company hide that they see a therapist. They're afraid colleagues will think they're weak.", o: ["There's still a stigma around therapy there.", "Therapy is a weight off their shoulders.", "They're at ease with therapy."], ok: [0] },
     { q: "Over coffee, a colleague finally tells you she's been having panic attacks.", o: ["She's opening up.", "She's hitting a wall.", "She's running on fumes."], ok: [0] },
     { q: "You've just told HR about a problem that worried you for weeks. You feel lighter.", o: ["What a weight off my shoulders!", "I'm keeping my head above water.", "I've hit a wall."], ok: [0] },
     { q: "Sam has been unusually quiet in the team chat for a week.", o: ["I should check in on him.", "I should get him off my chest.", "I should bottle him up."], ok: [0] },
@@ -312,15 +322,15 @@ const DATA = {
   ]},
   modalBox: { row: true, items: [
     { q: "You ___ tell me what happened if you don't want to.", o: ["don't have to", "mustn't", "can't"], ok: [0], why: "It's your choice → <b>don't have to</b>." },
-    { q: "You ___ repeat what a colleague told you in confidence.", o: ["mustn't", "don't have to", "needn't"], ok: [0], why: "Not allowed → <b>mustn't</b>." },
-    { q: "You ___ bring anything — the trainer provides all the materials.", o: ["needn't", "mustn't", "ought"], ok: [0], why: "Not necessary → <b>needn't</b>." },
+    { q: "You ___ repeat what a colleague told you in confidence.", o: ["mustn't", "don't have to", "don't need to"], ok: [0], why: "Not allowed → <b>mustn't</b>." },
+    { q: "You ___ bring anything — the trainer provides all the materials.", o: ["don't need to", "mustn't", "shouldn't to"], ok: [0], why: "Not necessary → <b>don't need to</b> (British English also says <i>needn't</i>)." },
     { q: "Sorry, I ___ leave at five today — I've got a hospital appointment.", o: ["have to", "mustn't", "needn't"], ok: [0], why: "The obligation comes from outside → <b>have to</b>." },
-    { q: "You ___ to talk to someone about this.", o: ["ought", "should", "must"], ok: [0], why: "Only <b>ought</b> takes <i>to</i>." },
+    { q: "You ___ talk to someone about this — it's too much to carry alone.", o: ["should", "ought", "must to"], ok: [0], why: "Advice → <b>should</b>. (<i>Ought</i> needs <i>to</i>: ought to talk — more British.)" },
     { q: "He ___ be at work today — I'm not sure.", o: ["might", "must", "has to"], ok: [0], why: "Not sure → <b>might</b>." },
   ]},
   pairBox: { two: true, items: [
     { q: "<span class='pair'><span>You don't have to come to the debrief.</span><span>You mustn't come to the debrief.</span></span>", o: ["Same", "Different"], ok: [1], why: "Your choice ≠ not allowed." },
-    { q: "<span class='pair'><span>You needn't call me back.</span><span>You don't need to call me back.</span></span>", o: ["Same", "Different"], ok: [0], why: "Both: not necessary." },
+    { q: "<span class='pair'><span>You needn't call me back.</span><span>You don't need to call me back.</span></span>", o: ["Same", "Different"], ok: [0], why: "Both: not necessary. <i>Needn't</i> is British; Americans say <i>don't need to</i>." },
     { q: "<span class='pair'><span>She must be at the clinic.</span><span>She has to be at the clinic.</span></span>", o: ["Same", "Different"], ok: [1], why: "1 — I'm sure she's there. 2 — she's required to be there." },
     { q: "<span class='pair'><span>Talking about it may help.</span><span>Talking about it might help.</span></span>", o: ["Same", "Different"], ok: [0], why: "Both: possible." },
   ]},
@@ -384,32 +394,27 @@ const MATCH = [
 STATE.matchBox = MATCH.map(m => ({ q: m[0], first: null, correct: m[1] }));
 (function () {
   const rightOrder = [5, 2, 7, 0, 6, 3, 1, 4];
-  const L = document.getElementById('mL'), R = document.getElementById('mR'), svg = document.getElementById('matchLines'), box = document.getElementById('matchBox');
-  let made = {}, selL = null;
-  MATCH.forEach((m, i) => { const b = document.createElement('button'); b.className = 'mi l'; b.textContent = m[0]; b.dataset.i = i; L.appendChild(b); });
-  rightOrder.forEach(i => { const b = document.createElement('button'); b.className = 'mi r'; b.textContent = MATCH[i][1]; b.dataset.i = i; R.appendChild(b); });
-  function draw() {
-    const br = box.getBoundingClientRect(); svg.innerHTML = '';
-    Object.entries(made).forEach(([li, ri]) => {
-      const a = L.querySelector(`[data-i="${li}"]`).getBoundingClientRect(), b = R.querySelector(`[data-i="${ri}"]`).getBoundingClientRect();
-      const x1 = a.right - br.left, y1 = a.top + a.height / 2 - br.top, x2 = b.left - br.left, y2 = b.top + b.height / 2 - br.top, mx = (x1 + x2) / 2;
-      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      p.setAttribute('d', `M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`); p.setAttribute('stroke', li === ri ? '#2F9E6E' : '#D9534F'); p.setAttribute('stroke-width', '4'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round');
-      svg.appendChild(p);
-    });
-    L.querySelectorAll('.mi').forEach(b => { const m = made[b.dataset.i]; b.classList.toggle('done', m === b.dataset.i); b.classList.toggle('wrong', m !== undefined && m !== b.dataset.i); });
-    R.querySelectorAll('.mi').forEach(b => { const li = Object.keys(made).find(k => made[k] === b.dataset.i); b.classList.toggle('done', li === b.dataset.i); b.classList.toggle('wrong', li !== undefined && li !== b.dataset.i); });
+  const L = document.getElementById('mL'), R = document.getElementById('mR'), D = document.getElementById('mDone');
+  let selL = null;
+  function build() {
+    L.innerHTML = R.innerHTML = D.innerHTML = ''; selL = null;
+    MATCH.forEach((m, i) => { const b = document.createElement('button'); b.className = 'mi l'; b.textContent = m[0]; b.dataset.i = i; L.appendChild(b); });
+    rightOrder.forEach(i => { const b = document.createElement('button'); b.className = 'mi r'; b.textContent = MATCH[i][1]; b.dataset.i = i; R.appendChild(b); });
   }
+  function shake(b) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 500); }
   L.addEventListener('click', e => { const b = e.target.closest('.mi'); if (!b) return; L.querySelectorAll('.mi').forEach(x => x.classList.remove('sel')); if (selL === b.dataset.i) { selL = null; return; } selL = b.dataset.i; b.classList.add('sel'); });
   R.addEventListener('click', e => {
     const b = e.target.closest('.mi'); if (!b || selL === null) return;
-    Object.keys(made).forEach(k => { if (made[k] === b.dataset.i) delete made[k]; });
-    made[selL] = b.dataset.i;
-    const st = STATE.matchBox[+selL]; if (st.first === null) st.first = { text: MATCH[+b.dataset.i][1], ok: selL === b.dataset.i };
-    selL = null; L.querySelectorAll('.mi').forEach(x => x.classList.remove('sel')); draw(); updateScores();
+    const lb = L.querySelector(`[data-i="${selL}"]`), ok = selL === b.dataset.i;
+    const st = STATE.matchBox[+selL]; if (st.first === null) st.first = { text: MATCH[+b.dataset.i][1], ok };
+    if (ok) {
+      lb.remove(); b.remove();
+      const p = document.createElement('div'); p.className = 'mpair'; p.innerHTML = `<b>${MATCH[+selL][0]}</b><span>${MATCH[+selL][1]}</span>`; D.appendChild(p);
+    } else { shake(lb); shake(b); }
+    selL = null; L.querySelectorAll('.mi').forEach(x => x.classList.remove('sel')); updateScores();
   });
-  document.getElementById('mReset').onclick = () => { made = {}; selL = null; L.querySelectorAll('.mi').forEach(x => x.classList.remove('sel')); draw(); };
-  addEventListener('resize', draw);
+  document.getElementById('mReset').onclick = build;
+  build();
 })();
 
 const SCORES = { matchScore: 'matchBox', energyScore: 'energyBox', phraseScore: 'phraseBox', modalScore: 'modalBox', pairScore: 'pairBox', advScore: 'advBox', videoScore: 'videoBox' };
