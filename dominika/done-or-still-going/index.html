@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Done or Still Going?</title>
+<meta name="description" content="Homework: Present Perfect vs Present Perfect Continuous, for and since, state verbs and the December words.">
+<meta property="og:title" content="Done or Still Going? · Homework">
+<meta property="og:description" content="Present Perfect vs Present Perfect Continuous and the December words.">
+<meta property="og:image" content="https://tanyapzk.github.io/vocabulary-app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root{
+  --bg:#eaf1f4;--card:#fff;--line:#d3e0e6;--ink:#1d2a30;--mute:#52656e;--tint:#dbe6eb;
+  --pine:#2e6b5e;--pine-soft:#dcece7;
+  --berry:#b0435a;--berry-soft:#f6e1e6;
+  --sky:#3a6fa0;--sky-soft:#dfeaf5;
+  --gold:#b8801f;--gold-soft:#f8ecd6;
+  --serif:"Playfair Display",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.wrap{max-width:800px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 80px max(16px,env(safe-area-inset-right,0px))}
+.tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);font-weight:700}
+.pp{color:var(--pine);font-weight:700}.ppc{color:var(--berry);font-weight:700}
+
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;border-bottom:1px solid var(--line)}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.restart{white-space:nowrap;background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mute)}
+.restart.warn{border-color:var(--berry);color:var(--berry)}
+.bar{height:6px;background:var(--tint);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pine),var(--sky));transition:width .4s}
+
+.hero{margin-top:22px;padding:30px 26px;border-radius:26px;background:linear-gradient(135deg,var(--sky-soft),var(--pine-soft) 55%,var(--berry-soft));display:grid;gap:14px}
+.hero h1{font-size:clamp(42px,9vw,70px)}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--berry)}
+.hero p{color:var(--mute);max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.steps a{display:grid;gap:2px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:9px 11px;font-size:14.5px;line-height:1.25}
+.steps a b{font-family:var(--serif);font-size:21px;color:var(--sky);font-weight:600}
+.steps a.done{border-color:var(--pine);background:var(--pine-soft)}
+
+.part{margin-top:60px;display:grid;gap:18px;scroll-margin-top:84px}
+.part > h2{font-size:clamp(30px,6vw,40px)}
+.part > h2 em{font-style:italic;font-weight:500;color:var(--sky)}
+.lead{color:var(--mute)}
+
+/* explanation blocks */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ex{border-radius:22px;padding:20px 22px;display:grid;gap:12px;align-content:start}
+.ex.g{background:var(--pine-soft)}.ex.r{background:var(--berry-soft)}.ex.b{background:var(--sky-soft)}.ex.y{background:var(--gold-soft)}
+.ex h3{font-size:24px}
+.ex .big{font-weight:700;font-size:17px}
+.ex .s{background:var(--card);border-radius:12px;padding:9px 13px;font-size:16.5px}
+.ex ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16.5px}
+.ex svg.icn{width:40px;height:40px}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:16.5px}
+.tip b{color:var(--gold)}
+.timeline{background:var(--card);border-radius:22px;padding:18px 18px 10px}
+.timeline svg{display:block;width:100%;height:auto}
+.spec{background:var(--card);border-radius:22px;padding:20px 22px;display:grid;gap:14px}
+.spec .barc{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--pine),var(--sky),var(--berry))}
+.spec .ends{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.spec .ends span:first-child{color:var(--pine)}.spec .ends span:last-child{color:var(--berry)}
+.vgroups{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vg{background:var(--card);border-radius:16px;padding:12px 14px;display:grid;gap:6px}
+.vg b{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--berry)}
+.vg span{font-size:16px}
+
+/* task card */
+.task{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px;display:grid;gap:14px}
+.task .how{font-size:14.5px;color:var(--mute)}
+.num{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.q{font-size:19px;line-height:1.45}
+.q .gap{display:inline-block;min-width:4.5em;border-bottom:3px dashed var(--sky);text-align:center;color:var(--sky);font-weight:700;padding:0 4px}
+.q .gap.ok{border-bottom-style:solid;border-color:var(--pine);color:var(--pine)}
+.q .hint{color:var(--mute);font-size:.85em}
+.opts{display:flex;flex-wrap:wrap;gap:9px}
+.o{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-size:16.5px;font-weight:600;transition:background .2s,border-color .2s}
+.o:hover{border-color:var(--sky)}
+.o.right{border-color:var(--pine);background:var(--pine);color:#fff}
+.o.wrong{border-color:var(--berry);background:var(--berry-soft);color:var(--berry)}
+.o.muted{opacity:.45}
+.note{display:flex;gap:8px;align-items:flex-start;background:var(--pine-soft);border-radius:12px;padding:10px 13px;font-size:16px}
+.note svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--pine)}
+.note.no{background:var(--berry-soft)}.note.no svg{color:var(--berry)}
+.typ{display:flex;gap:9px;flex-wrap:wrap}
+.typ input{flex:1;min-width:14em;border:2px solid var(--line);border-radius:12px;padding:9px 13px;font-size:17px;background:var(--bg)}
+.typ input.ok{border-color:var(--pine);background:var(--pine-soft)}
+.typ input.bad{border-color:var(--berry)}
+.btn{background:var(--sky);color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:600}
+.btn.ghost{background:none;color:var(--mute);border:2px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nav button{background:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;font-size:15px}
+.nav button.go{background:var(--sky);border-color:var(--sky);color:#fff}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.d{background:var(--pine)}
+.dots i.c{outline:2px solid var(--sky);outline-offset:2px}
+
+/* video */
+.video{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 10px 30px color-mix(in srgb,var(--sky) 25%,transparent)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmeta{font-size:14.5px;color:var(--mute);margin-top:-8px}
+/* writing */
+.sit{background:var(--sky-soft);border-radius:16px;padding:14px 16px;font-size:17px}
+.sit .who{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);font-weight:700;margin-bottom:4px}
+.box{display:flex;flex-wrap:wrap;gap:6px;background:var(--gold-soft);border-radius:14px;padding:10px 12px;font-size:15px}
+.box b{width:100%;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.box span{background:var(--card);border-radius:999px;padding:2px 10px}
+textarea{width:100%;min-height:190px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:10px 12px}
+.check{display:grid;gap:6px}
+.ck{display:flex;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:7px 12px;text-align:left;font-size:16px}
+.ck .bx{width:20px;height:20px;border:2px solid var(--line);border-radius:6px;flex:none;display:grid;place-items:center;color:#fff}
+.ck .bx svg{width:14px;height:14px;display:none}
+.ck.on{border-color:var(--pine)}
+.ck.on .bx{background:var(--pine);border-color:var(--pine)}
+.ck.on .bx svg{display:block}
+.hint{font-size:14.5px;color:var(--mute)}
+
+.finish{margin-top:60px;background:var(--card);border:2px solid var(--sky);border-radius:22px;padding:22px;display:grid;gap:12px}
+.finish h2{font-size:32px}
+.score{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.score div{background:var(--sky-soft);border-radius:14px;padding:10px 6px;text-align:center;font-size:13.5px;color:var(--mute)}
+.score b{display:block;font-size:22px;color:var(--ink)}
+.auto{display:flex;gap:10px;align-items:flex-start;background:var(--pine-soft);border-radius:14px;padding:12px 14px;font-size:16px}
+.auto svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--pine)}
+#hw-send button{background:var(--sky);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;font-size:17px}
+
+@media (max-width:640px){
+  .two,.vgroups{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .score{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="top"><div class="wrap" style="padding-bottom:0">
+  <div class="top-row"><span class="ttl">Done or Still Going? · Homework</span><span class="count" id="count">0 / 0</span><button class="restart" id="restart" type="button">Start again</button></div>
+  <div class="bar"><i id="pb"></i></div>
+</div></div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">Homework · about 50 minutes</span>
+    <h1>Done or <em>still going?</em></h1>
+    <p>Read each short rule, think, then tap your answer. Wrong answers are OK: try again and read why. At the end, watch a short video, answer the questions and send me your homework.</p>
+    <nav class="steps" id="steps">
+      <a href="#p1"><b>1</b>Result or activity?</a>
+      <a href="#p2"><b>2</b>for and since</a>
+      <a href="#p3"><b>3</b>work, live, study</a>
+      <a href="#p4"><b>4</b>State or action verb?</a>
+      <a href="#p5"><b>5</b>PP, PPC or both?</a>
+      <a href="#p6"><b>6</b>Write the form</a>
+      <a href="#p7"><b>7</b>December words</a>
+      <a href="#p8"><b>8</b>Video: angry customers</a>
+    </nav>
+  </header>
+
+  <!-- 1 -->
+  <section class="part" id="p1">
+    <span class="tag">Part 1 · the main question</span>
+    <h2>Result or <em>activity?</em></h2>
+    <div class="two">
+      <div class="ex g">
+        <svg class="icn" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--pine)" stroke-width="3"/><path d="M15 24.5l6 6L33 18" fill="none" stroke="var(--pine)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="pp">have + done</h3>
+        <span class="big">I look at the result. How many? Is it ready?</span>
+        <span class="s">I’ve <b>answered</b> forty emails today.</span>
+        <span class="s">The new sofas have <b>arrived</b>.</span>
+      </div>
+      <div class="ex r">
+        <svg class="icn" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20M14 42h20M16 6c0 10 16 12 16 18S16 32 16 42M32 6c0 10-16 12-16 18s16 8 16 18" fill="none" stroke="var(--berry)" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3 class="ppc">have been + doing</h3>
+        <span class="big">I look at the activity. How long? What have I been busy with?</span>
+        <span class="s">I’ve <b>been answering</b> emails since lunch.</span>
+        <span class="s">Your eyes are red. Have you <b>been crying</b>?</span>
+      </div>
+    </div>
+    <div class="tip"><span><b>Tip:</b> a number (forty emails, three boxes) shows a result. Then we don’t use -ing.</span></div>
+    <div class="task" data-q="ra"></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="p2">
+    <span class="tag">Part 2 · how long?</span>
+    <h2><em>for</em> and <em>since</em></h2>
+    <div class="timeline">
+      <svg viewBox="0 0 760 200" aria-hidden="true">
+        <line x1="40" y1="120" x2="720" y2="120" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+        <g font-family="Plus Jakarta Sans,Arial" font-size="19" fill="var(--mute)" text-anchor="middle">
+          <circle cx="130" cy="120" r="7" fill="var(--gold)"/><text x="130" y="158">Monday</text>
+          <text x="290" y="158">Tue</text><text x="420" y="158">Wed</text><text x="550" y="158">Thu</text>
+        </g>
+        <line x1="670" y1="88" x2="670" y2="140" stroke="var(--ink)" stroke-width="4"/>
+        <text x="670" y="182" text-anchor="middle" font-family="Plus Jakarta Sans,Arial" font-size="19" font-weight="700" fill="var(--ink)">now</text>
+        <line x1="130" y1="120" x2="130" y2="30" stroke="var(--gold)" stroke-width="4"/>
+        <path d="M130 28h168l-20 18 20 18h-168z" fill="var(--gold)"/>
+        <text x="206" y="52" text-anchor="middle" font-family="Plus Jakarta Sans,Arial" font-size="17" font-weight="700" fill="#fff">since Monday</text>
+        <path d="M130 100v-14h540v14" fill="none" stroke="var(--sky)" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="395" y="52" width="150" height="34" rx="17" fill="var(--sky)"/>
+        <text x="470" y="75" text-anchor="middle" font-family="Plus Jakarta Sans,Arial" font-size="17" font-weight="700" fill="#fff">for four days</text>
+      </svg>
+    </div>
+    <div class="two">
+      <div class="ex y">
+        <h3 style="color:var(--gold)">since + the start</h3>
+        <span class="big">a day, a time, a month, an event</span>
+        <span class="s">since Monday · since 8 o’clock · since May · since the sale started</span>
+      </div>
+      <div class="ex b">
+        <h3 style="color:var(--sky)">for + the length</h3>
+        <span class="big">how much time</span>
+        <span class="s">for four days · for an hour · for years · for a long time</span>
+      </div>
+    </div>
+    <div class="tip"><span><b>Important:</b> for and since work with <span class="pp">both</span> forms. They don’t choose the tense.<br>The heating <span class="pp">hasn’t worked</span> since Monday. · The heating <span class="ppc">has been making</span> a noise for four days.</span></div>
+    <div class="task" data-q="fs"></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="p3">
+    <span class="tag">Part 3 · both are correct</span>
+    <h2>work, live, study: <em>both</em> are OK</h2>
+    <div class="spec">
+      <div class="barc"></div>
+      <div class="ends"><span>a long time, a normal fact</span><span>new, temporary, “for now”</span></div>
+      <div class="two">
+        <span class="ex g" style="padding:14px 16px"><span>My parents <span class="pp">have lived</span> in Košice for thirty years.</span></span>
+        <span class="ex r" style="padding:14px 16px"><span>My friend <span class="ppc">has been living</span> in a hostel since she moved.</span></span>
+      </div>
+    </div>
+    <div class="tip"><span><b>Same with:</b> work, live, study, teach, stay. With these verbs + for / since, both forms are correct. The -ing form sounds a little more temporary. It’s not a mistake either way.</span></div>
+    <div class="task" data-q="bo"></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="p4">
+    <span class="tag">Part 4 · why some verbs never take -ing</span>
+    <h2>State verbs and <em>action</em> verbs</h2>
+    <div class="two">
+      <div class="ex b">
+        <h3 style="color:var(--sky)">Action verbs</h3>
+        <span class="big">Something you do. It starts and stops.</span>
+        <ul><li>clean, cook, drive, unpack, call, wrap</li><li>You can be <i>in the middle of</i> it: “I’m in the middle of cooking.”</li><li>-ing is OK: I’ve been cleaning all morning.</li></ul>
+      </div>
+      <div class="ex r">
+        <h3 class="ppc">State verbs</h3>
+        <span class="big">Not something you do. It’s what you think, feel, have or are.</span>
+        <ul><li>You can’t be <i>in the middle of</i> knowing or liking.</li><li>No -ing, even for a long time: use Present Perfect.</li><li><b>I’ve known</b> her for ten years. <s style="color:var(--berry)">I’ve been knowing</s></li></ul>
+      </div>
+    </div>
+    <div class="vgroups">
+      <div class="vg"><b>Thinking</b><span>know, believe, understand, remember, mean, agree</span></div>
+      <div class="vg"><b>Feelings</b><span>like, love, hate, prefer, want, need</span></div>
+      <div class="vg"><b>Having</b><span>have (= own), own, belong, contain</span></div>
+      <div class="vg"><b>Being</b><span>be, seem, cost, weigh</span></div>
+    </div>
+    <div class="tip"><span><b>Two meanings:</b> some verbs can be both.<br><b>have</b>: We’ve had this car for years (= own, state). · We’ve been having problems with the printer (= experience, action).<br><b>think</b>: I think it’s a good idea (= opinion, state). · I’ve been thinking about a new job (= action in my head).</span></div>
+    <div class="task" data-q="sv"></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="p5">
+    <span class="tag">Part 5 · practice</span>
+    <h2>PP, PPC or <em>both?</em></h2>
+    <p class="lead">Use parts 1–4. Think about: a result or an activity? a state verb? work / live / study?</p>
+    <div class="task" data-q="mix"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="p6">
+    <span class="tag">Part 6 · practice</span>
+    <h2>Write the right <em>form</em></h2>
+    <p class="lead">Type only the missing words. Short forms are OK (I’ve, hasn’t).</p>
+    <div class="task" id="typ"></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="p7">
+    <span class="tag">Part 7 · new words</span>
+    <h2>Your December <em>words</em></h2>
+    <p class="lead">Choose the word or phrase that fits. All fifteen words are here, once each.</p>
+    <div class="task" data-q="voc"></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="part" id="p8">
+    <span class="tag">Part 8 · listening</span>
+    <h2>Angry <em>customers</em></h2>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/8K19oXZyAAU?rel=0&cc_load_policy=1&cc_lang_pref=en&hl=en" title="How to Deal With Angry Customers: 8 Tips and Examples" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="vmeta">How to Deal With Angry Customers: 8 Tips and Examples · about 8 minutes · English</div>
+    <p class="lead">Watch the video here. English subtitles are on; you can turn them off with CC. Answer the questions, then watch again to check. The times in brackets help you find the answer.</p>
+    <div class="task" data-q="vid"></div>
+  </section>
+
+  <section class="finish" id="finish">
+    <span class="tag">Finish</span>
+    <h2>Send me your homework</h2>
+    <div class="score" id="score"></div>
+    <p class="hint">The score counts first tries only.</p>
+    <p class="hint" id="missing"></p>
+    <div class="auto"><svg><use href="#i-ok"/></svg><span>Tap <b>Send my homework</b> and your answers go to me automatically. You don’t need to copy anything or send screenshots.</span></div>
+    <div id="hw-send"></div>
+  </section>
+</div>
+
+<script src="../../assets/hw-submit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const KEY='dominika-done-or-still-going-v2';
+const OKI='<svg><use href="#i-ok"/></svg>',XI='<svg><use href="#i-x"/></svg>';
+
+/* ---------- DATA (every sentence is used only once on this page) ---------- */
+const PP='Present Perfect',PPC='PP Continuous',BOTH='Both are OK';
+const Q={
+ ra:{title:'1. Result or activity?',topic:'Present Perfect = result, PP Continuous = activity',how:'What does the sentence show? Think first, then tap.',labels:['Result','Activity'],items:[
+  ["We’ve hung all the Christmas lights.",0,"The lights are up now: that’s a result."],
+  ["My phone has been ringing all morning.",1,"All morning: the activity and how long."],
+  ["Three new assistants have started this month.",0,"A number: three. That’s a result."],
+  ["I’ve been looking for the stockroom keys for ten minutes!",1,"For ten minutes, and I’m still looking: the activity."],
+  ["The technician has fixed the automatic door.",0,"The door works now: a result."],
+  ["The heating has been making a strange noise since Tuesday.",1,"Since Tuesday, and it’s still happening: the activity."]]},
+ fs:{title:'2. for or since?',topic:'for + length, since + the start',how:'Which word goes before it? Think first, then tap.',labels:['for','since'],items:[
+  ["… last summer",1,"Last summer is the start."],["… six months",0,"Six months is a length of time."],
+  ["… 9 o’clock",1,"9 o’clock is the start."],["… a couple of days",0,"A couple of days is a length."],
+  ["… my birthday",1,"My birthday is the start."],["… half an hour",0,"Half an hour is a length."],
+  ["… 2019",1,"2019 is the start."],["… ages",0,"Ages = a very long time: a length."],
+  ["… the store opened",1,"An event is the start."],["… a few weeks",0,"A few weeks is a length."]]},
+ bo:{title:'3. Only one form or both?',topic:'work / live / study / teach + for / since',how:'Which form is correct here? Think first, then tap.',labels:['Only Present Perfect','Only PP Continuous','Both are OK'],items:[
+  ["I ___ in this apartment for six years. <span class='hint'>(live)</span>",2,"Live + for: both are correct. “have lived” / “have been living”."],
+  ["She ___ yoga at the gym since September. <span class='hint'>(teach)</span>",2,"Teach + since: both are correct. “has taught” / “has been teaching”."],
+  ["We ___ two lamps and a rug today. <span class='hint'>(sell)</span>",0,"A number shows a result: “have sold”."],
+  ["He ___ French at evening classes for a year. <span class='hint'>(study)</span>",2,"Study + for: both are correct. “has studied” / “has been studying”."],
+  ["Your coat is wet! ___ you ___ outside? <span class='hint'>(stand)</span>",1,"We see the effect of an activity: “Have you been standing”."]]},
+ sv:{title:'4. State or action verb?',topic:'State verbs never take -ing',how:'Can you be “in the middle of” it? Think first, then tap.',labels:['State verb','Action verb'],items:[
+  ["own",0,"Having: you can’t be in the middle of owning."],["unpack",1,"Something you do. It starts and stops."],
+  ["believe",0,"Thinking: a state."],["deliver",1,"Something you do."],
+  ["prefer",0,"A feeling: a state."],["belong",0,"Having: “This bag belongs to me.”"],
+  ["count",1,"Something you do: “I’ve been counting the money.”"],["mean",0,"Thinking: “What do you mean?”"],
+  ["clean",1,"Something you do."],["cost",0,"Being: “It has cost us a lot.”"]]},
+ mix:{title:'5. PP, PPC or both?',topic:'Choose the form with the December words',how:'Choose the form. Then read why.',labels:[PP,PPC,BOTH],items:[
+  ["Oh no, we ___ gift bags! Can you bring some from the stockroom? <span class='hint'>(run out of)</span>",0,"There are none now: a result. “have run out of”."],
+  ["The customer ___ in line for a quarter of an hour, and she’s getting angry. <span class='hint'>(wait)</span>",1,"How long, and she’s still waiting: “has been waiting”."],
+  ["I ___ my best friend since school. <span class='hint'>(know)</span>",0,"Know is a state verb: “have known”."],
+  ["We ___ short-staffed since the flu started. <span class='hint'>(be)</span>",0,"Be is a state verb: “have been” (not have been being)."],
+  ["My cousin ___ at a hotel in Vienna for three years. <span class='hint'>(work)</span>",2,"Work + for: both are correct. “has worked” / “has been working”."],
+  ["Head office ___ eighty online orders this week. <span class='hint'>(cancel)</span>",0,"A number: “has canceled”."],
+  ["Why are your fingers covered in tape? I ___ presents. <span class='hint'>(gift-wrap)</span>",1,"We see the effect of the activity: “have been gift-wrapping”."],
+  ["The online team ___ refunds all morning, and they still aren’t finished. <span class='hint'>(issue)</span>",1,"All morning, not finished: “has been issuing”."],
+  ["We ___ with the new price labels. Can someone help? <span class='hint'>(fall behind)</span>",0,"The result now: we are behind. “have fallen behind”."],
+  ["I ___ into the problem since Monday, but I still don’t know where the packages are. <span class='hint'>(look)</span>",1,"Since Monday, not finished: “have been looking”."],
+  ["They ___ in Bratislava since 2015. <span class='hint'>(live)</span>",2,"Live + since: both are correct. “have lived” / “have been living”."],
+  ["Today I ___ on three customer complaints. <span class='hint'>(follow up)</span>",0,"A number: “have followed up on”."]]},
+ voc:{title:'7. December words',topic:'The 15 new words',how:'Choose the word that fits.',items:[
+  ["It’s ___: we have twice as many customers as in October.",["peak season","a lost package","a refund"],0],
+  ["Two people called in sick, so we’re ___ today.",["short-staffed","gift-wrapped","canceled"],0],
+  ["Sorry I didn’t call you back. I’ve been ___ with work.",["swamped","run out","followed"],0],
+  ["The register is so slow that I can’t ___ the customers.",["keep up with","look into","make it up to"],0],
+  ["If we don’t finish the replenishment tonight, we’ll ___.",["fall behind","run out of","deal with"],0],
+  ["We’ve ___ the red candles. The next delivery is on Friday.",["run out of","fallen behind","kept up with"],0],
+  ["Would you like it ___? It’s free.",["gift-wrapped","canceled","issued"],0],
+  ["The courier says the box was delivered, but the customer never got it. It’s ___.",["a lost package","peak season","a line"],0],
+  ["I’m afraid your order was ___ because the item is out of stock.",["canceled","wrapped","swamped"],0],
+  ["The money will be back on your card in 3–5 days: we’ve ___.",["issued a refund","followed up","waited in line"],0],
+  ["Who is going to ___ this angry customer?",["deal with","run out of","fall behind"],0],
+  ["I don’t know yet, but I’ll ___ it and call you this afternoon.",["look into","keep up with","make it up to"],0],
+  ["Thank you for your patience. I’ll ___ your case on Monday.",["follow up on","run out of","wait in line for"],0],
+  ["We’re so sorry. Please take this candle: we want to ___ you.",["make it up to","deal with","look into"],0],
+  ["Only one register was open, so people had to ___ for fifteen minutes.",["wait in line","gift-wrap","issue"],0]]}
+};
+/* shuffle the options of the vocabulary task once, the same way every time */
+
+Q.vid={title:'8. Video: angry customers',topic:'Listening: How to Deal With Angry Customers (Userlike)',how:'Choose the answer.',items:[
+  ["What do most unhappy customers do? <span class='hint'>(0:44)</span>",["They leave and say nothing.","They write a bad review.","They ask for the manager."],0,"Most unhappy customers “just head for the exit without saying a word”."],
+  ["Tip 1: what question can you ask yourself in a stressful moment? <span class='hint'>(1:35)</span>",["How important will this be to me in six months?","Who started this problem?","How can I finish my shift faster?"],0,"It helps you see that some things are not so important."],
+  ["Tip 2: what should you do first? <span class='hint'>(2:16)</span>",["Calm the person down, then deal with the issue.","Explain why the customer is wrong.","Offer a discount."],0,"“Focus on handling the person first and then the issue.”"],
+  ["Why do follow-up questions help? <span class='hint'>(2:54)</span>",["They show you care and help the customer talk more calmly.","They give you more time to call head office.","They make the conversation shorter."],0,"Listening shows you care, and explaining helps the customer think more clearly."],
+  ["Tip 3: why is “Those are the rules” a bad answer? <span class='hint'>(4:00)</span>",["There is no logical “because”.","It is too long.","It sounds too friendly."],0,"Give a reason: a logical “because” makes bad news softer."],
+  ["Tip 4: who is the example of “rational compassion”? <span class='hint'>(5:02)</span>",["Doctors","Teachers","Police officers"],0,"If doctors felt every patient’s pain, they couldn’t do their job."],
+  ["A customer’s phone stopped working after the washing machine. What can you say? <span class='hint'>(5:49)</span>",["“I’m sorry your phone stopped working. I understand it’s very frustrating.”","“It’s your fault, not ours.”","“We’ll give you a new phone right now.”"],0,"You say sorry for the situation, but you don’t take the blame."],
+  ["Tip 6: what happens when you are rude back? <span class='hint'>(6:14)</span>",["The customer feels their attitude is OK.","The customer calms down faster.","Nothing changes."],0,"“Rudeness only breeds rudeness.” Politeness breaks the pattern."],
+  ["Tip 7: in a face-to-face conversation, how can you stay calm? <span class='hint'>(6:47)</span>",["Move slowly and speak in a lower voice.","Speak faster so it ends quickly.","Walk away for five minutes."],0,"“Change your body to change your mind.”"],
+  ["Tip 8: a customer sends very short, one-word messages. What does it usually mean? <span class='hint'>(7:26)</span>",["They are in a rush. It’s normal.","They are very angry.","They want to cancel the order."],0,"Short messages are not always rude."],
+  ["True or false: with good communication, you can make every angry customer happy. <span class='hint'>(7:47)</span>",["False","True"],0,"Some people can’t be pleased, but good communication stops a lot of anger."]]};
+[Q.voc,Q.vid].forEach(D=>D.items.forEach((it,k)=>{const n=it[1].length,r=n===2?0:(k*7+3)%n;it.o=it[1].slice(r).concat(it[1].slice(0,r));it.a=(n-r)%n;}));
+const TYP=[
+ ["The courier ___ two more packages.","lose",["has lost"]],
+ ["We ___ this problem for two weeks, and we’re tired.","deal with",["have been dealing with"]],
+ ["How long ___ in line?","you / wait",["have you been waiting"]],
+ ["Sorry, I ___ time to check your order yet.","not / have",["have not had","haven't had"]],
+ ["Our team ___ fifteen refunds since Monday.","issue",["has issued"]],
+ ["I’m exhausted. I ___ since 10 a.m.","gift-wrap",["have been gift-wrapping","have been gift wrapping","have been giftwrapping"]],
+ ["We ___ about the problem since last week.","know",["have known"]],
+ ["Customers ___ about the delivery all week.","complain",["have been complaining"]]];
+
+const ORDER=['ra','fs','bo','sv','mix','voc','vid'];
+
+/* ---------- STATE ---------- */
+const fresh=()=>({q:Object.fromEntries(ORDER.map(id=>[id,{pos:0,r:{}}])),t:{pos:0,r:{}}});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.q)st=Object.assign(fresh(),s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const TOTAL=ORDER.reduce((a,id)=>a+Q[id].items.length,0)+TYP.length;
+
+/* ---------- choice quizzes ---------- */
+const OWN=id=>id==='voc'||id==='vid';
+const ansIdx=(id,it)=>OWN(id)?it.a:it[1];
+const opts=(id,it)=>OWN(id)?it.o:Q[id].labels;
+const qText=(id,it)=>it[0];
+function solved(id,k){const r=st.q[id].r[k];return !!(r&&r.solved)}
+function render(id){
+  const D=Q[id],S=st.q[id],k=S.pos,it=D.items[k],r=S.r[k]||{tried:[],first:null,solved:false};
+  const box=document.querySelector(`.task[data-q="${id}"]`);const O=opts(id,it),A=ansIdx(id,it);
+  let q=qText(id,it);
+  if(id==='voc')q=q.replace('___',`<span class="gap${r.solved?' ok':''}">${r.solved?O[A]:'?'}</span>`);
+  else if(id==='mix'||id==='bo')q=q.replace(/___( you ___)?/,m=>`<span class="gap${r.solved?' ok':''}">${r.solved?([...it[2].matchAll(/“([^”]+)”/g)].map(m=>m[1]).join(' / ')||'…'):'?'}</span>`);
+  let h=`<span class="how">${D.how}</span><span class="num">${k+1} of ${D.items.length}</span><div class="q">${q}</div><div class="opts">`;
+  O.forEach((t,i)=>{let c='o';if(r.solved)c+=i===A?' right':' muted';else if(r.tried.includes(i))c+=' wrong';
+    h+=`<button type="button" class="${c}" data-i="${i}">${t}</button>`});
+  h+='</div>';
+  if(r.solved&&id!=='voc')h+=`<div class="note">${OKI}<span>${id==='vid'?it[3]:it[2]}</span></div>`;
+  else if(!r.solved&&r.tried.length&&id!=='voc')h+=`<div class="note no">${XI}<span>Not quite. Read the rule above and try again.</span></div>`;
+  h+=`<div class="nav"><button type="button" data-nav="-1" ${k===0?'disabled':''}>Back</button><span class="dots">`+
+     D.items.map((_,j)=>`<i class="${solved(id,j)?'d':''}${j===k?' c':''}"></i>`).join('')+
+     `</span><button type="button" class="go" data-nav="1">${k===D.items.length-1?'Next part':'Next'}</button></div>`;
+  box.innerHTML=h;
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,rr=S.r[k]||(S.r[k]={tried:[],first:null,solved:false});
+    if(rr.solved||rr.tried.includes(i))return;
+    if(rr.first===null)rr.first=i;
+    if(i===A)rr.solved=true;else rr.tried.push(i);
+    save();render(id);progress();
+  });
+  box.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
+    const n=S.pos+(+b.dataset.nav);
+    if(n>=D.items.length){const nx={ra:'#p2',fs:'#p3',bo:'#p4',sv:'#p5',mix:'#p6',voc:'#p8',vid:'#finish'}[id];$(nx).scrollIntoView({behavior:'smooth',block:'start'});return}
+    S.pos=Math.max(0,n);save();render(id);
+  });
+}
+
+/* ---------- typing task ---------- */
+function norm(s){return s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,]+$/,'')
+  .replace(/\bhaven't\b/g,'have not').replace(/\bhasn't\b/g,'has not').replace(/'ve\b/g,' have').replace(/'s\b/g,' has')
+  .replace(/\s+/g,' ').trim()}
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function typOK(v,acc){const a=norm(v);if(!a)return false;return acc.some(x=>{const e=norm(x);return a===e||a.endsWith(' '+e)||(e.length>8&&lev(a,e)<=1)})}
+function tSolved(k){const r=st.t.r[k];return !!(r&&(r.ok||r.shown))}
+function renderTyp(){
+  const k=st.t.pos,[s,v,acc]=TYP[k],r=st.t.r[k]||{tries:0,first:null,ok:false,shown:false,val:''};
+  const done=r.ok||r.shown;
+  let h=`<span class="how">Type the missing words, then press Check.</span><span class="num">${k+1} of ${TYP.length}</span>`+
+    `<div class="q">${s.replace('___',`<span class="gap${done?' ok':''}">${done?acc[0]:'?'}</span>`)} <span class="hint">(${v})</span></div>`+
+    `<div class="typ"><input id="tin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${(r.val||'').replace(/"/g,'&quot;')}" class="${r.ok?'ok':r.tries&&!done?'bad':''}" ${done?'disabled':''} aria-label="Your answer">`+
+    (done?'':`<button class="btn" type="button" id="tchk">Check</button>`)+(!done&&r.tries>=2?`<button class="btn ghost" type="button" id="tshow">Show the answer</button>`:'')+`</div>`;
+  if(r.ok)h+=`<div class="note">${OKI}<span>Correct!</span></div>`;
+  else if(r.shown)h+=`<div class="note no">${XI}<span>The answer: <b>${acc[0]}</b>. Read it again and remember it.</span></div>`;
+  else if(r.tries)h+=`<div class="note no">${XI}<span>Not quite. Result or activity? State verb? Try again.</span></div>`;
+  h+=`<div class="nav"><button type="button" data-nav="-1" ${k===0?'disabled':''}>Back</button><span class="dots">`+
+     TYP.map((_,j)=>`<i class="${tSolved(j)?'d':''}${j===k?' c':''}"></i>`).join('')+
+     `</span><button type="button" class="go" data-nav="1">${k===TYP.length-1?'Next part':'Next'}</button></div>`;
+  const box=$('#typ');box.innerHTML=h;
+  const inp=$('#tin');
+  const check=()=>{const rr=st.t.r[k]||(st.t.r[k]={tries:0,first:null,ok:false,shown:false,val:''});
+    rr.val=inp.value;if(!inp.value.trim())return;if(rr.first===null)rr.first=inp.value;rr.tries++;rr.ok=typOK(inp.value,acc);save();renderTyp();progress()};
+  if($('#tchk'))$('#tchk').onclick=check;
+  inp.onkeydown=e=>{if(e.key==='Enter')check()};
+  if($('#tshow'))$('#tshow').onclick=()=>{st.t.r[k].shown=true;save();renderTyp();progress()};
+  box.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const n=st.t.pos+(+b.dataset.nav);
+    if(n>=TYP.length){$('#p7').scrollIntoView({behavior:'smooth',block:'start'});return}
+    st.t.pos=Math.max(0,n);save();renderTyp()});
+}
+
+/* ---------- scores + progress ---------- */
+function firstScore(id){const D=Q[id];return D.items.reduce((a,it,k)=>{const r=st.q[id].r[k];return a+(r&&r.first!==null&&r.first===ansIdx(id,it)?1:0)},0)}
+function typScore(){return TYP.reduce((a,x,k)=>{const r=st.t.r[k];return a+(r&&r.first!==null&&typOK(r.first,x[2])?1:0)},0)}
+const SC=[['Grammar check',['ra','fs','bo','sv']],['PP, PPC, both',['mix']],['Write the form',null],['Words',['voc']],['Video',['vid']]];
+function scoreOf(ids){if(!ids)return [typScore(),TYP.length];return ids.reduce((a,id)=>[a[0]+firstScore(id),a[1]+Q[id].items.length],[0,0])}
+function progress(){
+  const dq=ORDER.map(id=>Q[id].items.filter((_,k)=>solved(id,k)).length);
+  const dt=TYP.filter((_,k)=>tSolved(k)).length;
+  const done=dq.reduce((a,b)=>a+b,0)+dt;
+  $('#count').textContent=done+' / '+TOTAL;$('#pb').style.width=(done/TOTAL*100)+'%';
+  const parts=[...ORDER.slice(0,5).map((id,j)=>dq[j]===Q[id].items.length),dt===TYP.length,dq[5]===Q.voc.items.length,dq[6]===Q.vid.items.length];
+  document.querySelectorAll('#steps a').forEach((a,j)=>a.classList.toggle('done',parts[j]));
+  $('#score').innerHTML=SC.map(([n,ids])=>{const [a,b]=scoreOf(ids);return `<div><b>${a}/${b}</b>${n}</div>`}).join('');
+  const left=TOTAL-done;$('#missing').textContent=left?`${left} task${left>1?'s':''} not finished yet. You can still send what you have.`:'All tasks are done. Great work!';
+}
+
+/* ---------- send ---------- */
+const plain=s=>s.replace(/<[^>]+>/g,'');
+function qSection(id){const D=Q[id];
+  return {title:D.title,topic:D.topic,kind:'quiz',items:D.items.map((it,k)=>{const r=st.q[id].r[k];const f=r&&r.first!==null?r.first:null;const O=opts(id,it),A=ansIdx(id,it);
+    return {q:plain(it[0]),a:f!==null?O[f]:'',correct:O[A],ok:f!==null?f===A:null}})}}
+function payload(){
+  progress();
+  const typ={title:'6. Write the right form',topic:'Type PP or PP Continuous',kind:'quiz',items:TYP.map(([s,v,acc],k)=>{const r=st.t.r[k];const f=r&&r.first!==null?r.first:'';
+    return {q:s.replace('___','___ ('+v+')'),a:f+(r&&r.shown?' (answer shown)':''),correct:acc[0],ok:f?typOK(f,acc):null}})};
+  const scores={};SC.forEach(([n,ids])=>{const [a,b]=scoreOf(ids);scores[n]=a+'/'+b});
+  const L=['Done or Still Going? · Homework',''];Object.entries(scores).forEach(([n,v])=>L.push(n+': '+v));
+  return {scores,sections:[...['ra','fs','bo','sv','mix'].map(qSection),typ,qSection('voc'),qSection('vid')],text:L.join('\n'),empty:0};
+}
+if(window.HWSubmit){HWSubmit.init({student:'dominika',homework:'dominika/done-or-still-going',title:'Done or Still Going?'});HWSubmit.mount('hw-send',payload)}
+
+/* ---------- restart ---------- */
+let armed=false;
+$('#restart').onclick=()=>{const b=$('#restart');
+  if(!armed){armed=true;b.textContent='Sure? Tap again';b.classList.add('warn');setTimeout(()=>{armed=false;b.textContent='Start again';b.classList.remove('warn')},3000);return}
+  st=fresh();save();location.reload();
+};
+
+ORDER.forEach(render);renderTyp();progress();
+</script>
+</body>
+</html>
