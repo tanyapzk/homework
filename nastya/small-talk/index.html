@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Talk · Homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F4FA;--ink:#2A2748;--slate:#57537A;--mute:#8C88A8;--line:#E0DDEE;--deep:#2E2A55;
+  --lilac:#DDD7F7;--lilac-soft:#EDEAFB;--peach:#FFB38A;--peach-soft:#FFE7D8;--sky-soft:#DDEBFB;--sand:#FFF3DA;
+  --this:#C4502A;--that:#2B62B5;--it:#5D5A73;
+  --ok:#2F9E6E;--ok-soft:#D9F2E5;--red:#D9534F;--red-soft:#FADCDA;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:20px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 36px}
+
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding-top:60px;padding-bottom:60px}
+.kick{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#C5BEEA}
+.hero h1{font-size:clamp(54px,7.4vw,96px);font-weight:700;line-height:1;margin:14px 0 18px}
+.hero h1 span{color:var(--peach);font-style:italic}
+.hero p{font-size:22px;color:#D9D5F0;margin:0;max-width:600px}
+.chat{display:grid;gap:14px;width:100%;max-width:420px;justify-self:end}
+.bub{font-size:21px;font-weight:600;line-height:1.3;padding:16px 24px;border-radius:26px;width:max-content;max-width:100%}
+.bub.l{background:#fff;color:var(--ink);border-bottom-left-radius:6px;justify-self:start}
+.bub.r{background:var(--peach);color:var(--ink);border-bottom-right-radius:6px;justify-self:end}
+.parts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.parts a{display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:600;font-size:17px}
+.parts a:hover{background:rgba(255,255,255,.22)}
+
+.part{padding:40px 0;background:var(--lilac)}
+.part.b{background:var(--peach-soft)}.part.c{background:var(--sand)}.part.d{background:var(--sky-soft)}
+.part .wrap{display:flex;align-items:center;gap:24px}
+.pn{font-family:Fraunces;font-weight:800;font-size:64px;line-height:1}
+.part h2{font-size:42px;line-height:1.1}
+.part p{margin:4px 0 0;color:var(--slate);font-size:19px}
+
+section.task{padding:68px 0}
+section.task + section.task{border-top:1px solid var(--line)}
+.label{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.label b{color:#6A5BC0}
+h2.t{font-size:clamp(34px,4.2vw,48px);font-weight:700;line-height:1.1;margin-bottom:12px}
+.lead{font-size:21px;color:var(--slate);margin:0 0 34px;max-width:860px}
+.score{font-family:Fraunces;font-weight:700;font-size:22px;margin-top:24px}
+.score:empty{display:none}
+
+.w-this{color:var(--this);font-weight:800}.w-that{color:var(--that);font-weight:800}.w-it{color:var(--it);font-weight:800}
+
+/* scenes */
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.scene{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:var(--lilac-soft);display:grid;place-items:center;height:170px}
+.scene:nth-child(2) .pic,.scene:nth-child(5) .pic{background:var(--sky-soft)}
+.scene:nth-child(3) .pic,.scene:nth-child(6) .pic{background:var(--peach-soft)}
+.pic svg{height:130px;width:auto}
+.sb{padding:22px 24px 24px;display:grid;gap:14px;align-content:start}
+.sb h3{font-size:24px}
+.sb .ctx{font-size:17px;color:var(--mute);margin:-10px 0 2px}
+.ln{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.who{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--lilac);line-height:1}
+.who.B{background:var(--peach)}
+.ln .tx{padding-top:2px}
+.gap{display:inline-block;min-width:58px;border-bottom:2.5px solid var(--ink);text-align:center;font-weight:800;color:var(--ok);line-height:1.2}
+.ch{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.opt{display:flex;align-items:center;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;font-size:18px;font-weight:500;line-height:1.35;text-align:left;transition:border-color .15s,background .15s}
+.ch .opt{justify-content:center;text-align:center;font-weight:600;padding:6px 16px;min-width:68px}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok);color:#145C3D;font-weight:600}
+.opt.bad{background:var(--red-soft);border-color:var(--red);color:#8C2623}
+.sdone{background:var(--ok-soft);border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;font-size:17px;line-height:1.5}
+.sdone[hidden]{display:none}
+
+/* cards */
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.qs.one{grid-template-columns:1fr}
+.q{background:#fff;border-radius:22px;padding:24px 26px;display:grid;gap:14px;align-content:start}
+.sit{font-weight:600;line-height:1.45;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--lilac-soft);color:#6A5BC0;font-weight:800;font-size:16px;line-height:1;margin-top:-1px}
+.tm{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--mute);margin-bottom:-6px}
+.opts{display:grid;gap:9px}
+.opts.row{grid-template-columns:repeat(3,1fr)}.opts.two{grid-template-columns:1fr 1fr}
+.opts.row .opt,.opts.two .opt{justify-content:center;text-align:center;font-weight:600;padding:10px 8px}
+.why{font-size:17px;line-height:1.45;background:var(--lilac-soft);border-radius:12px;padding:10px 14px}
+.why[hidden]{display:none}
+.play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--lilac);display:grid;place-items:center;padding:0;transition:transform .12s}
+.play:hover{transform:scale(1.06)}
+.play.on{background:var(--peach)}
+.play svg{width:18px;height:18px;display:block}
+.stress{display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:center}
+.stress .s{font-size:21px;font-weight:500}
+.stress .s u{text-decoration-thickness:3px;text-underline-offset:5px;font-weight:700}
+
+/* conversations */
+.conv{background:#fff;border-radius:24px;padding:28px 30px;margin-bottom:24px}
+.ctop{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.ctop h3{font-size:28px;line-height:1.1}
+.ctop .play{width:56px;height:56px}
+.cqs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 24px}
+.cqs .q{padding:0;border-radius:0;grid-row:span 2;grid-template-rows:subgrid;align-content:stretch}
+.cqs .sit{grid-template-columns:1fr}
+.cqs .opts{align-content:start}
+.cqs .opt{font-size:17px}
+.script{margin-top:22px;background:var(--bg);border-radius:16px;padding:18px 22px;display:grid;gap:8px;font-size:18px}
+.script[hidden]{display:none}
+.script div{display:grid;grid-template-columns:100px 1fr;gap:12px}
+.script b{color:#6A5BC0}
+.script mark{background:#FFE4A8;color:inherit;border-radius:4px;padding:0 3px}
+
+/* matching */
+.match{display:grid;grid-template-columns:1fr 1.2fr;gap:0 40px}
+.mcol{display:grid;gap:12px;grid-auto-rows:minmax(62px,auto);align-content:start}
+.mi{display:flex;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 18px;font-weight:600;font-size:19px;text-align:left;line-height:1.3;transition:border-color .15s,box-shadow .15s}
+.mi.l{font-family:Fraunces;font-weight:700;font-size:21px}
+.mi:hover{border-color:var(--ink)}
+.mi.sel{box-shadow:0 0 0 3px var(--peach);border-color:var(--ink)}
+.mi.shake{animation:shake .45s;border-color:var(--red);background:var(--red-soft)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.mdone{display:grid;gap:10px;margin-top:28px}
+.mdone:empty{display:none}
+.mpair{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;background:var(--ok-soft);border:2px solid var(--ok);border-radius:14px;padding:12px 18px}
+.mpair b{font-family:Fraunces;font-size:20px}.mpair span{font-size:18px;font-weight:500;color:#145C3D}
+
+/* video */
+.vlay{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+.vbox{position:sticky;top:20px}
+.video{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--deep)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmeta{margin:12px 0 0;font-size:16px;color:var(--slate)}
+
+.send{padding:68px 0 80px;text-align:center;background:#fff}
+.send h2{font-size:48px}
+.send p{color:var(--slate);margin:8px 0 22px}
+.send #hw-send{display:inline-grid;justify-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;border-radius:16px;border:0;background:var(--deep);color:#fff;font-weight:700;font-size:20px;line-height:1.2}
+.btn:hover{background:#463F80}
+
+@media (max-width:1000px){.hero .wrap,.vlay,.scenes,.cqs{grid-template-columns:1fr}.chat{justify-self:start}.vbox{position:static}.cqs .q{margin-bottom:12px}}
+@media (max-width:700px){body{font-size:18px}.bub{font-size:17px;padding:13px 18px}.wrap{padding:0 18px}.qs{grid-template-columns:1fr}.opts.row{grid-template-columns:1fr}.match{gap:0 12px}.mi,.mi.l{font-size:15px;padding:8px 10px}.mpair{grid-template-columns:1fr;gap:2px}.pn{font-size:46px}.part h2{font-size:32px}.conv{padding:22px 18px}.script div{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="kick">Homework · 40 minutes</div>
+    <h1>Small <span>talk</span>.</h1>
+    <p>It, this and that in everyday life, five real conversations, the word “matter”, and a video about talking to people you don't know.</p>
+    <div class="parts"><a href="#p1">1 · It, this, that</a><a href="#p2">2 · Conversations</a><a href="#p3">3 · Matter</a><a href="#p4">4 · Video</a></div>
+  </div>
+  <div class="chat" aria-hidden="true">
+    <div class="bub l">Is it always this busy here?</div>
+    <div class="bub r">Only when there's free coffee.</div>
+    <div class="bub l">Ha! Tell me more.</div>
+  </div>
+</div></header>
+
+<div class="part" id="p1"><div class="wrap"><div class="pn">1</div><div><h2>It, this, that</h2><p>everyday situations</p></div></div></div>
+
+<section class="task"><div class="wrap">
+  <div class="label"><b>Task 1</b> · everyday scenes</div>
+  <h2 class="t">Six little scenes</h2>
+  <p class="lead">Choose the most natural word for each gap. When a scene is complete, you can listen to it.</p>
+  <div class="scenes" id="sceneBox"></div>
+  <div class="score" id="sceneScore"></div>
+</div></section>
+
+<section class="task"><div class="wrap">
+  <div class="label"><b>Task 2</b> · one phrase, different moments</div>
+  <h2 class="t">Which one fits the moment?</h2>
+  <p class="lead">The sentences look almost the same. The situation decides.</p>
+  <div class="qs" id="momentBox"></div>
+  <div class="score" id="momentScore"></div>
+</div></section>
+
+<section class="task"><div class="wrap">
+  <div class="label"><b>Task 3</b> · stress</div>
+  <h2 class="t">Strong or weak?</h2>
+  <p class="lead">Listen to the underlined word. Is it stressed, or does it almost disappear?</p>
+  <div class="qs" id="stressBox"></div>
+  <div class="score" id="stressScore"></div>
+</div></section>
+
+<div class="part b" id="p2"><div class="wrap"><div class="pn">2</div><div><h2>Five conversations</h2><p>how people build rapport</p></div></div></div>
+
+<section class="task"><div class="wrap">
+  <div class="label"><b>Task 4</b> · listening</div>
+  <h2 class="t">Who are they, and how do they connect?</h2>
+  <p class="lead">Listen to each conversation and answer three questions. The script opens when you've answered all three correctly.</p>
+  <div id="convBox"></div>
+  <div class="score" id="convScore"></div>
+</div></section>
+
+<div class="part c" id="p3"><div class="wrap"><div class="pn">3</div><div><h2>Matter</h2><p>one word, lots of useful phrases</p></div></div></div>
+
+<section class="task"><div class="wrap">
+  <div class="label"><b>Task 5</b> · match</div>
+  <h2 class="t">What does it mean?</h2>
+  <p class="lead">Tap a phrase, then its meaning. A correct pair moves down; a wrong one shakes.</p>
+  <div class="match"><div class="mcol" id="mL"></div><div class="mcol" id="mR"></div></div>
+  <div class="mdone" id="mDone"></div>
+  <div class="score" id="matchScore"></div>
+</div></section>
+
+<section class="task"><div class="wrap">
+  <div class="label"><b>Task 6</b> · use it</div>
+  <h2 class="t">Complete the sentence</h2>
+  <p class="lead">Choose the phrase that fits the situation.</p>
+  <div class="qs" id="matterBox"></div>
+  <div class="score" id="matterScore"></div>
+</div></section>
+
+<div class="part d" id="p4"><div class="wrap"><div class="pn">4</div><div><h2>Video</h2><p>Harvard Business Review · 10 minutes</p></div></div></div>
+
+<section class="task"><div class="wrap">
+  <div class="label"><b>Task 7</b> · listening</div>
+  <h2 class="t">How to get good at small talk</h2>
+  <p class="lead">Matt Abrahams teaches communication at Stanford. The questions follow the order of the video.</p>
+  <div class="vlay">
+    <div class="vbox"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/IRG-YubP1rw?rel=0" title="How to Get Good at Small Talk, and Even Enjoy It" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="vmeta">How to Get Good at Small Talk, and Even Enjoy It</p></div>
+    <div class="qs one" id="videoBox"></div>
+  </div>
+  <div class="score" id="videoScore"></div>
+</div></section>
+
+<section class="task"><div class="wrap">
+  <div class="label"><b>Task 8</b> · words from the video</div>
+  <h2 class="t">What does he mean?</h2>
+  <p class="lead">Choose the meaning of each expression.</p>
+  <div class="qs" id="wordBox"></div>
+  <div class="score" id="wordScore"></div>
+</div></section>
+
+<section class="task"><div class="wrap">
+  <div class="label"><b>Task 9</b> · your turn</div>
+  <h2 class="t">What's the best move?</h2>
+  <p class="lead">Use the advice from the video in these situations.</p>
+  <div class="qs" id="moveBox"></div>
+  <div class="score" id="moveScore"></div>
+</div></section>
+
+<section class="send"><div class="wrap"><h2>Done?</h2><p>Press the button to send your answers.</p><div id="hw-send"></div></div></section>
+
+<script>
+const D = '#2E2A55', C = '#C4502A', P = '#FFB38A', L = '#B9AEEB', B = '#2B62B5';
+const PIC = {
+  jacket: `<svg viewBox="0 0 160 130"><path d="M58 14l22 12 22-12 30 18 12 66-20 5-8-38v57H44V65l-8 38-20-5 12-66z" fill="${C}"/><path d="M80 26v96" stroke="#fff" stroke-width="3"/><path d="M58 14l22 12 22-12-8 24-14-12-14 12z" fill="${P}"/><path d="M54 88h16M90 88h16" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`,
+  car: `<svg viewBox="0 0 190 130"><path d="M18 92V74q0-9 10-11l24-5 18-24q4-6 12-6h34q8 0 12 6l16 24 12 3q10 3 10 12v19z" fill="${B}"/><path d="M66 57l14-18h18v18zM105 57V39h14l12 18z" fill="#fff"/><circle cx="52" cy="94" r="16" fill="${D}"/><circle cx="52" cy="94" r="6" fill="#fff"/><circle cx="132" cy="94" r="16" fill="${D}"/><circle cx="132" cy="94" r="6" fill="#fff"/><path d="M168 24l-9 14h12l-9 14" stroke="${C}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  dish: `<svg viewBox="0 0 170 130"><path d="M25 66h120q-4 46-42 50H67Q29 112 25 66z" fill="${C}"/><ellipse cx="85" cy="66" rx="60" ry="13" fill="${P}"/><circle cx="66" cy="64" r="7" fill="#2F9E6E"/><circle cx="90" cy="68" r="7" fill="#fff"/><circle cx="110" cy="63" r="7" fill="#2F9E6E"/><path d="M64 42c-8-10 8-14 0-26M86 42c-8-10 8-14 0-26M108 42c-8-10 8-14 0-26" stroke="${D}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".45"/></svg>`,
+  news: `<svg viewBox="0 0 170 130"><path d="M30 10h110a18 18 0 0 1 18 18v50a18 18 0 0 1-18 18H80l-28 26V96H30a18 18 0 0 1-18-18V28a18 18 0 0 1 18-18z" fill="${L}"/><circle cx="72" cy="56" r="19" fill="none" stroke="${D}" stroke-width="7"/><circle cx="98" cy="56" r="19" fill="none" stroke="#fff" stroke-width="7"/></svg>`,
+  box: `<svg viewBox="0 0 170 130"><path d="M20 40l65-26 65 26-65 26z" fill="#E8B07F"/><path d="M20 40l65 26v56L20 94z" fill="#C98A55"/><path d="M150 40L85 66v56l65-28z" fill="#D99C68"/><path d="M50 28l65 26v16l-12 5V59L38 33z" fill="#FFF3DA"/></svg>`,
+  laptop: `<svg viewBox="0 0 180 130"><rect x="28" y="10" width="124" height="84" rx="8" fill="${D}"/><rect x="36" y="18" width="108" height="68" rx="3" fill="#fff"/><path d="M54 76V56M76 76V42M98 76V50M120 76V30" stroke="${B}" stroke-width="11"/><path d="M10 100h160l-8 14H18z" fill="${L}"/></svg>`
+};
+
+/* A/B lines; {x} = gap with the right word */
+const SCENES = [
+  { pic: 'jacket', h: 'In a store', ctx: 'A is holding up a jacket.', id: 's1', lines: [['A', 'What do you think of {this}?'], ['B', 'Ooh, nice! Try {it} on.'], ['A', 'Two hundred dollars…'], ['B', "Two hundred? {that}'s crazy!"]], why: "<b>this</b>: A is showing the jacket. <b>it</b>: we both know which jacket. <b>that</b>: B reacts to the price." },
+  { pic: 'car', h: 'In the car', ctx: "There's a strange noise. Then silence.", id: 's2', lines: [['A', 'Wait! Did you hear {that}?'], ['B', "Yes. Something's wrong with your car. When did you last have {it} checked?"], ['A', 'Um… three years ago.'], ['B', 'Well, {that} explains everything.']], why: "<b>that</b>: the noise is already over. <b>it</b>: the car. <b>that</b>: B reacts to “three years ago”." },
+  { pic: 'dish', h: 'At a restaurant', ctx: 'A is holding out a spoon.', id: 's3', lines: [['A', 'Here, try {this}.'], ['B', "Mmm! What's in {it}?"], ['A', 'Peanut butter and fish sauce.'], ['B', "Really? I'd never have guessed {that}!"]], why: "<b>this</b>: the spoon is in A's hand. <b>it</b>: the dish they're already talking about. <b>that</b>: B reacts to the answer." },
+  { pic: 'news', h: 'In the break room', ctx: 'A has big news.', id: 's4', lines: [['A', 'Okay, listen to {this}: Mike and Julia are getting married!'], ['B', 'No way! Who told you {that}?'], ['A', "Mike did. He's announcing {it} on Friday."]], why: "<b>this</b>: the news is coming next. <b>that</b>: B points back to what A just said. <b>it</b>: the news, now known to both." },
+  { pic: 'box', h: 'At the front door', ctx: 'A is holding a heavy box.', id: 's5', lines: [['A', '{this} just came for you.'], ['B', 'Finally! Could you put {it} on the floor?'], ['A', 'What did you order?'], ['B', 'A set of weights.'], ['A', "Ah, {that}'s why my back hurts!"]], why: "<b>this</b>: the box is in A's hands. <b>it</b>: the same box. <b>that</b>: A reacts to “a set of weights”." },
+  { pic: 'laptop', h: 'On a video call', ctx: 'A is sharing the screen.', id: 's6', lines: [['A', 'Can everyone see {this}?'], ['B', 'Yes, but could you make {it} a bit bigger?'], ['A', 'Sure. By the way, the client has approved the budget.'], ['B', "Oh, I didn't know {that}!"]], why: "<b>this</b>: A is showing the slide right now. <b>it</b>: the slide. <b>that</b>: B reacts to the news about the budget." }
+];
+
+const DATA = {
+  momentBox: { row: true, items: [
+    { q: "Your friend says: “I lost my passport on the first day of my vacation.”", o: ["This is bad.", "That's bad.", "It's bad."], ok: 1, why: "You're reacting to what you've just heard: <b>that</b>." },
+    { q: "You're holding a report covered in red marks. You show it to a coworker:", o: ["This is bad.", "That's bad.", "It's bad."], ok: 0, why: "You're showing something in your hands: <b>this</b>." },
+    { q: "“What's the new show like? Is it worth watching?”", o: ["Yes, this is funny.", "Yes, that's funny.", "Yes, it's funny."], ok: 2, why: "You both know which show you mean: <b>it</b>." },
+    { q: "A coworker has just finished a story about her cat and the printer.", o: ["Ha, this is funny!", "Ha, that's funny!", "Ha, it's funny!"], ok: 1, why: "The story is over and you're reacting: <b>that</b>." },
+    { q: "“How's the traffic on the highway?”", o: ["This is bad.", "That's bad.", "It's bad."], ok: 2, why: "The traffic has already been named, so you just continue: <b>it</b>." },
+    { q: "“Who's the man over there, by the elevator?”", o: ["This is our new director.", "That's our new director.", "It's our new director."], ok: 1, why: "He's far away and you're pointing at him: <b>that</b>." },
+    { q: "The cashier asks: “Anything else?” You don't need anything more.", o: ["No, this is it, thanks.", "No, that's it, thanks.", "No, it's it, thanks."], ok: 1, why: "You're pointing back to what you've ordered. <b>That's it</b> = that's all." },
+    { q: "You're about to read a text message out loud:", o: ["Wait, this is funny.", "Wait, that's funny.", "Wait, it's funny."], ok: 0, why: "Your listener hasn't heard it yet. You're introducing it: <b>this</b>." },
+    { q: "You knock on your sister's door. “Who is it?”", o: ["This is me!", "That's me!", "It's me!"], ok: 2, why: "The question already has <i>it</i>, so the answer does too: <b>it's me</b>." },
+    { q: "You're introducing a new coworker, who is standing next to you:", o: ["Anna, this is Tom.", "Anna, that's Tom.", "Anna, it's Tom."], ok: 0, why: "Introducing someone who is right beside you: <b>this</b>." }
+  ]},
+  stressBox: { two: true, items: [
+    { a: 'w1', q: "Hey, <u>that</u>'s my coffee!", o: ["Strong", "Weak"], ok: 0, why: "It points to the coffee, so it's stressed." },
+    { a: 'w2', q: "I heard <u>that</u> you got promoted.", o: ["Strong", "Weak"], ok: 1, why: "It only links two parts of the sentence. You can even drop it." },
+    { a: 'w3', q: "Who told you <u>that</u>?", o: ["Strong", "Weak"], ok: 0, why: "It points back to the information." },
+    { a: 'w4', q: "I bought <u>it</u> last week.", o: ["Strong", "Weak"], ok: 1, why: "<i>It</i> is almost never stressed." },
+    { a: 'w5', q: "The café <u>that</u> we like is closed.", o: ["Strong", "Weak"], ok: 1, why: "A linking word: “the café (that) we like”." },
+    { a: 'w6', q: "No, <u>this</u> one's yours.", o: ["Strong", "Weak"], ok: 0, why: "It points: this one, not the other one." }
+  ]},
+  matterBox: { shuffle: true, items: [
+    { q: "Your neighbor is sitting on the stairs, crying. You sit down next to her.", o: ["What's the matter?", "It's a matter of time.", "It doesn't matter."], ok: 0 },
+    { q: "We missed our flight and, ___, my phone died.", o: ["as a matter of fact", "to make matters worse", "no matter what"], ok: 1 },
+    { q: "“You've never been to Canada, have you?” “___, I used to live there.”", o: ["No matter what", "To make matters worse", "As a matter of fact"], ok: 2 },
+    { q: "“Red or white wine?” “___. I like both.”", o: ["It doesn't matter", "It's no laughing matter", "What's the matter"], ok: 0 },
+    { q: "I promised my daughter I'd be at her school concert, ___.", o: ["as a matter of fact", "no matter what", "a matter of urgency"], ok: 1 },
+    { q: "He texts while he's driving. ___ before he has an accident.", o: ["It doesn't matter", "What's the matter", "It's only a matter of time"], ok: 2 },
+    { q: "There's water coming through the ceiling above the server room. Someone needs to look at it ___.", o: ["as a matter of urgency", "as a matter of fact", "no matter what"], ok: 0 },
+    { q: "People make jokes about his snoring, but he actually stops breathing at night. ___.", o: ["It's only a matter of time", "It's no laughing matter", "It doesn't matter"], ok: 1 }
+  ]},
+  videoBox: { shuffle: true, items: [
+    { t: '0:27', q: "Why does he prefer hacky sack to tennis as a picture of small talk?", o: ["Everyone works together to keep the conversation going.", "It's easier to win.", "Only two people can play tennis."], ok: 0 },
+    { t: '1:11', q: "What should your goal be in small talk?", o: ["To be interested in the other person.", "To be as interesting as possible.", "To speak as little as possible."], ok: 0 },
+    { t: '2:01', q: "What does he say about answering quickly?", o: ["A suitable answer matters more than a fast one.", "Fast answers show you're competent.", "If you pause, people stop listening."], ok: 0 },
+    { t: '2:42', q: "What is a good paraphrase?", o: ["The main idea of what the person said, in a shorter form.", "Their exact words, repeated back.", "A polite way to say you agree."], ok: 0 },
+    { t: '3:36', q: "What was his mother-in-law's “superpower”?", o: ["Saying “Tell me more.”", "Remembering everyone's name.", "Telling great jokes."], ok: 0 },
+    { t: '4:55', q: "How does he want people to think about mistakes?", o: ["As a “missed take”: you can try it another way.", "As something to apologize for right away.", "As proof that they need a script."], ok: 0 },
+    { t: '5:41', q: "“Tell me the time, don't build me the clock” means:", o: ["Keep it short.", "Be on time.", "Explain how things work."], ok: 0 },
+    { t: '6:46', q: "Which three questions make up his favorite structure?", o: ["What? So what? Now what?", "Who? Where? When?", "Why? Why not? What if?"], ok: 0 },
+    { t: '8:21', q: "How did he start a conversation with a stranger?", o: ["He noticed how many people were wearing blue shirts.", "He asked what the person did for a living.", "He offered to get them a drink."], ok: 0 },
+    { t: '9:19', q: "What is the “white flag” approach?", o: ["You say you have to go soon, then ask one last question.", "You agree with everything the person says.", "You say you need the restroom and leave."], ok: 0 }
+  ]},
+  wordBox: { shuffle: true, items: [
+    { q: "“…we don't <b>put a lot of import on</b> it.”", o: ["We don't think it's very important.", "We don't spend money on it.", "We don't understand it."], ok: 0 },
+    { q: "“Most of us listen just enough to <b>get the gist</b>.”", o: ["understand the general idea", "remember every detail", "find a mistake"], ok: 0 },
+    { q: "“I <b>buy myself some time</b> to really think.”", o: ["I get a few extra seconds.", "I pay for a longer meeting.", "I arrive early."], ok: 0 },
+    { q: "“…something that <b>piques somebody's curiosity</b>.”", o: ["makes them want to know more", "makes them feel uncomfortable", "makes them laugh"], ok: 0 },
+    { q: "“…the conversation <b>was off and running</b>.”", o: ["It started well and kept going.", "It ended suddenly.", "It was about sports."], ok: 0 },
+    { q: "“…the conversation has sort of <b>run its course</b>.”", o: ["It has come to a natural end.", "It has gone off topic.", "It has become an argument."], ok: 0 }
+  ]},
+  moveBox: { shuffle: true, items: [
+    { q: "You're at a company mixer. You don't know the woman next to you at the coffee machine.", o: ["“I think this machine has more buttons than my car. Have you figured it out?”", "“Hi. How are you?”", "“So, what do you do?”"], ok: 0, why: "Start with something you both see around you." },
+    { q: "A supplier says: “Last month was a nightmare for us.” You don't know how to respond.", o: ["“Really? Tell me more.”", "“Oh. Anyway, about the invoice…”", "“Our month was great!”"], ok: 0, why: "It shows interest and gives you time to think." },
+    { q: "A colleague has just explained a long, complicated problem with the night shift.", o: ["“So the real problem is that nobody trains the new people. Is that right?”", "“I know exactly what you should do.”", "“Sorry, can we talk about this later?”"], ok: 0, why: "A paraphrase shows you listened and checks that you understood." },
+    { q: "You want to leave a conversation at a conference politely.", o: ["“I need to go in a minute, but first: how did your presentation go?”", "“Sorry, I'm hungry.”", "“Okay, bye!”"], ok: 0, why: "The white flag: signal the end, then ask one last question." }
+  ]}
+};
+
+const CONV = [
+  { a: 'x1', qs: [
+    { q: "Who are the speakers?", o: ["Colleagues meeting for the first time", "Old friends", "A manager and a job candidate"], ok: 0 },
+    { q: "What do we learn about Ali Reza's journey?", o: ["He slept a little on the plane.", "His flight was late.", "He arrived yesterday."], ok: 0 },
+    { q: "“I've seen your picture on the website.” What is he doing?", o: ["showing he already knows something about the person", "joking about himself", "paying a compliment"], ok: 0 } ],
+    s: [['Steve', 'Hi. You must be Reza.'], ['Ali Reza', 'Yes. Ali Reza, actually.'], ['Steve', 'Sorry. Ali Reza.'], ['Ali Reza', "It's quite all right. <mark>It's Steve, isn't it? I've seen your picture on the website.</mark>"], ['Steve', "Right. So, you've come over for this meeting?"], ['Ali Reza', 'Yes. I just arrived this morning.'], ['Steve', '<mark>How was the journey?</mark>'], ['Ali Reza', 'Not too bad. I managed to sleep a little on the plane.']] },
+  { a: 'x2', qs: [
+    { q: "Who are the speakers?", o: ["Strangers at a conference", "People who already know each other", "A doctor and a patient"], ok: 1 },
+    { q: "How does Harry seem to feel about his job?", o: ["He isn't completely sure he's enjoying it.", "He loves every minute of it.", "He has just retired."], ok: 0 },
+    { q: "“I may be old, but you can't get rid of me that easily.” What is he doing?", o: ["recalling a past event", "asking a follow-up question", "joking about himself"], ok: 2 } ],
+    s: [['Sophia', '<mark>I thought I recognized that voice.</mark> Hello, Harry. How are you?'], ['Harry', "Sophia. Nice to see you. <mark>You're looking well.</mark>"], ['Sophia', "Thank you. It's really nice to see you. I wondered if you'd be coming."], ['Harry', "Yeah, well, <mark>I may be old, but you can't get rid of me that easily.</mark>"], ['Sophia', "So, they're keeping you busy then?"], ['Harry', 'Absolutely.'], ['Sophia', '<mark>And are you still enjoying it?</mark> Really?'], ['Harry', 'Ah, well…']] },
+  { a: 'x3', qs: [
+    { q: "When did they last meet?", o: ["last month", "at least two years ago", "they've never met"], ok: 1 },
+    { q: "What went wrong on their trip to Egypt?", o: ["They missed the conference.", "The hotel was full.", "The airline lost their bags."], ok: 2 },
+    { q: "“Ups and downs?” What is David doing?", o: ["echoing her words so that she says more", "being modest", "changing the subject"], ok: 0 } ],
+    s: [['David', 'Kornelia! I had no idea you were coming over for this event.'], ['Kornelia', 'David, hello! Good to see you. <mark>It must be two years or more since we last met.</mark>'], ['David', "<mark>Wasn't it at that conference in Egypt?</mark>"], ['Kornelia', 'Oh yes, on the Red Sea. It was really beautiful.'], ['David', 'Yeah, but <mark>do you remember that taxi ride back to the airport?</mark>'], ['Kornelia', "Yeah, I thought we weren't going to make it."], ['David', 'And then to make matters worse, the airline lost all our bags!'], ['Kornelia', 'Yes, that was no laughing matter!'], ['David', 'So anyway, how are you doing?'], ['Kornelia', 'Fine, thanks.'], ['David', "Someone said you'd had a difficult year."], ['Kornelia', 'Well. Yes. I have had a few ups and downs.'], ['David', '<mark>Ups and downs?</mark>']] },
+  { a: 'x4', qs: [
+    { q: "Who are the speakers?", o: ["Colleagues from different offices who haven't met before", "Competitors", "Old colleagues"], ok: 0 },
+    { q: "What does Janos know about Pietro?", o: ["He closed the Integra deal.", "He won an award last month.", "He used to work in Hungary."], ok: 1 },
+    { q: "“It wasn't just me. There was a whole team involved.” What is Janos doing?", o: ["paying a compliment", "recalling a past event in common", "being modest about his achievement"], ok: 2 } ],
+    s: [['Pietro', 'Hello. May I join you?'], ['Janos', 'Yes, of course. Have a seat.'], ['Pietro', "I'm Pietro Agnelli from the Turin office."], ['Janos', 'Janos Rezmuves. From Szeged in Hungary.'], ['Pietro', "Good to meet you. Wait a minute… <mark>You're not the Janos who pulled off that big Integra deal, are you?</mark>"], ['Janos', "<mark>Well, it wasn't just me. There was a whole team involved.</mark> And anyway, Pietro, <mark>I've heard quite a lot about you, too. You got the gold award last month, didn't you?</mark>"]] },
+  { a: 'x5', qs: [
+    { q: "How long has Marc been in Manhattan?", o: ["about five years", "six or seven months", "a couple of weeks"], ok: 1 },
+    { q: "Why is his job challenging?", o: ["The team had its own way of doing things.", "He doesn't like New York.", "The office is too small."], ok: 0 },
+    { q: "“Challenging in what way?” What is Maria doing?", o: ["joking about herself", "asking about his journey", "picking up on a key word to keep him talking"], ok: 2 } ],
+    s: [['Marc', "Well, I'd been working in the Paris office for five years when senior management decided I needed to see more of the world. So I've been in Manhattan for the last… oh, six or seven months, I guess. In a luxury apartment overlooking Central Park."], ['Maria', 'Lucky you!'], ['Marc', "Yeah… it sounds good, I know, but the job's pretty challenging. But I'm enjoying it."], ['Maria', '<mark>Challenging in what way?</mark>'], ['Marc', "Well, it's a well-established team and they had their own way of doing things, so as far as they're concerned I'm still the new guy…"]] }
+];
+
+const MATCH = [["What's the matter?", "What's wrong?"], ["It doesn't matter.", "It isn't important."], ["no matter what", "whatever happens"], ["as a matter of fact", "actually"], ["to make matters worse", "and then something else went wrong"], ["It's no laughing matter.", "It's serious."], ["It's only a matter of time.", "It will happen sooner or later."], ["a matter of urgency", "something that can't wait"]];
+
+/* ---------- engine ---------- */
+const $ = s => document.querySelector(s), el = (c, h = '', t = 'div') => { const e = document.createElement(t); e.className = c; e.innerHTML = h; return e; };
+const strip = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.trim(); };
+const STATE = {};
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#2E2A55"/></svg>', PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="#2E2A55"/></svg>';
+let snd = null;
+function playBtn(id) {
+  const b = el('play', PLAY, 'button'); b.setAttribute('aria-label', 'Play');
+  b.onclick = () => {
+    if (snd && snd._b === b && !snd.paused) { snd.pause(); return; }
+    if (snd) snd.pause();
+    if (!b._a) { b._a = new Audio('audio/' + id + '.mp3'); b._a._b = b; b._a.onpause = b._a.onended = () => { b.classList.remove('on'); b.innerHTML = PLAY; }; }
+    snd = b._a; b.classList.add('on'); b.innerHTML = PAUSE; snd.play();
+  };
+  return b;
+}
+function choices(host, opts, okIdx, st, shuffle, onOk) {
+  const o = opts.map((text, i) => ({ text, ok: i === okIdx }));
+  if (shuffle) for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  o.forEach(x => {
+    const b = el('opt', '', 'button'); b.textContent = x.text; host.appendChild(b);
+    b.onclick = () => {
+      host.querySelectorAll('.opt').forEach(y => y.classList.remove('ok', 'bad'));
+      b.classList.add(x.ok ? 'ok' : 'bad');
+      if (!st.first) st.first = { text: x.text, ok: x.ok };
+      if (x.ok) { st.solved = true; onOk && onOk(x.text); }
+      scores();
+    };
+  });
+}
+/* scenes */
+STATE.sceneBox = [];
+SCENES.forEach(s => {
+  const card = el('scene', `<div class="pic">${PIC[s.pic]}</div><div class="sb"><h3>${s.h}</h3><p class="ctx">${s.ctx}</p></div>`), sb = card.querySelector('.sb'), mine = [];
+  const done = el('sdone', `<span>${s.why}</span>`); done.hidden = true; done.prepend(playBtn(s.id));
+  s.lines.forEach(([w, t]) => {
+    const m = t.match(/\{(\w+)\}/), ln = el('ln', `<span class="who ${w}">${w}</span><div class="tx">${t.replace(/\{\w+\}/, '<span class="gap">&nbsp;</span>')}</div>`); sb.appendChild(ln);
+    if (!m) return;
+    const cap = /(^|[.?!]\s)$/.test(t.slice(0, m.index)), st = { q: s.h + ': ' + t.replace(/\{\w+\}/, '___'), correct: m[1], first: null }, ch = el('ch');
+    STATE.sceneBox.push(st); mine.push(st); ln.querySelector('.tx').appendChild(ch);
+    choices(ch, ['this', 'that', 'it'], ['this', 'that', 'it'].indexOf(m[1]), st, false, v => { ln.querySelector('.gap').textContent = cap ? v[0].toUpperCase() + v.slice(1) : v; if (mine.every(x => x.solved)) done.hidden = false; });
+  });
+  sb.appendChild(done); $('#sceneBox').appendChild(card);
+});
+/* quizzes */
+Object.entries(DATA).forEach(([id, cfg]) => {
+  STATE[id] = [];
+  cfg.items.forEach((it, i) => {
+    const q = el('q'), st = { q: strip(it.q), correct: it.o[it.ok], first: null }; STATE[id].push(st);
+    if (it.t) q.appendChild(el('tm', it.t));
+    if (it.a) { const r = el('stress', `<div class="s">${it.q}</div>`); r.prepend(playBtn(it.a)); q.appendChild(r); }
+    else q.appendChild(el('sit', `<span class="n">${i + 1}</span><span>${it.q.replace('___', '<span class="gap">&nbsp;</span>')}</span>`));
+    const opts = el('opts' + (cfg.two ? ' two' : '')); q.appendChild(opts);
+    const why = it.why ? el('why', it.why) : null; if (why) { why.hidden = true; q.appendChild(why); }
+    choices(opts, it.o, it.ok, st, cfg.shuffle, v => { if (why) why.hidden = false; const g = q.querySelector('.gap'); if (g) g.textContent = v; });
+    $('#' + id).appendChild(q);
+  });
+});
+/* conversations */
+STATE.convBox = [];
+CONV.forEach((c, i) => {
+  const card = el('conv', `<div class="ctop"><h3>Conversation ${i + 1}</h3></div><div class="cqs"></div>`), mine = [];
+  card.querySelector('.ctop').prepend(playBtn(c.a));
+  const scr = el('script', c.s.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')); scr.hidden = true;
+  c.qs.forEach(it => {
+    const st = { q: `Conversation ${i + 1}: ${it.q}`, correct: it.o[it.ok], first: null }; STATE.convBox.push(st); mine.push(st);
+    const q = el('q', `<div class="sit">${it.q}</div>`), opts = el('opts'); q.appendChild(opts); card.querySelector('.cqs').appendChild(q);
+    choices(opts, it.o, it.ok, st, true, () => { if (mine.every(x => x.solved)) scr.hidden = false; });
+  });
+  card.appendChild(scr); $('#convBox').appendChild(card);
+});
+/* matching */
+STATE.matchBox = MATCH.map(m => ({ q: m[0], correct: m[1], first: null }));
+(function () {
+  const Lc = $('#mL'), Rc = $('#mR'); let sel = null;
+  MATCH.forEach((m, i) => { const b = el('mi l', '', 'button'); b.textContent = m[0]; b.dataset.i = i; Lc.appendChild(b); });
+  [3, 6, 0, 5, 7, 1, 4, 2].forEach(i => { const b = el('mi', '', 'button'); b.textContent = MATCH[i][1]; b.dataset.i = i; Rc.appendChild(b); });
+  const shake = b => { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 500); };
+  Lc.onclick = e => { const b = e.target.closest('.mi'); if (!b) return; if (sel) sel.classList.remove('sel'); sel = sel === b ? null : b; if (sel) b.classList.add('sel'); };
+  Rc.onclick = e => {
+    const b = e.target.closest('.mi'); if (!b || !sel) return;
+    const i = sel.dataset.i, ok = i === b.dataset.i, st = STATE.matchBox[i];
+    if (!st.first) st.first = { text: b.textContent, ok };
+    if (ok) { $('#mDone').appendChild(el('mpair', `<b>${MATCH[i][0]}</b><span>${MATCH[i][1]}</span>`)); sel.remove(); b.remove(); } else { sel.classList.remove('sel'); shake(sel); shake(b); }
+    sel = null; scores();
+  };
+})();
+function scores() {
+  Object.keys(STATE).forEach(k => { const a = STATE[k]; $('#' + k.replace('Box', 'Score')).textContent = a.every(s => s.first) ? `Right first time: ${a.filter(s => s.first.ok).length} / ${a.length}` : ''; });
+}
+</script>
+<script src="../../assets/hw-submit.js"></script>
+<script>
+const items = k => STATE[k].map(s => ({ q: s.q, a: s.first ? s.first.text : '', correct: s.correct, ok: !!(s.first && s.first.ok) }));
+const SECTIONS = [
+  ['1. It, this, that: six scenes', 'sceneBox', 'It / this / that', 'grammar'],
+  ['2. Which one fits the moment?', 'momentBox', 'It / this / that', 'grammar'],
+  ['3. Strong or weak?', 'stressBox', 'Sentence stress: it / this / that', 'pronunciation'],
+  ['4. Five conversations', 'convBox', 'Establishing rapport', 'listening'],
+  ['5. Matter: meanings', 'matchBox', 'Phrases with matter', 'vocabulary'],
+  ['6. Matter: complete the sentence', 'matterBox', 'Phrases with matter', 'vocabulary'],
+  ['7. HBR video: small talk', 'videoBox', 'Listening: video comprehension', 'listening'],
+  ['8. Words from the video', 'wordBox', 'Vocabulary from the video', 'vocabulary'],
+  ["9. What's the best move?", 'moveBox', 'Small talk strategies', 'speaking']
+];
+HWSubmit.init({ student: 'nastya', homework: 'nastya/small-talk', title: 'Small Talk' });
+HWSubmit.mount('hw-send', () => {
+  const sc = (...ks) => { const x = ks.flatMap(items); return x.every(i => i.a) ? `${x.filter(i => i.ok).length}/${x.length}` : 'not done'; };
+  const all = SECTIONS.map(([t, k, topic, skill]) => ({ title: t, topic, skill, kind: 'quiz', items: items(k) }));
+  return {
+    scores: { 'It/this/that': sc('sceneBox', 'momentBox', 'stressBox'), 'Conversations': sc('convBox'), 'Matter': sc('matchBox', 'matterBox'), 'Video': sc('videoBox', 'wordBox', 'moveBox') },
+    sections: all,
+    text: all.map(s => s.title + '\n' + s.items.map((x, i) => `${i + 1}. ${x.a || '—'}${x.a && !x.ok ? '  (right: ' + x.correct + ')' : ''}`).join('\n')).join('\n\n'),
+    empty: all.flatMap(s => s.items).filter(x => !x.a).length
+  };
+});
+</script>
+</body>
+</html>
