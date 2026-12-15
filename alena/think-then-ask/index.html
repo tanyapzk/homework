@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think, Then Ask</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E4EFFA; --card:#FFFFFF; --ink:#16294A; --muted:#556684; --line:#CFDDEC; --soft:#F0F5FB; --mark:#FFE27A;
+  --when:#1B66D1; --who:#C42E72; --act:#0B7F6B; --help:#6B3FD4;
+  --be:#6B3FD4; --do:#1B66D1; --gt:#1B66D1; --ok:#1A8552; --no:#CC3434;
+  --f:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:19px;line-height:1.5;padding:0 20px 80px}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--be);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto}
+[hidden]{display:none!important}
+.be{color:var(--be)} .do{color:var(--do)}
+b.be,b.do{font-weight:800}
+
+/* header */
+.top{padding:48px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.top .k{font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top h1{font-size:clamp(48px,7vw,84px);font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:8px}
+.top h1 .be,.top h1 .do{display:inline-block}
+.top p{font-size:21px;color:var(--muted);margin-top:10px;max-width:560px}
+
+.saved{font-size:16px;color:var(--ok);font-weight:600;margin:0 0 4px}
+/* sticky progress */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:10px 0;margin:0 -4px}
+.bar .row{display:flex;gap:6px;flex-wrap:wrap}
+.bar a{font-size:14px;font-weight:700;text-decoration:none;color:var(--muted);padding:5px 11px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.bar a.done{background:var(--ok);color:#fff;box-shadow:none}
+
+/* sections */
+section{margin-top:28px;background:var(--card);border-radius:26px;padding:28px 32px 30px;box-shadow:0 16px 44px -32px rgba(32,36,54,.4);scroll-margin-top:64px}
+.sh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.no-{font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:5px 12px;border-radius:99px}
+section h2{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.inst{color:var(--muted);font-size:19px;margin-bottom:18px}
+.inst b{color:var(--ink)}
+.score{margin-top:16px;font-weight:700;color:var(--muted);font-size:17px}
+
+/* solved list */
+.tdone{display:flex;flex-direction:column;gap:6px;margin-top:14px;max-height:220px;overflow:auto}
+.td{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:6px 14px;font-size:17px}
+.td i{font-style:normal;font-size:12px;font-weight:800;color:#fff;padding:3px 9px;border-radius:99px;white-space:nowrap}
+
+/* build */
+.blist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.brow{background:var(--soft);border-radius:16px;padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+.brow .n{font-weight:800;color:var(--muted);grid-row:span 2}
+.brow .out{min-height:44px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:2px dashed var(--line);padding-bottom:8px}
+.brow .bank{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{font-weight:700;font-size:18px;padding:5px 12px;border-radius:10px;background:#fff;box-shadow:0 2px 8px -5px rgba(32,36,54,.4)}
+.out .wchip{background:color-mix(in srgb,var(--gt) 12%,white)}
+.brow.ok .out .wchip{background:color-mix(in srgb,var(--ok) 14%,white);color:var(--ok)}
+.brow.no .out{border-bottom-color:var(--no)}
+.brow .tt{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;color:#fff;margin-left:auto}
+@media (max-width:820px){
+  .blist{grid-template-columns:1fr}
+}
+
+/* choose */
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ci{border-radius:16px;background:var(--soft);padding:12px 16px}
+.ci .t{font-size:20px;font-weight:600}
+.ci .t .gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--line);text-align:center;color:transparent}
+.ci.ok .t .gap{color:var(--c);border-bottom-color:var(--c);font-weight:800;padding:0 4px}
+.ci .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ci .opts button{font-size:17px;font-weight:700;padding:5px 13px;border-radius:10px;background:#fff;box-shadow:0 2px 8px -5px rgba(32,36,54,.4)}
+.ci .opts button.no{color:var(--no);text-decoration:line-through;background:color-mix(in srgb,var(--no) 8%,white);box-shadow:none}
+.ci.ok .opts{display:none}
+.ci .fb{display:none;font-size:14px;font-weight:800;margin-top:6px;color:var(--c)}
+.ci.ok .fb{display:block}
+.ci.one{grid-column:auto}
+.pick .ci .t{font-size:18px;color:var(--muted)}
+.pick .ci .opts{flex-direction:column;align-items:stretch}
+.pick .ci .opts button{text-align:left;font-size:19px}
+.pick .ci .ans{display:none;font-size:20px;font-weight:700;color:var(--ok);margin-top:6px}
+.pick .ci.ok .ans{display:block}
+
+/* type */
+.ty{display:flex;flex-direction:column;gap:12px}
+.ti{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:10px 14px}
+.ti .p{font-size:20px;font-weight:600}
+.ti input{font:inherit;font-size:19px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;width:100%;color:var(--ink)}
+.ti input:focus{outline:none;border-color:var(--be)}
+.ti.ok input{border-color:var(--ok);color:var(--ok);font-weight:700;background:color-mix(in srgb,var(--ok) 7%,white)}
+.ti.no input{border-color:var(--no)}
+.ti .btns{display:flex;gap:6px}
+.sbtn{font-size:15px;font-weight:700;padding:9px 14px;border-radius:12px;background:var(--ink);color:#fff}
+.sbtn.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.ti .hint{grid-column:2/-1;font-size:16px;color:var(--muted);font-weight:600;margin-top:-4px}
+.ti .hint b{color:var(--ok)}
+.ti .p .cue{color:var(--muted);font-weight:700;font-size:17px}
+
+/* dialogue */
+.dlg{display:flex;flex-direction:column;gap:10px;font-size:21px;line-height:2}
+.dl{display:flex;gap:14px;align-items:baseline}
+.dl .who{flex:none;width:72px;font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dl.m .who{color:var(--do)} .dl.a .who{color:var(--be)}
+.g{font:inherit;font-size:19px;font-weight:700;width:6.2em;padding:0 8px;border:0;border-bottom:3px solid var(--line);background:var(--soft);border-radius:8px 8px 0 0;color:var(--ink)}
+.g:focus{outline:none;border-bottom-color:var(--be)}
+.g.ok{border-bottom-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,white)}
+.g.no{border-bottom-color:var(--no);background:color-mix(in srgb,var(--no) 8%,white)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+
+/* finish */
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;padding:12px 22px;border-radius:99px;background:var(--be);color:#fff}
+.btn.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+#copyBox{width:100%;min-height:120px;margin-top:12px;font:inherit;font-size:15px;border-radius:14px;border:2px solid var(--line);padding:12px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-2px)}}
+
+@media (max-width:820px){
+  .fam,.sort,.ch{grid-template-columns:1fr}
+  .ti{grid-template-columns:1fr}
+  .ti .hint{grid-column:1}
+  section{padding:22px 18px}
+  table.ex{font-size:16px}
+}
+@media (max-width:560px){
+  body{font-size:17px;padding:0 14px 60px}
+  .si{flex-direction:column;align-items:flex-start}
+  .dl{flex-direction:column;gap:0}
+  table.ex th:nth-child(3),table.ex td:nth-child(3){display:none}
+}
+
+/* four checks: one colour each, everywhere on the page */
+.k-when{--k:var(--when)} .k-who{--k:var(--who)} .k-act{--k:var(--act)} .k-help{--k:var(--help)}
+.hl{color:var(--k);font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.chk{border-radius:18px;padding:14px 16px;background:color-mix(in srgb,var(--k) 9%,white)}
+.chk h3{margin:0;font-size:22px;font-weight:800;color:var(--k);display:flex;align-items:center;gap:8px}
+.chk h3 i,.sq i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--k);color:#fff;font-size:15px;font-weight:800;line-height:1}
+.chk p{font-size:17px;line-height:1.4;margin-top:6px}
+table.map{width:100%;border-collapse:separate;border-spacing:0 5px;margin-top:16px;font-size:18px}
+table.map th{text-align:left;font-size:15px;font-weight:800;padding:2px 14px}
+table.map td{background:var(--soft);padding:7px 14px}
+table.map td:first-child{border-radius:12px 0 0 12px;font-weight:700} table.map td:last-child{border-radius:0 12px 12px 0}
+table.map td b{color:var(--help);font-weight:800}
+table.map tr.sep td{background:color-mix(in srgb,var(--act) 10%,white)}
+.same{margin-top:14px;border-radius:16px;padding:13px 18px;background:color-mix(in srgb,var(--help) 9%,white);font-weight:600}
+.same b{color:var(--help)}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px}
+.strip span{font-size:16px;font-weight:700;color:var(--k);background:color-mix(in srgb,var(--k) 9%,white);padding:5px 13px;border-radius:99px}
+
+/* steps */
+.scard{border-radius:20px;background:var(--soft);padding:18px 22px;text-align:center;min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.scard.good,.scard.fin{background:color-mix(in srgb,var(--ok) 12%,white)}
+.scard .cnt{font-size:15px;font-weight:700;color:var(--muted)}
+.scard .qtxt{font-size:30px;font-weight:700;line-height:1.35}
+.blank{display:inline-block;min-width:80px;border-bottom:4px solid var(--help);color:transparent}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.sbox{border-radius:18px;padding:14px;background:color-mix(in srgb,var(--k) 7%,white);min-height:300px;opacity:.45;transition:opacity .2s}
+.sbox.on,.sbox.ok{opacity:1} .sbox.on{box-shadow:inset 0 0 0 3px var(--k)}
+.sq{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--k);margin-bottom:10px}
+.so{display:flex;flex-direction:column;gap:7px}
+.so button{font-size:18px;font-weight:700;padding:8px 10px;min-height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 30%,white);text-align:center}
+.so button:disabled{cursor:default}
+.so button.no{color:var(--no);text-decoration:line-through;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--no) 45%,white)}
+.sa{font-size:20px;font-weight:800;color:#fff;background:var(--k);border-radius:12px;padding:9px 10px;text-align:center}
+.stip{margin-top:12px;min-height:28px;font-weight:600;color:var(--muted);text-align:center}
+.stip.bad{color:var(--ink)}
+
+/* change one thing */
+.grp{grid-column:1/-1;font-size:22px;font-weight:800;margin-top:8px}
+.grp:first-child{margin-top:0}
+.ci .t .gap{min-width:130px}
+
+/* hide the answer */
+.from{font-size:20px;font-weight:600}
+.from u,.ti .p u{text-decoration:none;background:var(--mark);border-radius:6px;padding:1px 7px;font-weight:700}
+.brow.fr{align-items:start} .brow.fr .n{grid-row:span 3;margin-top:3px}
+.brow.fr .out::after{content:"?";font-weight:800;font-size:22px;color:var(--muted)}
+.brow.fr.ok .out .tt{order:2}
+.ti{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto}
+.ti .hint{font-size:17px;color:var(--ink);margin-top:0}
+
+@media (max-width:820px){
+  .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ti{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:1fr;gap:8px}
+  .sbox{min-height:0;padding:10px 12px}
+  .sbox:not(.on) .so button{display:none}
+  .sbox.ok{display:grid;grid-template-columns:1fr auto;align-items:center} .sbox.ok .sq{margin:0} .sa{padding:5px 14px;font-size:17px}
+  .sbox:not(.on):not(.ok) .sq{margin:0}
+  .so{flex-direction:row;flex-wrap:wrap} .so button{flex:1 1 40%;font-size:17px}
+  .scard .qtxt{font-size:23px}
+}
+@media (max-width:560px){
+  section{scroll-margin-top:104px}
+  .checks{grid-template-columns:1fr}
+  table.map{font-size:15px} table.map td,table.map th{padding:6px 7px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <h1>Think, Then Ask</h1>
+    <p>Four quick checks before every question. Take your time: first think, then ask.</p>
+  </div>
+</header>
+
+<p id="savedNote" class="saved"></p>
+<nav class="bar"><div class="row" id="bar"></div></nav>
+
+<section id="rule">
+  <div class="sh"><h2>Four checks</h2></div>
+  <p class="inst">Ask yourself these four things, always in this order.</p>
+  <div class="checks">
+    <div class="chk k-when"><h3><i>1</i>When?</h3><p>Usually, now, in the past, up to now or in the future?</p></div>
+    <div class="chk k-who"><h3><i>2</i>Who?</h3><p>You, we, they? Or he, she, it?</p></div>
+    <div class="chk k-act"><h3><i>3</i>Action?</h3><p>Go, going, gone? Or no action: tired, at home, a doctor?</p></div>
+    <div class="chk k-help"><h3><i>4</i>Helper!</h3><p>Now you know the first word of the question.</p></div>
+  </div>
+  <table class="map">
+    <tr><th class="k-when" style="color:var(--when)">When?</th><th style="color:var(--who)">you, we, they</th><th style="color:var(--who)">he, she, it</th></tr>
+    <tr><td>usually</td><td><b>Do</b> you go?</td><td><b>Does</b> he go?</td></tr>
+    <tr><td>now</td><td><b>Are</b> you going?</td><td><b>Is</b> he going?</td></tr>
+    <tr><td>in the past</td><td><b>Did</b> you go? · <b>Were</b> you going?</td><td><b>Did</b> he go? · <b>Was</b> he going?</td></tr>
+    <tr><td>up to now (ever, already, yet)</td><td><b>Have</b> you gone?</td><td><b>Has</b> he gone?</td></tr>
+    <tr><td>in the future</td><td><b>Will</b> you go? · <b>Are</b> you going to go?</td><td><b>Will</b> he go? · <b>Is</b> he going to go?</td></tr>
+    <tr class="sep"><td>no action, now or usually</td><td><b>Are</b> you tired?</td><td><b>Is</b> he tired?</td></tr>
+    <tr class="sep"><td>no action, in the past</td><td><b>Were</b> you tired?</td><td><b>Was</b> he tired?</td></tr>
+  </table>
+  <p class="same">The short answer uses the same helper: <b>Does</b> he go? Yes, he <b>does</b>. <b>Were</b> you tired? No, I <b>wasn’t</b>.</p>
+</section>
+<div id="parts"></div>
+
+<section id="finish">
+  <div class="sh"><h2>Send your homework</h2></div>
+  <p class="inst">When you finish, send it to me. You can come back and change your answers.</p>
+  <div id="hw-send"></div>
+  <p class="hw-alt">Didn’t work? <button type="button" id="copyBtn">Copy my answers</button> and paste them into our chat.</p>
+  <textarea id="copyBox" hidden readonly></textarea>
+</section>
+
+</div>
+
+<script src="../../assets/hw-submit.js"></script>
+<script src="../../assets/hw-practice.js?v=2"></script>
+<script>
+const W = { u:'usually', n:'now', p:'in the past', t:'up to now', f:'in the future' };
+const WHO = { y:'you, we, they', h:'he, she, it' };
+const A = { b:'go', i:'going', d:'gone', o:'no action' };
+const S = (text, w, who, a, opts) => [text, [W[w], WHO[who], A[a], opts[0]], opts];
+const STRIP = '<span class="k-when">1. When?</span><span class="k-who">2. Who?</span><span class="k-act">3. Action?</span><span class="k-help">4. Helper!</span>';
+/* Part 4: [answer, accepted questions, checks for the hint, the hidden words] */
+const Q = [
+  ['My parents live <u>in Subotica</u>.','Where…?',['Where do your parents live?','Where do they live?'],'usually','they','live','in subotica'],
+  ['My son wakes up <u>at seven</u>.','What time…?',['What time does your son wake up?','What time does he wake up?'],'usually','he','wake up','at seven'],
+  ['We watched <u>a comedy</u>.','What…?',['What did you watch?'],'in the past','you','watch','comedy'],
+  ['The pharmacy is <u>near the park</u>.','Where…?',['Where is the pharmacy?','Where is it?'],'now','it','','near the park'],
+  ['She’s talking to <u>her boss</u>.','Who…?',['Who is she talking to?'],'now','she','talking to','her boss'],
+  ['The keys were <u>in my bag</u>.','Where…?',['Where were the keys?','Where were they?','Where were your keys?'],'in the past','they','','bag'],
+  ['I was waiting for <u>a taxi</u>.','What…?',['What were you waiting for?'],'in the past','you','waiting for','taxi'],
+  ['Yes, I’ve met his wife.','Have…?',['Have you met his wife?','Have you ever met his wife?','Have you already met his wife?','Have you met his wife yet?'],'up to now','you','met',''],
+  ['I’m going to wear <u>a black dress</u>.','What…?',['What are you going to wear?'],'in the future','you','going to wear','dress'],
+  ['They’ll arrive <u>on Monday</u>.','When…?',['When will they arrive?'],'in the future','they','arrive','monday']
+];
+/* Part 5: [question, yes/no, accepted, helper, who] */
+const SA = [
+  ['Do you drink tea in the morning?','Yes',['I do'],'Do','I'],
+  ['Is your phone new?','No',['it isn’t'],'Is','it'],
+  ['Did your parents meet at school?','Yes',['they did'],'Did','they'],
+  ['Are you lying on the sofa right now?','No',['I’m not'],'Are','I'],
+  ['Does your neighbor sing in the shower?','No',['he doesn’t','she doesn’t'],'Does','he or she'],
+  ['Were you a quiet child?','Yes',['I was'],'Were','I'],
+  ['Has your best friend ever lived abroad?','No',['she hasn’t','he hasn’t'],'Has','he or she'],
+  ['Will the shops be open on New Year’s Eve?','Yes',['they will'],'Will','they'],
+  ['Was last winter cold?','No',['it wasn’t'],'Was','it'],
+  ['Have you had breakfast?','Yes',['I have'],'Have','I'],
+  ['Are your friends going to visit you in January?','No',['they aren’t'],'Are','they'],
+  ['Did the bus come on time?','No',['it didn’t'],'Did','it']
+];
+const F = (from, extra) => ({ from, extra });
+const PARTS = [
+ { id:'p1', type:'steps', title:'One check at a time', topic:'Choosing the helper step by step: time, subject, action, helper',
+   inst:'<b>Do the four checks for every question.</b> Tap one answer in each box, from 1 to 4.',
+   doneText:'Great! You did all four checks 12 times.',
+   steps:[
+     { k:'when', m:'t', q:'When?', opts:Object.values(W), hint:'Look for the time words in the question.' },
+     { k:'who', m:'w', q:'Who?', opts:Object.values(WHO), hint:'Find the person or thing. One person or one thing is he, she or it. Two or more are they.' },
+     { k:'act', m:'v', q:'Action?', opts:Object.values(A), hint:'Is there a verb? Look at its form: go, going or gone. If there is no verb, choose “no action”.' },
+     { k:'help', q:'Helper!', hint:it => `You know this: ${it[1][0]} + ${it[1][1]} + ${it[1][2]}. Which helper is it?` }
+   ],
+   items:[
+     S('___ {w:your brother} {v:play} football {t:every weekend}?','u','h','b',['Does','Do','Is','Did']),
+     S('___ {w:you} {v:hungry} {t:now}?','n','y','o',['Are','Do','Have','Is']),
+     S('___ {w:your friends} {v:call} you {t:last night}?','p','y','b',['Did','Were','Do','Have']),
+     S('___ {w:your mom} {t:already} {v:cooked} lunch?','t','h','d',['Has','Is','Does','Have']),
+     S('___ {w:the weather} {v:nice} {t:last Sunday}?','p','h','o',['Was','Were','Did','Is']),
+     S('___ {w:the children} {v:sleeping} {t:at the moment}?','n','y','i',['Are','Do','Is','Were']),
+     S('___ {w:you} {v:driving} {t:when I called}?','p','y','i',['Were','Did','Are','Was']),
+     S('___ {w:your parents} {v:come} to see you {t:next week}?','f','y','b',['Will','Are','Do','Did']),
+     S('___ {w:you} {t:ever} {v:ridden} a horse?','t','y','d',['Have','Are','Do','Has']),
+     S('___ {w:the tickets} {v:expensive} {t:last time}?','p','y','o',['Were','Did','Was','Are']),
+     S('___ {w:your sister} {v:going to learn} to drive {t:next year}?','f','h','i',['Is','Will','Does','Are']),
+     S('___ {w:your cat} {t:always} {v:wake} you up?','u','h','b',['Does','Is','Do','Has'])
+   ] },
+ { id:'p2', type:'choose', title:'Change one thing', topic:'Same idea in different times: choosing the question form',
+   inst:'<b>The idea is the same, but the time changes.</b> Read the time words first, then choose the question.', strip:STRIP,
+   groups:{0:'you + cook',6:'he + work',12:'they + busy'},
+   items:[
+     ['___ every day?',['Do you cook','Are you cook','Did you cook','Have you cook'],'u'],
+     ['___ right now?',['Are you cooking','Do you cooking','Did you cook','Are you cook'],'n'],
+     ['___ yesterday?',['Did you cook','Were you cook','Did you cooked','Do you cook'],'p'],
+     ['___ dinner yet?',['Have you cooked','Are you cooked','Do you cooked','Have you cook'],'t'],
+     ['___ when the lights went out?',['Were you cooking','Are you cooking','Did you cooking','Was you cooking'],'p'],
+     ['___ tomorrow?',['Are you going to cook','Do you going to cook','Did you cook','Are you go to cook'],'f'],
+     ['___ every Saturday?',['Does he work','Do he work','Is he work','Does he works'],'u'],
+     ['___ last Saturday?',['Did he work','Was he work','Did he worked','Does he work'],'p'],
+     ['___ at the moment?',['Is he working','Does he working','Did he work','Is he work'],'n'],
+     ['___ here since 2020?',['Has he worked','Is he worked','Does he work','Have he worked'],'t'],
+     ['___ at 6 pm yesterday?',['Was he working','Is he working','Were he working','Did he working'],'p'],
+     ['___ next Saturday?',['Will he work','Did he work','Will he works','Does he working'],'f'],
+     ['___ today?',['Are they busy','Do they busy','Is they busy','Did they busy'],'n'],
+     ['___ last week?',['Were they busy','Did they busy','Was they busy','Are they busy'],'p'],
+     ['___ next week?',['Will they be busy','Will they busy','Were they busy','Do they be busy'],'f'],
+     ['___ since Monday?',['Have they been busy','Do they been busy','Has they been busy','Were they been busy'],'t']
+   ] },
+ { id:'p3', type:'build', title:'Hide the answer', topic:'Building a question from an answer (two extra words)',
+   inst:'<b>Ask about the yellow words.</b> The yellow words are the answer, so they can’t be in the question. Tap the words in the right order. Two words are extra.', strip:STRIP,
+   items:[
+     ['Where does your brother live','u',F('My brother lives <u>in Zagreb</u>.',['is','lives'])],
+     ['What did they buy','p',F('They bought <u>a big TV</u>.',['were','bought'])],
+     ['When does the concert start','u',F('The concert starts <u>at eight</u>.',['is','starts'])],
+     ['Where are you going','n',F('I’m going <u>to the dentist</u>.',['do','to the dentist'])],
+     ['What was she wearing','p',F('She was wearing <u>a red coat</u>.',['did','a red coat'])],
+     ['Who have you invited','t',F('I’ve invited <u>my neighbors</u>.',['did','are'])],
+     ['What is he going to fix','f',F('He’s going to fix <u>the lamp</u>.',['does','the lamp'])],
+     ['When will you call me','f',F('I’ll call you <u>after lunch</u>.',['are','do'])]
+   ] },
+ { id:'p4', type:'type', title:'Now you ask', topic:'Writing questions from answers',
+   inst:'<b>Write the question about the yellow words.</b> Do the four checks in your head. Don’t forget the verb.', strip:STRIP,
+   items:Q.map(q => [`${q[0]} <span class="cue">(${q[1]})</span>`, q[2], 'q']),
+   hint:(f, i, v) => { const q = Q[i], w = v.toLowerCase().replace(/[’]/g, "'");
+     if (q[6] && w.includes(q[6])) return `“${q[0].match(/<u>(.+)<\/u>/)[1]}” is the answer. Take it out of the question.`;
+     return `<span class="hl k-when">${q[3]}</span> + <span class="hl k-who">${q[4]}</span> + <span class="hl k-act">${q[5] || 'no action'}</span>. Which helper do you need?`; } },
+ { id:'p5', type:'type', title:'Yes or no?', topic:'Writing short answers',
+   inst:'<b>Write a short answer.</b> Take the helper from the question. Example: Can your dog swim? (Yes) Yes, it can.',
+   items:SA.map(q => [`${q[0]} <span class="cue">(${q[1]})</span>`, q[2].map(x => q[1] + ', ' + x + '.').concat(q[2]), 's']),
+   hint:(f, i) => `The helper in the question is <span class="hl k-help">${SA[i][3]}</span>. The answer is about <span class="hl k-who">${SA[i][4]}</span>.` },
+ { id:'p6', type:'dialog', title:'The new neighbor', topic:'Helpers and short answers in a conversation',
+   inst:'<b>You meet Jelena on the stairs.</b> Write one helper in each gap, and add “not” where the answer is no.',
+   who:{ j:['Jelena','var(--who)'], y:['You','var(--when)'] },
+   lines:[
+     ['j','Hi! {Are} you new here?'],['y','Yes, I {am}. My name’s Alena.'],
+     ['j','When {did} you move in?'],['y','Last Friday. {Is} the building quiet?'],
+     ['j','No, it {isn\'t|is not}. There’s a drummer upstairs!'],['y','Oh no! {Does} he play every day?'],
+     ['j','Yes, he {does}. {Have} you met him yet?'],['y','No, I {haven\'t|have not}. {Was} he playing at ten last night?'],
+     ['j','Yes, he {was}! {Did} you hear him?'],['y','Yes, I {did}. He’s not bad!'],
+     ['j','Ha! {Are} you going to ask him to stop?'],['y','No, I {\'m not|am not|m not}. I love music. {Do} you like it?'],
+     ['j','Yes, I {do}, but not at ten o’clock!']
+   ] }
+];
+const TAGS = { u:['usually','var(--when)'], n:['now','var(--when)'], p:['in the past','var(--when)'], t:['up to now','var(--when)'], f:['in the future','var(--when)'] };
+HWP.run({ student: 'alena', homework: 'alena/think-then-ask', title: 'Think, Then Ask', parts: PARTS, tags: TAGS, navPre: [['rule', 'Four checks']] });
+</script>
+</body>
+</html>

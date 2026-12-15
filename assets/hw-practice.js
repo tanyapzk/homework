@@ -1,6 +1,8 @@
 /* hw-practice.js — движок грамматических домашек (Алёна: Be or Do?, Been There, Going There).
    Части: sort (две кнопки), choose (пропуск + варианты), pick (одно верное предложение),
-   type (написать предложение), dialog (диалог с пропусками).
+   type (написать предложение), dialog (диалог с пропусками), throw (карточка в 4 стороны),
+   build (вопрос из слов; item[2]={from,extra} — по ответу и с лишними словами),
+   steps (цепочка шагов: P.steps=[{k,q,opts,hint}], item=['{t:..} разметка', [ответы], варианты последнего шага]).
    ПРОГРЕСС СОХРАНЯЕТСЯ в localStorage этого браузера: все ответы записываются в журнал и
    при повторном открытии страницы проигрываются заново; недописанный текст тоже сохраняется.
    Подключение:
@@ -48,6 +50,7 @@
     PARTS.forEach((P, pi) => {
       const s = el('section'); s.id = P.id;
       s.innerHTML = `<div class="sh"><span class="no-">Part ${pi + 1}</span><h2>${P.title}</h2></div><p class="inst">${P.inst}</p><div class="body"></div><div class="score" id="sc-${P.id}"></div>`;
+      if (P.strip) s.querySelector('.inst').after(el('div', 'strip', P.strip));
       const body = s.querySelector('.body');
       const rows = [];
 
@@ -78,6 +81,7 @@
             : `<div class="t">${t.replace('___', `<span class="gap">${right}</span>`)}</div><div class="opts">${shuffle(opts).map(o => `<button>${o}</button>`).join('')}</div>${tagHtml(f)}`);
           r.style.setProperty('--c', tagColor(f));
           r.querySelectorAll('.opts button').forEach(b => b.onclick = () => ACT[P.id](i, b.textContent));
+          if (P.groups && P.groups[i]) body.append(el('div', 'grp', P.groups[i]));
           rows.push(r); body.append(r);
         });
         ACT[P.id] = (i, v) => {
@@ -108,7 +112,7 @@
           log(P.id, i, v); first(P.id, i, p.replace(/<[^>]+>/g, ''), v, acc[0], ok); LAST[P.id + ':' + i] = v;
           r.classList.toggle('ok', ok); r.classList.toggle('no', !ok);
           if (ok) { hint.hidden = true; inp.readOnly = true; r.querySelector('.btns').innerHTML = ''; }
-          else { hint.hidden = false; hint.innerHTML = tries[i] < 2 ? (P.hint ? P.hint(f) : 'Not quite. Try again.') : `Answer: <b>${acc[0]}</b>`; bump(inp); }
+          else { hint.hidden = false; hint.innerHTML = tries[i] < 2 ? (P.hint ? P.hint(f, i, v) : 'Not quite. Try again.') : `Answer: <b>${acc[0]}</b>`; bump(inp); }
         };
       }
 
@@ -186,38 +190,81 @@
 
       if (P.type === 'build') {
         body.className = 'body blist';
-        P.items.forEach(([q, f], i) => {
-          const words = q.split(' ');
+        P.items.forEach(([q, f, x], i) => {
+          const words = q.split(' ').concat(x && x.extra || []), need = q.split(' ').length;
           let ord = shuffle(words); for (let k = 0; k < 5 && ord.join(' ') === q; k++) ord = shuffle(words);
-          const r = el('div', 'brow', `<span class="n">${i + 1}</span><div class="out"></div><div class="bank"></div>`);
+          const r = el('div', 'brow' + (x ? ' fr' : ''), `<span class="n">${i + 1}</span>${x ? `<div class="from">${x.from}</div>` : ''}<div class="out"></div><div class="bank"></div>`);
           const out = r.querySelector('.out'), bank = r.querySelector('.bank');
           ord.forEach(w => {
             const c = el('button', 'wchip', w);
             c.onclick = () => {
               if (r.classList.contains('ok')) return;
               (c.parentElement === bank ? out : bank).append(c); r.classList.remove('no');
-              if (!bank.children.length) ACT[P.id](i, [...out.children].map(x => x.textContent).join(' '));
+              if (x ? out.children.length === need : !bank.children.length) ACT[P.id](i, [...out.children].map(x => x.textContent).join(' '));
             };
             bank.append(c);
           });
           rows.push(r); body.append(r);
         });
         ACT[P.id] = (i, v) => {
-          const [q, f] = P.items[i], r = rows[i]; if (r.classList.contains('ok')) return;
-          const ok = v === q; log(P.id, i, v); first(P.id, i, q.split(' ').sort().join(' / '), v, q, ok);
+          const [q, f, x] = P.items[i], r = rows[i]; if (r.classList.contains('ok')) return;
+          const ok = v === q; log(P.id, i, v); first(P.id, i, x ? x.from.replace(/<[^>]+>/g, '') : q.split(' ').sort().join(' / '), v, q, ok);
           if (ok) {
             const out = r.querySelector('.out'), bank = r.querySelector('.bank'), chips = [...out.children, ...bank.children];
             q.split(' ').forEach(w => { const c = chips.find(x => x.textContent === w && !x.dataset.u); c.dataset.u = 1; out.append(c); });
+            chips.forEach(c => { if (!c.dataset.u) c.remove(); });
             r.classList.add('ok'); if (TAGS[f]) { const tt = el('span', 'tt', TAGS[f][0]); tt.style.background = tagColor(f); out.append(tt); }
           } else if (!REPLAY) { r.classList.add('no'); bump(r); }
         };
+      }
+
+      if (P.type === 'steps') {
+        body.className = 'body steps';
+        const N = P.steps.length; let cur = 0, st = 0, busy = false;
+        const card = el('div', 'scard', `<div class="cnt"></div><div class="qtxt" aria-live="polite"></div>`);
+        const grid = el('div', 'sgrid'), tip = el('div', 'stip'), list = el('div', 'tdone');
+        body.append(card, grid, tip, list);
+        const mark = (t, n, gap) => t.replace('___', gap ? `<b class="hl k-${P.steps[N - 1].k}">${gap}</b>` : '<span class="blank">___</span>')
+          .replace(/\{(\w):([^}]+)\}/g, (m, k, w) => { const j = P.steps.findIndex(x => x.m === k); return j < n ? `<span class="hl k-${P.steps[j].k}">${w}</span>` : w; });
+        const plain = t => t.replace(/\{\w:([^}]+)\}/g, '$1');
+        const boxes = P.steps.map((x, k) => { const b = el('div', 'sbox k-' + x.k, `<div class="sq"><i>${k + 1}</i>${x.q}</div><div class="so"></div>`); grid.append(b); return b; });
+        const last = P.items.map(it => shuffle(it[2]));
+        const draw = () => {
+          tip.innerHTML = '&nbsp;'; tip.classList.remove('bad');
+          if (cur >= P.items.length) { grid.hidden = true; tip.hidden = true; card.classList.add('fin'); card.innerHTML = `<div class="qtxt">${P.doneText || 'All done!'}</div>`; return; }
+          const it = P.items[cur];
+          card.querySelector('.cnt').textContent = `${cur + 1} / ${P.items.length}`;
+          card.querySelector('.qtxt').innerHTML = mark(it[0], st, st >= N ? it[1][N - 1] : '');
+          boxes.forEach((b, k) => {
+            b.classList.toggle('on', k === st); b.classList.toggle('ok', k < st);
+            const so = b.querySelector('.so'); so.innerHTML = '';
+            if (k < st) { so.append(el('div', 'sa', it[1][k])); return; }
+            (P.steps[k].opts || last[cur]).forEach(o => { const x = el('button', '', o); x.disabled = k !== st; x.onclick = () => { if (!busy) ACT[P.id](cur * N + k, o); }; so.append(x); });
+          });
+        };
+        ACT[P.id] = (i, v) => {
+          if (i !== cur * N + st) return;
+          const it = P.items[cur], right = it[1][st], ok = v === right, x = P.steps[st];
+          log(P.id, i, v); first(P.id, i, plain(it[0]) + ' [' + x.q + ']', v, right, ok);
+          if (!ok) {
+            if (REPLAY) return;
+            const b = [...boxes[st].querySelectorAll('button')].find(y => y.textContent === v); if (b) { b.classList.add('no'); b.disabled = true; }
+            tip.innerHTML = typeof x.hint === 'function' ? x.hint(it) : x.hint; tip.classList.add('bad'); bump(boxes[st]); return;
+          }
+          st++;
+          if (st < N) { draw(); return; }
+          draw(); list.prepend(el('div', 'td', `<span>${mark(it[0], N, right)}</span>`));
+          const next = () => { cur++; st = 0; busy = false; card.classList.remove('good'); draw(); };
+          if (REPLAY) next(); else { busy = true; card.classList.add('good'); setTimeout(next, 1100); }
+        };
+        draw();
       }
       const act = ACT[P.id];
       ACT[P.id] = (i, v) => { act(i, v); score(P); updBar(); };
       $('#parts').append(s);
     });
 
-    const total = P => P.type === 'dialog' ? P.gaps.length : P.items.length;
+    const total = P => P.type === 'dialog' ? P.gaps.length : P.type === 'steps' ? P.items.length * P.steps.length : P.items.length;
     const right1 = P => (D[P.id] || []).filter(x => x && x.ok).length;
     const done = P => (D[P.id] || []).filter(Boolean).length;
     function score(P) { const d = done(P); $('#sc-' + P.id).textContent = d ? `Right the first time: ${right1(P)} / ${total(P)}` : ''; }
